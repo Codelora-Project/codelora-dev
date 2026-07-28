@@ -6,6 +6,7 @@ import Footer from "@/components/ui/Footer";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 import ProB2BSection from "@/components/sections/ProB2BSection";
 import SocialProofToast from "@/components/ui/SocialProofToast";
+import CustomCursor from "@/components/ui/CustomCursor";
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -41,6 +42,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-stone-100 text-zinc-900 selection:bg-amber-400 selection:text-zinc-950">
+        <CustomCursor />
         <Navbar />
         <main className="flex-grow">{children}</main>
         <ProB2BSection />
