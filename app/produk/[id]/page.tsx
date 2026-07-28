@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { productsData } from '@/data/products';
 import ProductCard from '@/components/ui/ProductCard';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { getProductFullDescription } from '@/lib/utils';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import {
   Code,
@@ -129,7 +130,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 </div>
 
                 <p className="text-sm text-zinc-600 leading-relaxed mb-6">
-                  {product.deskripsiLengkap || product.deskripsi}
+                  {getProductFullDescription(product)}
                 </p>
 
                 {/* Key Features Deliverables */}

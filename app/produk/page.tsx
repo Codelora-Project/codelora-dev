@@ -7,7 +7,8 @@ import { productsData } from '@/data/products';
 import ProductCard from '@/components/ui/ProductCard';
 import LiveDemoModal from '@/components/ui/LiveDemoModal';
 import CustomRequestSection from '@/components/sections/CustomRequestSection';
-import { Product, ProductCategory } from '@/types';
+import { useLiveDemoModal } from '@/hooks/useLiveDemoModal';
+import { ProductCategory } from '@/types';
 import { BookOpen, Heart, Search, SlidersHorizontal, Terminal } from 'lucide-react';
 
 function CatalogContent() {
@@ -16,7 +17,7 @@ function CatalogContent() {
 
   const [activeCategory, setActiveCategory] = useState<string>(initialCategory);
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [demoProduct, setDemoProduct] = useState<Product | null>(null);
+  const { demoProduct, isOpen, openDemo, closeDemo } = useLiveDemoModal();
 
   const filteredProducts = useMemo(() => {
     return productsData.filter((product) => {
@@ -123,7 +124,7 @@ function CatalogContent() {
               >
                 <ProductCard
                   product={product}
-                  onOpenDemo={(p) => setDemoProduct(p)}
+                  onOpenDemo={openDemo}
                 />
               </motion.div>
             ))}
@@ -155,8 +156,8 @@ function CatalogContent() {
       {/* Live Demo Modal Window */}
       <LiveDemoModal
         product={demoProduct}
-        isOpen={Boolean(demoProduct)}
-        onClose={() => setDemoProduct(null)}
+        isOpen={isOpen}
+        onClose={closeDemo}
       />
     </div>
   );

@@ -1,16 +1,16 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { productsData } from '@/data/products';
 import ProductCard from '@/components/ui/ProductCard';
 import LiveDemoModal from '@/components/ui/LiveDemoModal';
-import { Product } from '@/types';
+import { useLiveDemoModal } from '@/hooks/useLiveDemoModal';
 import { BookOpen, Sparkles, ArrowRight } from 'lucide-react';
 
 export default function FeaturedCatalogSection() {
-  const [demoProduct, setDemoProduct] = useState<Product | null>(null);
+  const { demoProduct, isOpen, openDemo, closeDemo } = useLiveDemoModal();
 
   // Select featured items (mostly Academic & Edu)
   const featuredProducts = productsData.filter((p) => p.unggulan);
@@ -55,7 +55,7 @@ export default function FeaturedCatalogSection() {
             >
               <ProductCard
                 product={product}
-                onOpenDemo={(p) => setDemoProduct(p)}
+                onOpenDemo={openDemo}
               />
             </motion.div>
           ))}
@@ -85,8 +85,8 @@ export default function FeaturedCatalogSection() {
       {/* Live Demo Modal Window */}
       <LiveDemoModal
         product={demoProduct}
-        isOpen={Boolean(demoProduct)}
-        onClose={() => setDemoProduct(null)}
+        isOpen={isOpen}
+        onClose={closeDemo}
       />
     </section>
   );

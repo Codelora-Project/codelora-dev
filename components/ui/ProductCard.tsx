@@ -4,9 +4,7 @@ import React, { useRef } from 'react';
 import Link from 'next/link';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { Product } from '@/types';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { Code, Heart, ArrowRight, Clock, Play } from 'lucide-react';
-import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 interface ProductCardProps {
   product: Product;
@@ -50,7 +48,6 @@ export default function ProductCard({ product, onOpenDemo }: ProductCardProps) {
   };
 
   const isAcademic = product.kategori === 'akademik';
-  const waLink = buildWhatsAppLink(product.judul);
 
   return (
     <div style={{ perspective: '1000px' }} className="h-full">
@@ -188,38 +185,24 @@ export default function ProductCard({ product, onOpenDemo }: ProductCardProps) {
         </div>
 
         {/* Action Buttons */}
-        <div className="p-5 pt-0 flex items-center gap-2 mt-auto" style={{ transform: 'translateZ(35px)' }}>
+        <div className="p-5 pt-0 flex items-center gap-2.5 mt-auto" style={{ transform: 'translateZ(35px)' }}>
           {onOpenDemo && (
             <button
               onClick={() => onOpenDemo(product)}
-              className="flex-1 flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 rounded-lg transition-colors border border-amber-300"
+              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold text-amber-950 bg-amber-300 hover:bg-amber-400 rounded-xl transition-all shadow-sm border border-amber-400"
             >
-              <Play className="w-3 h-3 fill-amber-700 text-amber-700" />
+              <Play className="w-3.5 h-3.5 fill-amber-950 text-amber-950" />
               <span>Live Demo</span>
             </button>
           )}
 
           <Link
             href={`/produk/${product.id}`}
-            className="flex-1 flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-semibold text-zinc-700 bg-zinc-100 hover:bg-zinc-200 rounded-lg transition-colors border border-zinc-200"
+            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold text-zinc-800 bg-zinc-100 hover:bg-zinc-200 rounded-xl transition-colors border border-zinc-300"
           >
-            <span>Detail</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <span>Detail Produk</span>
+            <ArrowRight className="w-3.5 h-3.5 text-zinc-500" />
           </Link>
-
-          <a
-            href={waLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`flex items-center justify-center gap-1 px-3 py-2 text-xs font-bold text-white rounded-lg shadow-sm transition-colors ${
-              isAcademic
-                ? 'bg-amber-500 hover:bg-amber-600 shadow-amber-500/20 text-zinc-950'
-                : 'bg-rose-500 hover:bg-rose-600 shadow-rose-500/20 text-white'
-            }`}
-          >
-            <WhatsAppIcon className="w-3.5 h-3.5" fill="currentColor" />
-            <span>WA</span>
-          </a>
         </div>
       </motion.div>
     </div>

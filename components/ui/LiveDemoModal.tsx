@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Product } from '@/types';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { getProductDemoUrl } from '@/lib/utils';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import {
   X,
@@ -30,7 +31,7 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
 
   if (!product || !isOpen) return null;
 
-  const targetDemoUrl = product.demoUrl || `https://demo.codelora-dev.com/${product.slug}`;
+  const targetDemoUrl = getProductDemoUrl(product);
   const waLink = buildWhatsAppLink(
     undefined,
     `Halo Codelora Dev! Saya sedang melihat Live Demo preview asli "${product.judul}" (${targetDemoUrl}) dan tertarik untuk memesan.`
@@ -53,15 +54,15 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
         <motion.div
           initial={{ opacity: 0, scale: 0.92, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.92, y: 20 }}
+          exit={{ opacity: 0, scale: 0.92, y: 0 }}
           transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-          className="relative w-full max-w-5xl bg-zinc-900 rounded-2xl border border-zinc-700/80 shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]"
+          className="relative w-full max-w-5xl bg-zinc-900 rounded-2xl border border-zinc-700/80 shadow-2xl overflow-hidden z-10 flex flex-col max-h-[95vh]"
         >
           {/* macOS Window Header Bar */}
-          <div className="bg-zinc-950 px-4 py-3 border-b border-zinc-800 flex items-center justify-between gap-3 shrink-0">
+          <div className="bg-zinc-950 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-zinc-800 flex items-center justify-between gap-2 sm:gap-3 shrink-0">
             
             {/* Traffic Lights */}
-            <div className="flex items-center space-x-2 shrink-0">
+            <div className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
               <button
                 onClick={onClose}
                 className="w-3 h-3 rounded-full bg-red-500 hover:bg-red-600 transition-colors flex items-center justify-center group"
@@ -74,12 +75,12 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
             </div>
 
             {/* Address Bar URL with Direct Link Button */}
-            <div className="flex-grow max-w-lg bg-zinc-900/90 border border-zinc-800 rounded-lg px-3 py-1 text-xs font-mono text-zinc-300 flex items-center justify-between gap-2 shadow-inner">
-              <div className="flex items-center gap-2 truncate">
+            <div className="flex-grow max-w-lg bg-zinc-900/90 border border-zinc-800 rounded-lg px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-mono text-zinc-300 flex items-center justify-between gap-1.5 sm:gap-2 shadow-inner min-w-0">
+              <div className="flex items-center gap-1.5 min-w-0 truncate">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
                 <span className="text-amber-400 font-bold truncate">{targetDemoUrl}</span>
               </div>
-              <div className="flex items-center gap-1.5 shrink-0">
+              <div className="flex items-center gap-1 shrink-0">
                 <button
                   onClick={() => setIframeKey((prev) => prev + 1)}
                   className="text-zinc-400 hover:text-white p-0.5 rounded transition-colors"
@@ -91,7 +92,7 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
                   href={targetDemoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-amber-400 hover:bg-amber-300 text-zinc-950 px-2 py-0.5 rounded font-bold flex items-center gap-1 text-[11px] transition-colors"
+                  className="bg-amber-400 hover:bg-amber-300 text-zinc-950 px-2 py-0.5 rounded font-bold flex items-center gap-1 text-[10px] sm:text-[11px] transition-colors whitespace-nowrap"
                   title="Buka Live Site di Tab Baru"
                 >
                   <span>Buka Live ↗</span>
@@ -100,79 +101,73 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
             </div>
 
             {/* Close Button */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1 shrink-0">
               <button
                 onClick={onClose}
-                className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+                className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
             </div>
 
           </div>
 
           {/* Modal Tab Switcher Bar */}
-          <div className="bg-zinc-900/90 border-b border-zinc-800 px-4 py-2 flex items-center justify-between gap-4 text-xs font-mono shrink-0">
-            <div className="flex items-center gap-2">
+          <div className="bg-zinc-900/90 border-b border-zinc-800 px-2.5 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between gap-2 text-[11px] sm:text-xs font-mono shrink-0">
+            <div className="flex items-center gap-1.5">
               <button
                 onClick={() => setActiveTab('demo')}
-                className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
+                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg font-bold transition-all flex items-center gap-1 whitespace-nowrap ${
                   activeTab === 'demo'
                     ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
                     : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
                 }`}
               >
-                <Play className="w-3.5 h-3.5 text-amber-400" />
-                <span>Live Preview Window</span>
+                <Play className="w-3 h-3 text-amber-400 shrink-0" />
+                <span className="hidden sm:inline">Live Preview Window</span>
+                <span className="sm:hidden">Preview</span>
               </button>
               <button
                 onClick={() => setActiveTab('specs')}
-                className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
+                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg font-bold transition-all flex items-center gap-1 whitespace-nowrap ${
                   activeTab === 'specs'
                     ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
                     : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
                 }`}
               >
-                <Layers className="w-3.5 h-3.5 text-amber-400" />
-                <span>Fitur &amp; Spesifikasi Sistem</span>
+                <Layers className="w-3 h-3 text-amber-400 shrink-0" />
+                <span className="hidden sm:inline">Fitur &amp; Spesifikasi</span>
+                <span className="sm:hidden">Spesifikasi</span>
               </button>
             </div>
 
             {/* Toggle Interactive Mode / Cursor Protection */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 onClick={() => setInteractiveIframe(!interactiveIframe)}
-                className={`px-2.5 py-1 rounded-md border text-[11px] font-mono font-bold flex items-center gap-1.5 transition-all ${
+                className={`px-2 sm:px-2.5 py-1 rounded-md border text-[10px] sm:text-[11px] font-mono font-bold flex items-center gap-1 transition-all whitespace-nowrap ${
                   interactiveIframe
                     ? 'bg-emerald-950 text-emerald-300 border-emerald-700'
                     : 'bg-zinc-800 text-zinc-300 border-zinc-700 hover:text-white'
                 }`}
                 title="Aktifkan/Matikan Mode Klik Langsung pada Iframe"
               >
-                <MousePointer className="w-3 h-3 text-amber-400" />
-                <span>{interactiveIframe ? 'Mode Klik Langsung: AKTIF' : 'Mode Smooth Cursor'}</span>
+                <MousePointer className="w-3 h-3 text-amber-400 shrink-0" />
+                <span className="hidden md:inline">{interactiveIframe ? 'Mode Klik Langsung: AKTIF' : 'Mode Smooth Cursor'}</span>
+                <span className="md:inline hidden sm:hidden">Klik: {interactiveIframe ? 'ON' : 'OFF'}</span>
+                <span className="sm:hidden">{interactiveIframe ? 'Klik: ON' : 'Cursor'}</span>
               </button>
-
-              <a
-                href={targetDemoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[11px] text-amber-400 hover:underline font-mono hidden md:flex items-center gap-1 font-bold"
-              >
-                <span>Tab Baru</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
             </div>
           </div>
 
           {/* Modal Body Container */}
-          <div className="p-3 sm:p-5 overflow-y-auto flex-grow bg-zinc-950/80">
+          <div className="p-2 sm:p-5 overflow-y-auto flex-grow bg-zinc-950/80">
             
             {activeTab === 'demo' ? (
               <div className="w-full mx-auto transition-all duration-300">
                 {/* --- ACTUAL LIVE IFRAME PREVIEW CONTAINER --- */}
                 <div
-                  className="relative h-[520px] w-full rounded-xl overflow-hidden border border-zinc-800 bg-white shadow-2xl group"
+                  className="relative h-[400px] sm:h-[520px] w-full rounded-xl overflow-hidden border border-zinc-800 bg-white shadow-2xl group"
                   style={{ cursor: 'auto' }}
                 >
                   {/* Actual Embedded Live Website Iframe */}
@@ -190,32 +185,32 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
                   {!interactiveIframe && (
                     <div
                       onClick={() => setInteractiveIframe(true)}
-                      className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-start justify-center pt-4 pointer-events-auto cursor-pointer"
+                      className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-start justify-center pt-3 sm:pt-4 pointer-events-auto cursor-pointer"
                     >
-                      <span className="bg-zinc-950/90 text-amber-400 border border-amber-400/50 px-3 py-1.5 rounded-full text-xs font-mono font-bold shadow-xl flex items-center gap-1.5 backdrop-blur-md">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                        <span>Klik di sini untuk interaksi klik langsung pada website</span>
+                      <span className="bg-zinc-950/90 text-amber-400 border border-amber-400/50 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-mono font-bold shadow-xl flex items-center gap-1 sm:gap-1.5 backdrop-blur-md">
+                        <Sparkles className="w-3 h-3 text-amber-400" />
+                        <span>Klik di sini untuk interaksi klik langsung</span>
                       </span>
                     </div>
                   )}
                 </div>
 
-                <p className="text-[11px] text-zinc-500 font-mono text-center mt-2">
-                  *Catatan: Beberapa domain eksternal membatasi izin iframe. Jika pratinjau tidak muncul, klik tombol <strong className="text-amber-400">Buka Live ↗</strong> untuk melihat langsung di tab baru.
+                <p className="text-[10px] sm:text-[11px] text-zinc-500 font-mono text-center mt-1.5 sm:mt-2">
+                  *Buka langsung di tab baru via tombol <strong className="text-amber-400">Buka Live ↗</strong> jika halaman dibatasi oleh browser.
                 </p>
               </div>
             ) : (
               /* --- TECH SPECS & ARCHITECTURE TAB --- */
-              <div className="space-y-6 text-xs text-zinc-300">
-                <div className="bg-zinc-900 p-5 rounded-2xl border border-zinc-800 space-y-4">
-                  <h4 className="font-bold text-sm text-white font-mono flex items-center gap-2 border-b border-zinc-800 pb-3">
+              <div className="space-y-4 sm:space-y-6 text-xs text-zinc-300">
+                <div className="bg-zinc-900 p-3.5 sm:p-5 rounded-2xl border border-zinc-800 space-y-3 sm:space-y-4">
+                  <h4 className="font-bold text-xs sm:text-sm text-white font-mono flex items-center gap-2 border-b border-zinc-800 pb-2.5">
                     <Layers className="w-4 h-4 text-amber-400" />
                     <span>Daftar Deliverables &amp; Fitur yang didapatkan:</span>
                   </h4>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
                     {product.fitur.map((fiturItem, idx) => (
-                      <li key={idx} className="flex items-start gap-2 bg-zinc-950 p-2.5 rounded-xl border border-zinc-800/80">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <li key={idx} className="flex items-start gap-2 bg-zinc-950 p-2 sm:p-2.5 rounded-xl border border-zinc-800/80">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                         <span>{fiturItem}</span>
                       </li>
                     ))}
@@ -223,24 +218,24 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
                 </div>
 
                 {/* Tech Badges & Direct Demo URL */}
-                <div className="bg-zinc-900 p-5 rounded-2xl border border-zinc-800 space-y-3">
-                  <h4 className="font-bold text-sm text-white font-mono flex items-center gap-2">
+                <div className="bg-zinc-900 p-3.5 sm:p-5 rounded-2xl border border-zinc-800 space-y-3">
+                  <h4 className="font-bold text-xs sm:text-sm text-white font-mono flex items-center gap-2">
                     <Database className="w-4 h-4 text-amber-400" />
                     <span>Tautan Demo Langsung &amp; Stack Teknologi:</span>
                   </h4>
-                  <p className="text-xs text-zinc-400 font-mono">
+                  <p className="text-xs text-zinc-400 font-mono truncate">
                     Live Demo Link: <a href={targetDemoUrl} target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:underline font-bold">{targetDemoUrl} ↗</a>
                   </p>
-                  <div className="flex flex-wrap gap-2 pt-1">
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
                     {product.tags.map((tag, idx) => (
                       <span
                         key={idx}
-                        className="bg-amber-400/10 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-lg text-xs font-mono font-bold"
+                        className="bg-amber-400/10 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-bold"
                       >
                         #{tag}
                       </span>
                     ))}
-                    <span className="bg-emerald-950 text-emerald-300 border border-emerald-800 px-3 py-1 rounded-lg text-xs font-mono font-bold">
+                    <span className="bg-emerald-950 text-emerald-300 border border-emerald-800 px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-bold">
                       ✔ Garansi Revisi Dosen
                     </span>
                   </div>
@@ -251,13 +246,15 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
           </div>
 
           {/* Modal Footer Direct WA Action */}
-          <div className="bg-zinc-950 px-4 sm:px-6 py-3.5 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-            <div className="flex items-center gap-2 text-xs font-mono">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-zinc-300 font-bold">
-                Mulai dari: <strong className="text-amber-400 font-mono text-sm">{product.harga_mulai_dari}</strong>
-              </span>
-              {product.nego && <span className="text-emerald-400 text-[11px]">(Bisa Nego)</span>}
+          <div className="bg-zinc-950 px-3 sm:px-6 py-2.5 sm:py-3.5 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 shrink-0">
+            <div className="flex items-center justify-between w-full sm:w-auto text-xs font-mono">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-zinc-300 font-bold text-[11px] sm:text-xs">
+                  Mulai: <strong className="text-amber-400 font-mono">{product.harga_mulai_dari}</strong>
+                </span>
+                {product.nego && <span className="text-emerald-400 text-[10px] sm:text-[11px]">(Bisa Nego)</span>}
+              </div>
             </div>
 
             <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -265,7 +262,8 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
                 href={targetDemoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-xl border border-zinc-700 text-xs font-mono font-bold text-amber-400 hover:text-amber-300 hover:bg-zinc-800 transition-colors w-full sm:w-auto flex items-center justify-center gap-1"
+                className="px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-zinc-700 text-xs font-mono font-bold text-amber-400 hover:text-amber-300 hover:bg-zinc-800 transition-colors shrink-0 flex items-center justify-center gap-1"
+                title="Buka Link Demo di Tab Baru"
               >
                 <span>Buka Link ↗</span>
               </a>
@@ -274,10 +272,10 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-lg transition-all border border-amber-300 w-full sm:w-auto shrink-0"
+                className="flex-grow sm:flex-grow-0 flex items-center justify-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-xs px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-lg transition-all border border-amber-300 shrink-0"
               >
                 <WhatsAppIcon className="w-4 h-4" fill="currentColor" />
-                <span>Pesan Sistem Ini via WA</span>
+                <span>Pesan via WA</span>
               </a>
             </div>
           </div>
