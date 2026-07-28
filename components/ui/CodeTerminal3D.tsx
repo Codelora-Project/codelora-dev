@@ -4,39 +4,29 @@ import React, { useRef, useState } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import TerminalTabs from '@/components/ui/terminal/TerminalTabs';
 import TerminalOutputConsole from '@/components/ui/terminal/TerminalOutputConsole';
-import { Sparkles, Terminal } from 'lucide-react';
+import { Sparkles, Play, Clock, Code2 } from 'lucide-react';
 
-const MOCK_CODE_SNIPPET = `import { CodeloraDev } from '@codelora/core';
-
-// Solusi Cepat & Terjangkau Tugas Web / Skripsi Mahasiswa
-export async function handleMahasiswaTugas(tugas: StudentTask) {
-  const dev = new CodeloraDev({
-    garansiRevisi: true,
-    bimbinganOneOnOne: true,
-    hargaMahasiswa: true,
-  });
-
-  // Eksekusi Pengerjaan Express 1 - 3 Hari
-  const result = await dev.solveTugas({
-    deadline: tugas.deadline,
-    techStack: ['Next.js', 'React', 'Laravel', 'Python'],
-    bebasPlagiasi: true,
-  });
-
-  return result.status === 'READY_FOR_SIDANG';
-}`;
-
-const MOCK_LOGS = [
-  'Initializing Codelora Dev Engine v4.2...',
-  'Connecting to student task specifications...',
-  'Compiling clean architecture code (Next.js 14 & Tailwind v4)...',
-  'Garansi Revisi Dosen & Pendampingan 1-on-1: ACTIVE',
-  'Pengerjaan Selesai 100% — Siap Sidang & Demo!',
-];
+const TECH_OPTIONS = ['Next.js 15 & React', 'Laravel 11 & Vue', 'Node.js & Express', 'Python & FastAPI'];
+const DEADLINE_OPTIONS = ['Express (1 Hari)', 'H-2 Sidang', 'Normal (3-5 Hari)'];
 
 export default function CodeTerminal3D() {
   const cardRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<'code' | 'logs'>('code');
+
+  // Interactive Configuration State
+  const [selectedTech, setSelectedTech] = useState('Next.js 15 & React');
+  const [selectedDeadline, setSelectedDeadline] = useState('Express (1 Hari)');
+  const [isRunning, setIsRunning] = useState(false);
+
+  // Dynamic execution logs generator
+  const [logs, setLogs] = useState<string[]>([
+    'Initializing Codelora Dev Engine v4.2...',
+    'Connecting to student task specifications...',
+    `Configured Stack: ${selectedTech}`,
+    `Configured Deadline: ${selectedDeadline}`,
+    'Garansi Revisi Dosen & Pendampingan 1-on-1: ACTIVE',
+    'Pengerjaan Selesai 100% — Siap Sidang & Demo!',
+  ]);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -61,6 +51,23 @@ export default function CodeTerminal3D() {
     y.set(0);
   };
 
+  const handleRunCode = () => {
+    setIsRunning(true);
+    setActiveTab('code');
+
+    setTimeout(() => {
+      setLogs([
+        `[${new Date().toLocaleTimeString()}] ⚡ Compiling project for ${selectedTech}...`,
+        `[${new Date().toLocaleTimeString()}] ⏱️ Allocated Senior Developer for Deadline: ${selectedDeadline}`,
+        `[${new Date().toLocaleTimeString()}] 🔒 Applied Clean Code Architecture & Plagiarism Protection`,
+        `[${new Date().toLocaleTimeString()}] 📚 Generated Database ERD & API Documentation`,
+        `[${new Date().toLocaleTimeString()}] ✅ STATUS 200 OK — Program ${selectedTech} BERHASIL DISIAPKAN!`,
+      ]);
+      setIsRunning(false);
+      setActiveTab('logs');
+    }, 1200);
+  };
+
   return (
     <div style={{ perspective: '1200px' }} className="w-full">
       <motion.div
@@ -83,7 +90,7 @@ export default function CodeTerminal3D() {
           style={{ transform: 'translateZ(45px)' }}
         >
           <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-          <span>Real-Time Code Engine</span>
+          <span>Interactive Code Playground</span>
         </div>
 
         {/* Terminal Header Tabs Sub-component */}
@@ -92,19 +99,103 @@ export default function CodeTerminal3D() {
             activeTab={activeTab}
             setActiveTab={setActiveTab}
             fileName="solusiSkripsi.ts"
+            onRunCode={handleRunCode}
+            isRunning={isRunning}
           />
         </div>
 
         {/* Terminal Body Content */}
         <div style={{ transform: 'translateZ(20px)' }}>
           {activeTab === 'code' ? (
-            <div className="p-4 sm:p-5 font-mono text-xs overflow-x-auto bg-zinc-950/90 rounded-b-2xl min-h-[300px] leading-relaxed text-zinc-300">
-              <pre className="text-amber-300/90 whitespace-pre-wrap font-mono">
-                {MOCK_CODE_SNIPPET}
-              </pre>
+            <div className="p-4 sm:p-5 font-mono text-xs overflow-x-auto bg-zinc-950/95 rounded-b-2xl min-h-[320px] leading-relaxed text-zinc-300 space-y-4">
+              
+              {/* Interactive Configuration Selectors */}
+              <div className="bg-zinc-900/90 p-3 rounded-xl border border-zinc-800 space-y-2.5">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="text-amber-400 font-bold flex items-center gap-1">
+                    <Code2 className="w-3.5 h-3.5" />
+                    <span>Konfigurasi Skenario Skripsi / Tugas:</span>
+                  </span>
+                  <span className="text-zinc-500">Klik Opsi Di Bawah ⤵</span>
+                </div>
+
+                {/* Tech Stack Selector Pills */}
+                <div className="flex flex-wrap gap-1.5 text-[10px]">
+                  {TECH_OPTIONS.map((tech) => (
+                    <button
+                      key={tech}
+                      onClick={() => setSelectedTech(tech)}
+                      className={`px-2.5 py-1 rounded-md border font-bold transition-all ${
+                        selectedTech === tech
+                          ? 'bg-amber-400 text-zinc-950 border-amber-300 shadow-md'
+                          : 'bg-zinc-950 text-zinc-400 border-zinc-800 hover:text-white'
+                      }`}
+                    >
+                      {tech}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Deadline Selector Pills */}
+                <div className="flex flex-wrap gap-1.5 text-[10px]">
+                  <span className="text-zinc-400 font-bold flex items-center gap-1 self-center mr-1">
+                    <Clock className="w-3 h-3 text-amber-400" />
+                    <span>Target:</span>
+                  </span>
+                  {DEADLINE_OPTIONS.map((dl) => (
+                    <button
+                      key={dl}
+                      onClick={() => setSelectedDeadline(dl)}
+                      className={`px-2.5 py-1 rounded-md border font-bold transition-all ${
+                        selectedDeadline === dl
+                          ? 'bg-emerald-400 text-zinc-950 border-emerald-300 shadow-md'
+                          : 'bg-zinc-950 text-zinc-400 border-zinc-800 hover:text-white'
+                      }`}
+                    >
+                      {dl}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Code Snippet Display */}
+              <div className="pt-1">
+                <pre className="text-amber-300/90 whitespace-pre-wrap font-mono text-[11px] sm:text-xs">
+{`import { CodeloraDev } from '@codelora/core';
+
+export async function handleMahasiswaTugas() {
+  const dev = new CodeloraDev({
+    techStack: '${selectedTech}',
+    deadlineTarget: '${selectedDeadline}',
+    garansiRevisi: true,
+    bimbinganOneOnOne: true,
+  });
+
+  const result = await dev.executeProject();
+  return result.status; // 'READY_FOR_SIDANG'
+}`}
+                </pre>
+              </div>
+
+              {/* Run Execution CTA Bar */}
+              <div className="pt-2">
+                <button
+                  onClick={handleRunCode}
+                  disabled={isRunning}
+                  className="w-full bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-zinc-950 font-extrabold text-xs py-2.5 rounded-xl shadow-lg transition-all border border-amber-300 flex items-center justify-center gap-2"
+                >
+                  <Play className={`w-4 h-4 fill-current ${isRunning ? 'animate-spin' : ''}`} />
+                  <span>{isRunning ? 'Menganalisis & Kompilasi Skenario...' : 'Jalankan Simulasi Kode Ini (Run ▶)'}</span>
+                </button>
+              </div>
+
             </div>
           ) : (
-            <TerminalOutputConsole logs={MOCK_LOGS} />
+            <TerminalOutputConsole
+              logs={logs}
+              selectedTech={selectedTech}
+              selectedDeadline={selectedDeadline}
+            />
           )}
         </div>
       </motion.div>
