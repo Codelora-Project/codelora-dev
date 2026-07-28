@@ -4,6 +4,7 @@ import React, { useRef, useState } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import TerminalTabs from '@/components/ui/terminal/TerminalTabs';
 import TerminalOutputConsole from '@/components/ui/terminal/TerminalOutputConsole';
+import { playClickSound, playSuccessSound } from '@/lib/audio';
 import { Sparkles, Play, Clock, Code2 } from 'lucide-react';
 
 const TECH_OPTIONS = ['Next.js 15 & React', 'Laravel 11 & Vue', 'Node.js & Express', 'Python & FastAPI'];
@@ -52,6 +53,7 @@ export default function CodeTerminal3D() {
   };
 
   const handleRunCode = () => {
+    playClickSound();
     setIsRunning(true);
     setActiveTab('code');
 
@@ -65,6 +67,7 @@ export default function CodeTerminal3D() {
       ]);
       setIsRunning(false);
       setActiveTab('logs');
+      playSuccessSound();
     }, 1200);
   };
 
@@ -97,7 +100,10 @@ export default function CodeTerminal3D() {
         <div style={{ transform: 'translateZ(30px)' }}>
           <TerminalTabs
             activeTab={activeTab}
-            setActiveTab={setActiveTab}
+            setActiveTab={(tab) => {
+              playClickSound();
+              setActiveTab(tab);
+            }}
             fileName="solusiSkripsi.ts"
             onRunCode={handleRunCode}
             isRunning={isRunning}
@@ -124,7 +130,10 @@ export default function CodeTerminal3D() {
                   {TECH_OPTIONS.map((tech) => (
                     <button
                       key={tech}
-                      onClick={() => setSelectedTech(tech)}
+                      onClick={() => {
+                        playClickSound();
+                        setSelectedTech(tech);
+                      }}
                       className={`px-2.5 py-1 rounded-md border font-bold transition-all ${
                         selectedTech === tech
                           ? 'bg-amber-400 text-zinc-950 border-amber-300 shadow-md'
@@ -145,7 +154,10 @@ export default function CodeTerminal3D() {
                   {DEADLINE_OPTIONS.map((dl) => (
                     <button
                       key={dl}
-                      onClick={() => setSelectedDeadline(dl)}
+                      onClick={() => {
+                        playClickSound();
+                        setSelectedDeadline(dl);
+                      }}
                       className={`px-2.5 py-1 rounded-md border font-bold transition-all ${
                         selectedDeadline === dl
                           ? 'bg-emerald-400 text-zinc-950 border-emerald-300 shadow-md'

@@ -1,13 +1,28 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Terminal, Menu, X, BookOpen, Sparkles } from 'lucide-react';
+import { Terminal, Menu, X, Volume2, VolumeX } from 'lucide-react';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { toggleSoundState, initSoundState, playClickSound } from '@/lib/audio';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isSoundOn, setIsSoundOn] = useState(true);
+
+  useEffect(() => {
+    setIsSoundOn(initSoundState());
+  }, []);
+
+  const handleToggleSound = () => {
+    const nextState = toggleSoundState();
+    setIsSoundOn(nextState);
+    if (nextState) {
+      playClickSound();
+    }
+  };
+
   const waLink = buildWhatsAppLink(undefined, "Halo Codelora Dev! Saya berminat konsultasi bantuan tugas / project web.");
 
   return (
@@ -15,7 +30,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
+          <Link href="/" onClick={playClickSound} className="flex items-center gap-2 group">
             <div className="bg-zinc-900 text-amber-400 p-2 rounded-lg border border-zinc-800 shadow-md group-hover:border-amber-400 transition-colors">
               <Terminal className="w-5 h-5" />
             </div>
@@ -34,30 +49,54 @@ export default function Navbar() {
 
           {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center space-x-8 text-sm font-medium text-zinc-600">
-            <Link href="/" className="hover:text-amber-600 transition-colors">
+            <Link href="/" onClick={playClickSound} className="hover:text-amber-600 transition-colors">
               Beranda
             </Link>
-            <Link href="/produk" className="hover:text-amber-600 transition-colors flex items-center gap-1">
+            <Link href="/produk" onClick={playClickSound} className="hover:text-amber-600 transition-colors flex items-center gap-1">
               <span>Semua Produk</span>
               <span className="bg-amber-100 text-amber-800 text-[10px] font-mono px-1.5 py-0.2 rounded font-bold">
                 Katalog
               </span>
             </Link>
-            <Link href="/#testimoni" className="hover:text-amber-600 transition-colors">
+            <Link href="/#testimoni" onClick={playClickSound} className="hover:text-amber-600 transition-colors">
               Testimoni
             </Link>
-            <Link href="/#faq" className="hover:text-amber-600 transition-colors">
+            <Link href="/#faq" onClick={playClickSound} className="hover:text-amber-600 transition-colors">
               FAQ
             </Link>
-            <Link href="/#tentang" className="hover:text-amber-600 transition-colors">
+            <Link href="/#tentang" onClick={playClickSound} className="hover:text-amber-600 transition-colors">
               Tentang Kami
             </Link>
           </nav>
 
-          {/* Right Action CTA */}
+          {/* Right Action CTA & Sound Toggle */}
           <div className="hidden md:flex items-center gap-3">
+            {/* Sound FX Toggle Button */}
+            <button
+              onClick={handleToggleSound}
+              className={`p-2 rounded-lg border text-xs font-mono font-bold flex items-center gap-1.5 transition-colors ${
+                isSoundOn
+                  ? 'bg-amber-100 text-amber-900 border-amber-300 hover:bg-amber-200'
+                  : 'bg-zinc-100 text-zinc-500 border-zinc-200 hover:text-zinc-900'
+              }`}
+              title={isSoundOn ? 'Matikan Suara Micro-Interactions' : 'Aktifkan Suara Micro-Interactions'}
+            >
+              {isSoundOn ? (
+                <>
+                  <Volume2 className="w-3.5 h-3.5 text-amber-600" />
+                  <span>FX: ON</span>
+                </>
+              ) : (
+                <>
+                  <VolumeX className="w-3.5 h-3.5 text-zinc-400" />
+                  <span>FX: OFF</span>
+                </>
+              )}
+            </button>
+
             <a
               href={waLink}
+              onClick={playClickSound}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold text-xs px-4 py-2.5 rounded-lg shadow-md shadow-amber-500/20 hover:shadow-amber-500/30 transition-all border border-amber-400"
@@ -68,7 +107,14 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Menu Toggle */}
-          <div className="md:hidden flex items-center">
+          <div className="md:hidden flex items-center gap-2">
+            <button
+              onClick={handleToggleSound}
+              className="p-2 rounded-md text-zinc-700 hover:bg-zinc-200/60"
+              title="Toggle Sound FX"
+            >
+              {isSoundOn ? <Volume2 className="w-5 h-5 text-amber-600" /> : <VolumeX className="w-5 h-5 text-zinc-400" />}
+            </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-md text-zinc-700 hover:text-zinc-900 hover:bg-zinc-200/60 focus:outline-none"
@@ -85,35 +131,50 @@ export default function Navbar() {
         <div className="md:hidden bg-white/95 backdrop-blur-lg border-b border-zinc-200 px-4 pt-2 pb-6 space-y-3">
           <Link
             href="/"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={() => {
+              playClickSound();
+              setMobileMenuOpen(false);
+            }}
             className="block px-3 py-2 rounded-md text-base font-semibold text-zinc-800 hover:bg-amber-50 hover:text-amber-600"
           >
             Beranda
           </Link>
           <Link
             href="/produk"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={() => {
+              playClickSound();
+              setMobileMenuOpen(false);
+            }}
             className="block px-3 py-2 rounded-md text-base font-semibold text-zinc-800 hover:bg-amber-50 hover:text-amber-600"
           >
             Semua Produk &amp; Katalog
           </Link>
           <Link
             href="/#testimoni"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={() => {
+              playClickSound();
+              setMobileMenuOpen(false);
+            }}
             className="block px-3 py-2 rounded-md text-base font-semibold text-zinc-800 hover:bg-amber-50 hover:text-amber-600"
           >
             Testimoni Mahasiswa
           </Link>
           <Link
             href="/#faq"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={() => {
+              playClickSound();
+              setMobileMenuOpen(false);
+            }}
             className="block px-3 py-2 rounded-md text-base font-semibold text-zinc-800 hover:bg-amber-50 hover:text-amber-600"
           >
             FAQ
           </Link>
           <Link
             href="/#tentang"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={() => {
+              playClickSound();
+              setMobileMenuOpen(false);
+            }}
             className="block px-3 py-2 rounded-md text-base font-semibold text-zinc-800 hover:bg-amber-50 hover:text-amber-600"
           >
             Tentang Kami
@@ -122,6 +183,7 @@ export default function Navbar() {
           <div className="pt-2">
             <a
               href={waLink}
+              onClick={playClickSound}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold text-sm px-4 py-3 rounded-lg shadow-md"
