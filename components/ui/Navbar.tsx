@@ -1,0 +1,137 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { Terminal, Menu, X, BookOpen, Sparkles } from 'lucide-react';
+import { buildWhatsAppLink } from '@/lib/whatsapp';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
+
+export default function Navbar() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const waLink = buildWhatsAppLink(undefined, "Halo Codelora Dev! Saya berminat konsultasi bantuan tugas / project web.");
+
+  return (
+    <header className="sticky top-0 z-50 glass-nav transition-all duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Brand Logo */}
+          <Link href="/" className="flex items-center gap-2 group">
+            <div className="bg-zinc-900 text-amber-400 p-2 rounded-lg border border-zinc-800 shadow-md group-hover:border-amber-400 transition-colors">
+              <Terminal className="w-5 h-5" />
+            </div>
+            <div className="flex flex-col">
+              <div className="flex items-center gap-1.5 font-bold text-lg text-zinc-900 tracking-tight">
+                <span>Codelora</span>
+                <span className="bg-amber-400 text-zinc-950 text-xs px-1.5 py-0.5 rounded font-mono font-black">
+                  DEV
+                </span>
+              </div>
+              <span className="text-[10px] font-mono text-zinc-500 -mt-1">
+                Academic &amp; Edu Tech
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation Links */}
+          <nav className="hidden md:flex items-center space-x-8 text-sm font-medium text-zinc-600">
+            <Link href="/" className="hover:text-amber-600 transition-colors">
+              Beranda
+            </Link>
+            <Link href="/produk" className="hover:text-amber-600 transition-colors flex items-center gap-1">
+              <span>Semua Produk</span>
+              <span className="bg-amber-100 text-amber-800 text-[10px] font-mono px-1.5 py-0.2 rounded font-bold">
+                Katalog
+              </span>
+            </Link>
+            <Link href="/#testimoni" className="hover:text-amber-600 transition-colors">
+              Testimoni
+            </Link>
+            <Link href="/#faq" className="hover:text-amber-600 transition-colors">
+              FAQ
+            </Link>
+            <Link href="/#tentang" className="hover:text-amber-600 transition-colors">
+              Tentang Kami
+            </Link>
+          </nav>
+
+          {/* Right Action CTA */}
+          <div className="hidden md:flex items-center gap-3">
+            <a
+              href={waLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold text-xs px-4 py-2.5 rounded-lg shadow-md shadow-amber-500/20 hover:shadow-amber-500/30 transition-all border border-amber-400"
+            >
+              <WhatsAppIcon className="w-4 h-4" fill="currentColor" />
+              <span>Konsultasi Gratis</span>
+            </a>
+          </div>
+
+          {/* Mobile Menu Toggle */}
+          <div className="md:hidden flex items-center">
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 rounded-md text-zinc-700 hover:text-zinc-900 hover:bg-zinc-200/60 focus:outline-none"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Drawer Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-white/95 backdrop-blur-lg border-b border-zinc-200 px-4 pt-2 pb-6 space-y-3">
+          <Link
+            href="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block px-3 py-2 rounded-md text-base font-semibold text-zinc-800 hover:bg-amber-50 hover:text-amber-600"
+          >
+            Beranda
+          </Link>
+          <Link
+            href="/produk"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block px-3 py-2 rounded-md text-base font-semibold text-zinc-800 hover:bg-amber-50 hover:text-amber-600"
+          >
+            Semua Produk &amp; Katalog
+          </Link>
+          <Link
+            href="/#testimoni"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block px-3 py-2 rounded-md text-base font-semibold text-zinc-800 hover:bg-amber-50 hover:text-amber-600"
+          >
+            Testimoni Mahasiswa
+          </Link>
+          <Link
+            href="/#faq"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block px-3 py-2 rounded-md text-base font-semibold text-zinc-800 hover:bg-amber-50 hover:text-amber-600"
+          >
+            FAQ
+          </Link>
+          <Link
+            href="/#tentang"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block px-3 py-2 rounded-md text-base font-semibold text-zinc-800 hover:bg-amber-50 hover:text-amber-600"
+          >
+            Tentang Kami
+          </Link>
+
+          <div className="pt-2">
+            <a
+              href={waLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold text-sm px-4 py-3 rounded-lg shadow-md"
+            >
+              <WhatsAppIcon className="w-5 h-5" fill="currentColor" />
+              <span>Chat WhatsApp Sekarang</span>
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
