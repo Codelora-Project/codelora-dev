@@ -15,6 +15,7 @@ export interface Product {
   fitur: string[];
   estimasi: string;
   tags: string[];
+  demoUrl?: string;
 }
 
 export interface Testimonial {

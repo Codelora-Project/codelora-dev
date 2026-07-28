@@ -58,7 +58,7 @@ export default function CustomCursor() {
   if (!isVisible) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[99999] overflow-hidden select-none">
+    <div className="pointer-events-none fixed inset-0 z-[999999] overflow-hidden select-none">
       <motion.div
         style={{
           x: mouseX,

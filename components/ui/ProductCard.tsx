@@ -5,14 +5,15 @@ import Link from 'next/link';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { Product } from '@/types';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
-import { Code, Heart, ArrowRight, Clock } from 'lucide-react';
+import { Code, Heart, ArrowRight, Clock, Play } from 'lucide-react';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 interface ProductCardProps {
   product: Product;
+  onOpenDemo?: (product: Product) => void;
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({ product, onOpenDemo }: ProductCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
 
   // Motion values for mouse movement
@@ -113,8 +114,23 @@ export default function ProductCard({ product }: ProductCardProps) {
               alt={product.judul}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
             
+            {/* Live Demo Trigger Button Top-Right Badge */}
+            {onOpenDemo && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenDemo(product);
+                }}
+                className="absolute top-3 right-3 bg-zinc-950/90 text-amber-400 border border-amber-400/40 text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg shadow-xl flex items-center gap-1 backdrop-blur-md hover:bg-amber-400 hover:text-zinc-950 transition-colors z-20"
+                style={{ transform: 'translateZ(40px)' }}
+              >
+                <Play className="w-3 h-3 fill-current" />
+                <span>Live Demo</span>
+              </button>
+            )}
+
             {/* Price Tag Badge */}
             <div
               className="absolute bottom-3 left-3 right-3 flex items-center justify-between"
@@ -172,10 +188,20 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* Action Buttons */}
-        <div className="p-5 pt-0 grid grid-cols-2 gap-2 mt-auto" style={{ transform: 'translateZ(35px)' }}>
+        <div className="p-5 pt-0 flex items-center gap-2 mt-auto" style={{ transform: 'translateZ(35px)' }}>
+          {onOpenDemo && (
+            <button
+              onClick={() => onOpenDemo(product)}
+              className="flex-1 flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 rounded-lg transition-colors border border-amber-300"
+            >
+              <Play className="w-3 h-3 fill-amber-700 text-amber-700" />
+              <span>Live Demo</span>
+            </button>
+          )}
+
           <Link
             href={`/produk/${product.id}`}
-            className="flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-zinc-700 bg-zinc-100 hover:bg-zinc-200 rounded-lg transition-colors border border-zinc-200"
+            className="flex-1 flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-semibold text-zinc-700 bg-zinc-100 hover:bg-zinc-200 rounded-lg transition-colors border border-zinc-200"
           >
             <span>Detail</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -185,14 +211,14 @@ export default function ProductCard({ product }: ProductCardProps) {
             href={waLink}
             target="_blank"
             rel="noopener noreferrer"
-            className={`flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-white rounded-lg shadow-sm transition-colors ${
+            className={`flex items-center justify-center gap-1 px-3 py-2 text-xs font-bold text-white rounded-lg shadow-sm transition-colors ${
               isAcademic
                 ? 'bg-amber-500 hover:bg-amber-600 shadow-amber-500/20 text-zinc-950'
                 : 'bg-rose-500 hover:bg-rose-600 shadow-rose-500/20 text-white'
             }`}
           >
             <WhatsAppIcon className="w-3.5 h-3.5" fill="currentColor" />
-            <span>Chat WA</span>
+            <span>WA</span>
           </a>
         </div>
       </motion.div>
