@@ -113,7 +113,7 @@ export default function CodeTerminal3D() {
         {/* Terminal Body Content */}
         <div style={{ transform: 'translateZ(20px)' }}>
           {activeTab === 'code' ? (
-            <div className="p-4 sm:p-5 font-mono text-xs overflow-x-auto bg-zinc-950/95 rounded-b-2xl min-h-[320px] leading-relaxed text-zinc-300 space-y-4">
+            <div className="p-4 sm:p-5 font-mono text-xs overflow-x-auto bg-zinc-950/95 rounded-b-3xl min-h-[320px] leading-relaxed text-zinc-300 space-y-4">
               
               {/* Interactive Configuration Selectors */}
               <div className="bg-zinc-900/90 p-3 rounded-xl border border-zinc-800 space-y-2.5">

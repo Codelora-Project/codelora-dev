@@ -20,7 +20,7 @@ export default function TerminalOutputConsole({
   const waLink = buildWhatsAppLink(undefined, waMessage);
 
   return (
-    <div className="p-3.5 sm:p-5 font-mono text-xs text-zinc-300 space-y-3 bg-zinc-950/95 rounded-b-2xl min-h-[320px] flex flex-col justify-between">
+    <div className="p-3.5 sm:p-5 font-mono text-xs text-zinc-300 space-y-3 bg-zinc-950/95 rounded-b-3xl min-h-[320px] flex flex-col justify-between">
       <div className="space-y-3">
         <div className="flex items-center justify-between border-b border-zinc-800 pb-2.5 text-zinc-400">
           <span className="flex items-center gap-1.5 font-bold text-amber-400 text-[11px] sm:text-xs">
