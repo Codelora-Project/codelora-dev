@@ -1,17 +1,19 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, memo } from 'react';
 import Link from 'next/link';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { Product } from '@/types';
 import { Code, Heart, ArrowRight, Clock, Play } from 'lucide-react';
+import { getOptimizedImageUrl } from '@/lib/utils';
+import { playClickSound } from '@/lib/audio';
 
 interface ProductCardProps {
   product: Product;
   onOpenDemo?: (product: Product) => void;
 }
 
-export default function ProductCard({ product, onOpenDemo }: ProductCardProps) {
+function ProductCardComponent({ product, onOpenDemo }: ProductCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
 
   // Motion values for mouse movement
@@ -48,6 +50,7 @@ export default function ProductCard({ product, onOpenDemo }: ProductCardProps) {
   };
 
   const isAcademic = product.kategori === 'akademik';
+  const optimizedThumbnail = getOptimizedImageUrl(product.thumbnail, 600, 400, 80);
 
   return (
     <div style={{ perspective: '1000px' }} className="h-full">
@@ -73,7 +76,7 @@ export default function ProductCard({ product, onOpenDemo }: ProductCardProps) {
           {/* IDE Editor Header Style for Academic Items */}
           {isAcademic ? (
             <div
-              className="bg-zinc-900 text-zinc-300 px-4 py-2.5 flex items-center justify-between text-xs font-mono border-b border-zinc-800"
+              className="bg-zinc-900 text-zinc-300 px-4 py-2.5 flex items-center justify-between text-xs font-mono border-b border-zinc-800 select-none"
               style={{ transform: 'translateZ(20px)' }}
             >
               <div className="flex items-center space-x-2">
@@ -91,7 +94,7 @@ export default function ProductCard({ product, onOpenDemo }: ProductCardProps) {
             </div>
           ) : (
             <div
-              className="bg-gradient-to-r from-rose-50 to-pink-50 text-rose-700 px-4 py-2.5 flex items-center justify-between text-xs font-mono border-b border-rose-100"
+              className="bg-gradient-to-r from-rose-50 to-pink-50 text-rose-700 px-4 py-2.5 flex items-center justify-between text-xs font-mono border-b border-rose-100 select-none"
               style={{ transform: 'translateZ(20px)' }}
             >
               <div className="flex items-center space-x-1.5 font-semibold truncate max-w-[160px]">
@@ -107,8 +110,10 @@ export default function ProductCard({ product, onOpenDemo }: ProductCardProps) {
           {/* Thumbnail Image Container */}
           <div className="relative h-44 w-full overflow-hidden bg-zinc-100" style={{ transform: 'translateZ(15px)' }}>
             <img
-              src={product.thumbnail}
+              src={optimizedThumbnail}
               alt={product.judul}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
@@ -118,8 +123,10 @@ export default function ProductCard({ product, onOpenDemo }: ProductCardProps) {
               <button
                 onClick={(e) => {
                   e.stopPropagation();
+                  playClickSound();
                   onOpenDemo(product);
                 }}
+                aria-label={`Buka Live Demo ${product.judul}`}
                 className="absolute top-3 right-3 bg-zinc-950/90 text-amber-400 border border-amber-400/40 text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg shadow-xl flex items-center gap-1 backdrop-blur-md hover:bg-amber-400 hover:text-zinc-950 transition-colors z-20"
                 style={{ transform: 'translateZ(40px)' }}
               >
@@ -188,7 +195,11 @@ export default function ProductCard({ product, onOpenDemo }: ProductCardProps) {
         <div className="p-5 pt-0 flex items-center gap-2.5 mt-auto" style={{ transform: 'translateZ(35px)' }}>
           {onOpenDemo && (
             <button
-              onClick={() => onOpenDemo(product)}
+              onClick={() => {
+                playClickSound();
+                onOpenDemo(product);
+              }}
+              aria-label={`Lihat Live Demo ${product.judul}`}
               className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold text-amber-950 bg-amber-300 hover:bg-amber-400 rounded-xl transition-all shadow-sm border border-amber-400"
             >
               <Play className="w-3.5 h-3.5 fill-amber-950 text-amber-950" />
@@ -198,6 +209,8 @@ export default function ProductCard({ product, onOpenDemo }: ProductCardProps) {
 
           <Link
             href={`/produk/${product.id}`}
+            onClick={playClickSound}
+            aria-label={`Rincian Detail ${product.judul}`}
             className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold text-zinc-800 bg-zinc-100 hover:bg-zinc-200 rounded-xl transition-colors border border-zinc-300"
           >
             <span>Detail Produk</span>
@@ -208,3 +221,5 @@ export default function ProductCard({ product, onOpenDemo }: ProductCardProps) {
     </div>
   );
 }
+
+export default memo(ProductCardComponent);

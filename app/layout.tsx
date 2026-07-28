@@ -12,11 +12,15 @@ import StickyQuickBar from "@/components/ui/StickyQuickBar";
 const geistSans = Geist({
   variable: "--font-sans",
   subsets: ["latin"],
+  display: "swap",
+  preload: true,
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
+  display: "swap",
+  preload: true,
 });
 
 const SITE_URL = "https://codelora-dev.com";
@@ -127,7 +131,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-stone-100 text-zinc-900 selection:bg-amber-400 selection:text-zinc-950">
+      <body className="min-h-full flex flex-col bg-stone-100 text-zinc-900 selection:bg-amber-400 selection:text-zinc-950 font-sans">
         <CustomCursor />
         <Navbar />
         <main className="flex-grow">{children}</main>
