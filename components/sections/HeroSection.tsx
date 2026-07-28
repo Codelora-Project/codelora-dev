@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, ShieldCheck, Zap, BookOpen, Heart } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Zap, BookOpen, Heart, Globe, Code2, Flame, Server, FileCode, Layers, Cpu, Database } from 'lucide-react';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import CodeTerminal3D from '@/components/ui/CodeTerminal3D';
 import TypewriterBadge from '@/components/ui/TypewriterBadge';
@@ -20,6 +20,83 @@ export default function HeroSection() {
       {/* Decorative Background Code Pattern */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none font-mono text-xs select-none overflow-hidden leading-relaxed text-zinc-950">
         {`function solveStudentTugas() { const deadline = "besok"; const stressLevel = 99; return CodeloraDev.bantuProgramSkripsi({ revisiGaransi: true, hargaNego: true }); }`.repeat(20)}
+      </div>
+
+      {/* 3D AMBIENT FLOATING TECH STACK BACKGROUND WATERMARKS */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0 hidden md:block">
+        <div className="relative w-full h-full max-w-7xl mx-auto opacity-[0.25]" style={{ perspective: '1000px' }}>
+          
+          {/* Floating Tech 1: Next.js (Top Left) */}
+          <motion.div
+            animate={{ y: [0, -12, 0], rotate: [-2, 2, -2] }}
+            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute top-12 left-10 bg-white border border-stone-300 shadow-lg px-3 py-1.5 rounded-xl font-mono text-xs font-bold text-zinc-800 flex items-center gap-1.5 transform rotate-[-6deg]"
+          >
+            <Globe className="w-3.5 h-3.5 text-amber-600" />
+            <span>Next.js 14/15</span>
+          </motion.div>
+
+          {/* Floating Tech 2: Laravel (Mid Left) */}
+          <motion.div
+            animate={{ y: [0, 14, 0], rotate: [2, -3, 2] }}
+            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+            className="absolute top-1/2 left-4 bg-white border border-stone-300 shadow-lg px-3 py-1.5 rounded-xl font-mono text-xs font-bold text-zinc-800 flex items-center gap-1.5 transform rotate-[4deg]"
+          >
+            <Flame className="w-3.5 h-3.5 text-rose-600" />
+            <span>Laravel 11</span>
+          </motion.div>
+
+          {/* Floating Tech 3: React.js (Bottom Left) */}
+          <motion.div
+            animate={{ y: [0, -10, 0], rotate: [-3, 1, -3] }}
+            transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+            className="absolute bottom-16 left-1/4 bg-white border border-stone-300 shadow-lg px-3 py-1.5 rounded-xl font-mono text-xs font-bold text-zinc-800 flex items-center gap-1.5 transform rotate-[-4deg]"
+          >
+            <Code2 className="w-3.5 h-3.5 text-sky-600" />
+            <span>React.js</span>
+          </motion.div>
+
+          {/* Floating Tech 4: Node.js (Top Right Center) */}
+          <motion.div
+            animate={{ y: [0, 10, 0], rotate: [1, -2, 1] }}
+            transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
+            className="absolute top-8 left-1/2 bg-white border border-stone-300 shadow-lg px-3 py-1.5 rounded-xl font-mono text-xs font-bold text-zinc-800 flex items-center gap-1.5 transform rotate-[3deg]"
+          >
+            <Server className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Node.js</span>
+          </motion.div>
+
+          {/* Floating Tech 5: TypeScript (Mid Right) */}
+          <motion.div
+            animate={{ y: [0, -15, 0], rotate: [-2, 3, -2] }}
+            transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
+            className="absolute top-1/3 right-12 bg-white border border-stone-300 shadow-lg px-3 py-1.5 rounded-xl font-mono text-xs font-bold text-zinc-800 flex items-center gap-1.5 transform rotate-[-5deg]"
+          >
+            <FileCode className="w-3.5 h-3.5 text-blue-600" />
+            <span>TypeScript</span>
+          </motion.div>
+
+          {/* Floating Tech 6: Tailwind CSS (Bottom Right) */}
+          <motion.div
+            animate={{ y: [0, 12, 0], rotate: [3, -1, 3] }}
+            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+            className="absolute bottom-12 right-20 bg-white border border-stone-300 shadow-lg px-3 py-1.5 rounded-xl font-mono text-xs font-bold text-zinc-800 flex items-center gap-1.5 transform rotate-[5deg]"
+          >
+            <Layers className="w-3.5 h-3.5 text-cyan-600" />
+            <span>Tailwind CSS</span>
+          </motion.div>
+
+          {/* Floating Tech 7: Python (Center Right Bottom) */}
+          <motion.div
+            animate={{ y: [0, -14, 0], rotate: [-1, 2, -1] }}
+            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }}
+            className="absolute bottom-24 right-1/3 bg-white border border-stone-300 shadow-lg px-3 py-1.5 rounded-xl font-mono text-xs font-bold text-zinc-800 flex items-center gap-1.5 transform rotate-[-2deg]"
+          >
+            <Cpu className="w-3.5 h-3.5 text-amber-600" />
+            <span>Python &amp; AI</span>
+          </motion.div>
+
+        </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
