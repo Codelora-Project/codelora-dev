@@ -56,6 +56,8 @@ export default function CommandPaletteModal({
   // Reset query on open
   useEffect(() => {
     if (isOpen) {
+      // Reset input setiap dialog dibuka.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setQuery('');
     }
   }, [isOpen]);
@@ -204,7 +206,7 @@ export default function CommandPaletteModal({
             ) : (
               <div className="py-12 text-center text-zinc-500 space-y-2">
                 <Search className="w-8 h-8 text-zinc-600 mx-auto" />
-                <p className="text-xs">Tidak ada modul yang cocok dengan kata kunci "{query}".</p>
+                <p className="text-xs">Tidak ada modul yang cocok dengan kata kunci &quot;{query}&quot;.</p>
               </div>
             )}
           </div>

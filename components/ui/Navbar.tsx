@@ -14,6 +14,8 @@ export default function Navbar() {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
 
   useEffect(() => {
+    // Preferensi suara dibaca dari localStorage setelah hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsSoundOn(initSoundState());
 
     const handleKeyDown = (e: KeyboardEvent) => {
