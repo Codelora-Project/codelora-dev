@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from 'next/font/google';
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     >
       <body className="flex min-h-full flex-col bg-stone-100 font-sans text-zinc-900 selection:bg-amber-400 selection:text-zinc-950">
         {children}
+        <Analytics />
       </body>
     </html>
   );
