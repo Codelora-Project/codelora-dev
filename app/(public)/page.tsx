@@ -7,17 +7,21 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import CustomRequestSection from '@/components/sections/CustomRequestSection';
 import FAQSection from '@/components/sections/FAQSection';
 import AboutSection from '@/components/sections/AboutSection';
+import { getPublishedFAQs, getPublishedProducts, getPublishedTestimonials } from '@/lib/content/public-data';
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [products, faqs, testimonials] = await Promise.all([
+    getPublishedProducts(), getPublishedFAQs(), getPublishedTestimonials(),
+  ]);
   return (
     <>
       <HeroSection />
       <TechMarqueeSection />
-      <FeaturedCatalogSection />
+      <FeaturedCatalogSection products={products} />
       <CalculatorSection />
-      <TestimonialsSection />
+      <TestimonialsSection testimonials={testimonials} />
       <CustomRequestSection />
-      <FAQSection />
+      <FAQSection faqs={faqs} />
       <AboutSection />
     </>
   );

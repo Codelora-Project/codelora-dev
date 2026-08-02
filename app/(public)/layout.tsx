@@ -1,0 +1,43 @@
+import type { Metadata } from 'next';
+import Navbar from '@/components/ui/Navbar';
+import Footer from '@/components/ui/Footer';
+import FloatingWhatsApp from '@/components/ui/FloatingWhatsApp';
+import ProB2BSection from '@/components/sections/ProB2BSection';
+import SocialProofToast from '@/components/ui/SocialProofToast';
+import CustomCursor from '@/components/ui/CustomCursor';
+import StickyQuickBar from '@/components/ui/StickyQuickBar';
+import { PublicSettingsProvider } from '@/components/providers/PublicSettingsProvider';
+import { getPublishedProducts, getPublicSiteSettings } from '@/lib/content/public-data';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getPublicSiteSettings();
+  return {
+    metadataBase: new URL(settings.siteUrl),
+    title: { default: settings.seoTitle, template: `%s | ${settings.namaBisnis}` },
+    description: settings.seoDescription,
+    openGraph: { title: settings.seoTitle, description: settings.seoDescription, url: settings.siteUrl, siteName: settings.namaBisnis, locale: 'id_ID', type: 'website' },
+    twitter: { card: 'summary_large_image', title: settings.seoTitle, description: settings.seoDescription },
+  };
+}
+
+export default async function PublicLayout({ children }: { children: React.ReactNode }) {
+  const [settings, products] = await Promise.all([getPublicSiteSettings(), getPublishedProducts()]);
+  const jsonLdSchema = {
+    '@context': 'https://schema.org', '@type': 'ProfessionalService',
+    name: settings.namaBisnis, url: settings.siteUrl, description: settings.seoDescription,
+    telephone: `+${settings.nomorWhatsApp}`, address: { '@type': 'PostalAddress', addressCountry: 'ID' },
+  };
+  return (
+    <PublicSettingsProvider settings={settings}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }} />
+      <CustomCursor />
+      <Navbar products={products} />
+      <main className="flex-grow">{children}</main>
+      <ProB2BSection />
+      <Footer />
+      <FloatingWhatsApp />
+      <StickyQuickBar />
+      <SocialProofToast />
+    </PublicSettingsProvider>
+  );
+}

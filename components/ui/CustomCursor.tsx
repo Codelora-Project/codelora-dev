@@ -17,6 +17,8 @@ export default function CustomCursor() {
       return;
     }
 
+    // Visibilitas mengikuti capability pointer dari browser.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsVisible(true);
 
     // Inject cursor: none globally on html & body

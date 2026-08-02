@@ -4,10 +4,12 @@ import React, { useRef } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { Briefcase, ArrowUpRight, Building2, Sparkles } from 'lucide-react';
 import { buildStudioProLink } from '@/lib/whatsapp';
+import { usePublicSettings } from '@/components/providers/PublicSettingsProvider';
 
 export default function ProB2BSection() {
   const cardRef = useRef<HTMLDivElement>(null);
-  const b2bLink = buildStudioProLink();
+  const settings = usePublicSettings();
+  const b2bLink = buildStudioProLink(settings.nomorWhatsApp);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);

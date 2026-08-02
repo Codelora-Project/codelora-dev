@@ -2,11 +2,11 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { faqsData } from '@/data/faqs';
 import { HelpCircle, ChevronDown } from 'lucide-react';
+import type { FAQItem } from '@/types';
 
-export default function FAQSection() {
-  const [openId, setOpenId] = useState<string | null>(faqsData[0].id);
+export default function FAQSection({ faqs }: { faqs: FAQItem[] }) {
+  const [openId, setOpenId] = useState<string | null>(faqs[0]?.id ?? null);
 
   const toggleAccordion = (id: string) => {
     setOpenId(openId === id ? null : id);
@@ -32,7 +32,7 @@ export default function FAQSection() {
 
         {/* Accordion List */}
         <div className="space-y-4">
-          {faqsData.map((faq) => {
+          {faqs.map((faq) => {
             const isOpen = openId === faq.id;
             return (
               <div
@@ -73,6 +73,7 @@ export default function FAQSection() {
               </div>
             );
           })}
+          {faqs.length === 0 && <p className="rounded-xl border border-dashed border-zinc-300 bg-white p-8 text-center text-sm text-zinc-500">Belum ada FAQ yang dipublikasikan.</p>}
         </div>
 
       </div>

@@ -4,7 +4,6 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { productsData } from '@/data/products';
 import { Product } from '@/types';
 import { playClickSound } from '@/lib/audio';
 import {
@@ -20,12 +19,14 @@ import {
 } from 'lucide-react';
 
 interface CommandPaletteModalProps {
+  products: Product[];
   isOpen: boolean;
   onClose: () => void;
   onOpenDemo?: (product: Product) => void;
 }
 
 export default function CommandPaletteModal({
+  products,
   isOpen,
   onClose,
   onOpenDemo,
@@ -56,21 +57,23 @@ export default function CommandPaletteModal({
   // Reset query on open
   useEffect(() => {
     if (isOpen) {
+      // Reset input setiap dialog dibuka.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setQuery('');
     }
   }, [isOpen]);
 
   const filteredProducts = useMemo(() => {
-    if (!query.trim()) return productsData;
+    if (!query.trim()) return products;
     const q = query.toLowerCase();
-    return productsData.filter(
+    return products.filter(
       (p) =>
         p.judul.toLowerCase().includes(q) ||
         p.deskripsi.toLowerCase().includes(q) ||
         p.tags.some((t) => t.toLowerCase().includes(q)) ||
         p.slug.toLowerCase().includes(q)
     );
-  }, [query]);
+  }, [products, query]);
 
   const handleSelectProduct = (productId: string) => {
     playClickSound();
@@ -204,7 +207,7 @@ export default function CommandPaletteModal({
             ) : (
               <div className="py-12 text-center text-zinc-500 space-y-2">
                 <Search className="w-8 h-8 text-zinc-600 mx-auto" />
-                <p className="text-xs">Tidak ada modul yang cocok dengan kata kunci "{query}".</p>
+                <p className="text-xs">Tidak ada modul yang cocok dengan kata kunci &quot;{query}&quot;.</p>
               </div>
             )}
           </div>

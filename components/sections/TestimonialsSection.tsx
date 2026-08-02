@@ -2,7 +2,6 @@
 
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
-import { testimonialsData } from '@/data/testimonials';
 import { Testimonial } from '@/types';
 import { Star, Quote, CheckCircle2, UserCheck } from 'lucide-react';
 
@@ -88,7 +87,7 @@ function Testimonial3DCard({ testi }: { testi: Testimonial }) {
   );
 }
 
-export default function TestimonialsSection() {
+export default function TestimonialsSection({ testimonials }: { testimonials: Testimonial[] }) {
   return (
     <section id="testimoni" className="py-16 md:py-24 bg-stone-50 border-b border-stone-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -109,7 +108,7 @@ export default function TestimonialsSection() {
 
         {/* Testimonial Cards Grid with 3D Tilt */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {testimonialsData.map((testi, idx) => (
+          {testimonials.map((testi, idx) => (
             <motion.div
               key={testi.id}
               initial={{ opacity: 0, y: 20 }}
@@ -120,6 +119,7 @@ export default function TestimonialsSection() {
               <Testimonial3DCard testi={testi} />
             </motion.div>
           ))}
+          {testimonials.length === 0 && <p className="md:col-span-2 lg:col-span-3 rounded-xl border border-dashed border-zinc-300 bg-white p-8 text-center text-sm text-zinc-500">Belum ada testimoni yang dipublikasikan.</p>}
         </div>
 
       </div>

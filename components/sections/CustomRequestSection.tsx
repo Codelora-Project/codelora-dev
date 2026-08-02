@@ -3,12 +3,12 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { Lightbulb, Sparkles, ArrowRight, Video, FileCode2, CheckCircle2 } from 'lucide-react';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 export default function CustomRequestSection() {
   const cardRef = useRef<HTMLDivElement>(null);
-  const waLink = buildWhatsAppLink(
+  const waLink = useWhatsAppLink(
     undefined,
     "Halo Codelora Dev! Saya punya ide custom website / aplikasi sendiri dan mau konsultasi pengerjaannya dari nol."
   );

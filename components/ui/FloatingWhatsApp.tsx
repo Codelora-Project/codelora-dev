@@ -2,12 +2,12 @@
 
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 export default function FloatingWhatsApp() {
   const [showTooltip, setShowTooltip] = useState(true);
-  const waLink = buildWhatsAppLink(undefined, "Halo Codelora Dev! Saya mau tanya-tanya mengenai pengerjaan tugas / project web.");
+  const waLink = useWhatsAppLink();
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2">

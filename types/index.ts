@@ -1,5 +1,15 @@
 export type ProductCategory = 'akademik' | 'kreatif_lainnya';
 
+export type ContentStatus = 'draft' | 'published' | 'archived';
+
+export interface ContentMetadata {
+  status: ContentStatus;
+  urutan: number;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt?: string;
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -33,4 +43,27 @@ export interface FAQItem {
   pertanyaan: string;
   jawaban: string;
   kategori: 'akademik' | 'umum';
+}
+
+export type ManagedProduct = Product & ContentMetadata & { thumbnailPath: string };
+export type ManagedFAQ = FAQItem & ContentMetadata;
+export type ManagedTestimonial = Testimonial & ContentMetadata & { avatarPath?: string };
+
+export interface SiteSettings {
+  namaBisnis: string;
+  nomorWhatsApp: string;
+  pesanWhatsAppDefault: string;
+  siteUrl: string;
+  instagramUrl: string;
+  tiktokUrl: string;
+  seoTitle: string;
+  seoDescription: string;
+  updatedAt: string;
+}
+
+export interface AdminContentSnapshot {
+  products: ManagedProduct[];
+  faqs: ManagedFAQ[];
+  testimonials: ManagedTestimonial[];
+  settings: SiteSettings;
 }

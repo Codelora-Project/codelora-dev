@@ -2,13 +2,17 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { ShieldCheck, X, Sparkles } from 'lucide-react';
 
 export default function StickyQuickBar() {
   const [isVisible, setIsVisible] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
+  const waLink = useWhatsAppLink(
+    undefined,
+    "Halo Codelora Dev! Saya sedang melihat website dan ingin konsultasi bantuan tugas web / skripsi koding express."
+  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,11 +29,6 @@ export default function StickyQuickBar() {
   }, [isDismissed]);
 
   if (isDismissed) return null;
-
-  const waLink = buildWhatsAppLink(
-    undefined,
-    "Halo Codelora Dev! Saya sedang melihat website dan ingin konsultasi bantuan tugas web / skripsi koding express."
-  );
 
   return (
     <AnimatePresence>

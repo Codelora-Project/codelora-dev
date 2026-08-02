@@ -1,7 +1,7 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { productsData } from '@/data/products';
 import ProductCard from '@/components/ui/ProductCard';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { getProductFullDescription } from '@/lib/utils';
@@ -15,24 +15,39 @@ import {
   Zap,
   Terminal,
 } from 'lucide-react';
+import { getPublishedProduct, getPublishedProducts, getPublicSiteSettings } from '@/lib/content/public-data';
 
 interface PageProps {
   params: Promise<{ id: string }>;
 }
 
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id } = await params;
+  const product = await getPublishedProduct(id);
+  if (!product) return { title: 'Produk tidak ditemukan' };
+  return {
+    title: product.judul,
+    description: product.deskripsi,
+    openGraph: { title: product.judul, description: product.deskripsi, images: product.thumbnail ? [product.thumbnail] : [] },
+    twitter: { card: 'summary_large_image', title: product.judul, description: product.deskripsi, images: product.thumbnail ? [product.thumbnail] : [] },
+  };
+}
+
 export default async function ProductDetailPage({ params }: PageProps) {
   const { id } = await params;
-  const product = productsData.find((p) => p.id === id || p.slug === id);
+  const [product, products, settings] = await Promise.all([
+    getPublishedProduct(id), getPublishedProducts(), getPublicSiteSettings(),
+  ]);
 
   if (!product) {
     notFound();
   }
 
   const isAcademic = product.kategori === 'akademik';
-  const waLink = buildWhatsAppLink(product.judul);
+  const waLink = buildWhatsAppLink(product.judul, undefined, settings);
 
   // Recommendations (3 other products)
-  const relatedProducts = productsData
+  const relatedProducts = products
     .filter((p) => p.id !== product.id)
     .slice(0, 3);
 

@@ -3,17 +3,17 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { productsData } from '@/data/products';
 import ProductCard from '@/components/ui/ProductCard';
 import LiveDemoModal from '@/components/ui/LiveDemoModal';
 import { useLiveDemoModal } from '@/hooks/useLiveDemoModal';
 import { BookOpen, Sparkles, ArrowRight } from 'lucide-react';
+import type { Product } from '@/types';
 
-export default function FeaturedCatalogSection() {
+export default function FeaturedCatalogSection({ products }: { products: Product[] }) {
   const { demoProduct, isOpen, openDemo, closeDemo } = useLiveDemoModal();
 
   // Select featured items (mostly Academic & Edu)
-  const featuredProducts = productsData.filter((p) => p.unggulan);
+  const featuredProducts = products.filter((p) => p.unggulan);
 
   return (
     <section className="py-16 md:py-24 bg-stone-100">
