@@ -111,6 +111,10 @@ NEXT_PUBLIC_DEMO_ALLOWED_HOSTS=<host demo HTTPS dipisahkan koma, opsional>
 
 Jangan tambahkan database password atau service-role key. `.env.local` telah diabaikan Git.
 
+Untuk deployment Vercel, tambahkan juga `CRON_SECRET` berupa string acak minimal 16 karakter.
+Konfigurasi ini melindungi endpoint keep-alive harian dan tidak boleh diekspos sebagai variable
+`NEXT_PUBLIC_*`.
+
 Checkpoint: schema, Storage, admin, verification query, dan environment variable Development harus selesai sebelum integrasi diuji.
 
 ### 7. Seed data lama

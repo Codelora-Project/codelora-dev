@@ -4,13 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/refresh-content-snapshot.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
     "format": "prettier --write \"{app,components,hooks,lib,types}/**/*.{ts,tsx}\" \"*.ts\" \"scripts/*.mjs\"",
     "format:check": "prettier --check \"{app,components,hooks,lib,types}/**/*.{ts,tsx}\" \"*.ts\" \"scripts/*.mjs\"",
-    "types:supabase": "node scripts/generate-supabase-types.mjs"
+    "types:supabase": "node scripts/generate-supabase-types.mjs",
+    "snapshot:supabase": "node scripts/refresh-content-snapshot.mjs",
+    "keepalive:supabase": "node scripts/keep-supabase-active.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",
