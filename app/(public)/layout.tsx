@@ -33,16 +33,18 @@ export default async function PublicLayout({ children }: { children: React.React
   };
   return (
     <PublicSettingsProvider settings={settings}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }} />
-      <CustomCursor />
-      <AnnouncementBar />
-      <Navbar products={products} />
-      <main className="flex-grow">{children}</main>
-      <ProB2BSection />
-      <Footer />
-      <FloatingWhatsApp />
-      <StickyQuickBar />
-      <SocialProofToast />
+      <div className="public-site flex min-h-screen flex-col">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }} />
+        <CustomCursor />
+        <AnnouncementBar />
+        <Navbar products={products} />
+        <main className="flex-grow">{children}</main>
+        <ProB2BSection />
+        <Footer />
+        <FloatingWhatsApp />
+        <StickyQuickBar />
+        <SocialProofToast />
+      </div>
     </PublicSettingsProvider>
   );
 }

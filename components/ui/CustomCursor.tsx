@@ -7,6 +7,7 @@ export default function CustomCursor() {
   const [isHovered, setIsHovered] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
+  const [useNativeCursor, setUseNativeCursor] = useState(false);
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -24,17 +25,14 @@ export default function CustomCursor() {
     // Inject cursor: none globally on html & body
     document.documentElement.classList.add('custom-cursor-active');
 
-    const onMouseMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
-    };
-
-    const onMouseDown = () => setIsClicking(true);
-    const onMouseUp = () => setIsClicking(false);
-
-    const onMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
+    const updateCursorTarget = (target: HTMLElement | null) => {
       if (!target) return;
+
+      const isNativeCursorZone = Boolean(
+        target.closest('input, textarea, select, [contenteditable="true"], [role="textbox"], [data-native-cursor]')
+      );
+
+      setUseNativeCursor(isNativeCursorZone);
 
       const isInteractive = Boolean(
         target.closest('a, button, input, select, textarea, [role="button"], .group, [data-cursor="hover"]')
@@ -43,24 +41,31 @@ export default function CustomCursor() {
       setIsHovered(isInteractive);
     };
 
+    const onMouseMove = (e: MouseEvent) => {
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
+      updateCursorTarget(e.target as HTMLElement | null);
+    };
+
+    const onMouseDown = () => setIsClicking(true);
+    const onMouseUp = () => setIsClicking(false);
+
     window.addEventListener('mousemove', onMouseMove);
     window.addEventListener('mousedown', onMouseDown);
     window.addEventListener('mouseup', onMouseUp);
-    window.addEventListener('mouseover', onMouseOver);
 
     return () => {
       document.documentElement.classList.remove('custom-cursor-active');
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mouseup', onMouseUp);
-      window.removeEventListener('mouseover', onMouseOver);
     };
   }, [mouseX, mouseY]);
 
-  if (!isVisible) return null;
+  if (!isVisible || useNativeCursor) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[999999] overflow-hidden select-none">
+    <div data-custom-cursor className="pointer-events-none fixed inset-0 z-[999999] overflow-hidden select-none">
       <motion.div
         style={{
           x: mouseX,
