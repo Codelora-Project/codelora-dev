@@ -46,6 +46,8 @@ Migration awal tidak dirancang untuk dijalankan ulang karena enum dan tabel suda
 
 Setelah migration awal, jalankan [002_branding_settings.sql](../supabase/migrations/002_branding_settings.sql). Migration additive ini menambahkan aset branding, tagline, informasi Footer, email, jam operasional, dan pengumuman. Untuk proyek yang sudah aktif, cukup jalankan migration `002`; jangan jalankan ulang migration awal atau seed.
 
+Setelah itu jalankan [003_security_and_atomic_reorder.sql](../supabase/migrations/003_security_and_atomic_reorder.sql). Migration ini menambahkan constraint URL/media dan RPC transaction `swap_content_order`. Migration `003` wajib selesai sebelum kode aplikasi terbaru dideploy. Jika perlu membatalkannya, tinjau [rollback 003](../supabase/rollback/003_security_and_atomic_reorder.rollback.sql) terlebih dahulu.
+
 Rollback tersedia di [001_initial_content.rollback.sql](../supabase/rollback/001_initial_content.rollback.sql), tetapi bersifat destruktif dan hanya digunakan setelah backup serta peninjauan khusus.
 
 ### 3. Buat bucket Storage melalui UI
@@ -104,6 +106,7 @@ Salin `.env.example` menjadi `.env.local`, lalu isi sendiri:
 CONTENT_SOURCE=static
 NEXT_PUBLIC_SUPABASE_URL=<Project URL Development>
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<Publishable key Development>
+NEXT_PUBLIC_DEMO_ALLOWED_HOSTS=<host demo HTTPS dipisahkan koma, opsional>
 ```
 
 Jangan tambahkan database password atau service-role key. `.env.local` telah diabaikan Git.
@@ -140,3 +143,17 @@ Gunakan urutan berikut pada Development lebih dahulu, lalu ulangi pada Productio
 6. Unggah logo Navbar/Admin, logo Footer, favicon, dan OG Image melalui **Admin → Pengaturan**.
 
 Jangan menjalankan ulang `seed.sql` saat upgrade branding karena seed dapat menimpa konten yang telah diedit. Jika perlu rollback aplikasi, promosikan deployment Vercel sebelumnya; kolom dan bucket additive aman dibiarkan tersedia.
+
+## Upgrade keamanan dan reorder atomik
+
+Untuk proyek Development atau Production yang schema awalnya sudah aktif:
+
+1. Backup database dan tinjau migration `003`.
+2. Jalankan [003_security_and_atomic_reorder.sql](../supabase/migrations/003_security_and_atomic_reorder.sql).
+3. Pastikan function `swap_content_order` tersedia dan hanya dapat dijalankan role `authenticated`.
+4. Uji reorder FAQ dan testimoni menggunakan akun admin.
+5. Deploy kode aplikasi setelah migration berhasil.
+
+Jangan membalik urutan langkah 2 dan 5 karena versi repository terbaru memanggil RPC tersebut.
+
+Setelah perubahan schema berikutnya, tipe TypeScript dapat disinkronkan menggunakan `npm run types:supabase` seperti dijelaskan di README.

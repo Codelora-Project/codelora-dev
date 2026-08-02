@@ -41,8 +41,8 @@ export default function TerminalOutputConsole({
                   log.includes('STATUS 200') || log.includes('100%') || log.includes('BERHASIL')
                     ? 'text-emerald-300 font-bold'
                     : log.includes('Garansi') || log.includes('LIVE')
-                    ? 'text-amber-300 font-bold'
-                    : 'text-zinc-300'
+                      ? 'text-amber-300 font-bold'
+                      : 'text-zinc-300'
                 }
               >
                 {log}

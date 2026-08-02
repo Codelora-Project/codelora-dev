@@ -1,6 +1,15 @@
 import { formatRupiah } from '@/lib/admin/validation';
+import { normalizeHttpUrl } from '@/lib/security';
 import type { FAQRow, ProductRow, SiteSettingsRow, TestimonialRow } from '@/lib/supabase/database.types';
-import type { ManagedFAQ, ManagedProduct, ManagedTestimonial, Product, SiteSettings, Testimonial } from '@/types';
+import type {
+  FAQItem,
+  ManagedFAQ,
+  ManagedProduct,
+  ManagedTestimonial,
+  Product,
+  SiteSettings,
+  Testimonial,
+} from '@/types';
 
 export type MediaBucket = 'product-images' | 'testimonial-avatars' | 'brand-assets';
 
@@ -12,7 +21,11 @@ export function isManagedStoragePath(value: string | null | undefined): value is
   return Boolean(value && !isExternalMedia(value) && !value.startsWith('data:'));
 }
 
-export function resolveMediaUrl(projectUrl: string, bucket: MediaBucket, value: string | null | undefined): string {
+export function resolveMediaUrl(
+  projectUrl: string,
+  bucket: MediaBucket,
+  value: string | null | undefined,
+): string {
   if (!value) return '';
   if (isExternalMedia(value) || value.startsWith('data:')) return value;
   const encodedPath = value.split('/').map(encodeURIComponent).join('/');
@@ -46,15 +59,41 @@ export function productRowToManaged(row: ProductRow, projectUrl: string): Manage
 }
 
 export function productRowToPublic(row: ProductRow, projectUrl: string): Product {
-  const { thumbnailPath: _thumbnailPath, status: _status, urutan: _urutan, createdAt: _createdAt, updatedAt: _updatedAt, publishedAt: _publishedAt, ...product } = productRowToManaged(row, projectUrl);
-  return product;
+  const product = productRowToManaged(row, projectUrl);
+  return {
+    id: product.id,
+    slug: product.slug,
+    judul: product.judul,
+    kategori: product.kategori,
+    thumbnail: product.thumbnail,
+    deskripsi: product.deskripsi,
+    deskripsiLengkap: product.deskripsiLengkap,
+    unggulan: product.unggulan,
+    harga_mulai_dari: product.harga_mulai_dari,
+    harga_number: product.harga_number,
+    nego: product.nego,
+    fitur: product.fitur,
+    estimasi: product.estimasi,
+    tags: product.tags,
+    demoUrl: product.demoUrl,
+  };
+}
+
+export function faqRowToPublic(row: FAQRow): FAQItem {
+  return { id: row.id, pertanyaan: row.question, jawaban: row.answer, kategori: row.category };
 }
 
 export function faqRowToManaged(row: FAQRow): ManagedFAQ {
   return {
-    id: row.id, pertanyaan: row.question, jawaban: row.answer, kategori: row.category,
-    status: row.status, urutan: row.sort_order, createdAt: row.created_at,
-    updatedAt: row.updated_at, publishedAt: row.published_at ?? undefined,
+    id: row.id,
+    pertanyaan: row.question,
+    jawaban: row.answer,
+    kategori: row.category,
+    status: row.status,
+    urutan: row.sort_order,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    publishedAt: row.published_at ?? undefined,
   };
 }
 
@@ -77,8 +116,16 @@ export function testimonialRowToManaged(row: TestimonialRow, projectUrl: string)
 }
 
 export function testimonialRowToPublic(row: TestimonialRow, projectUrl: string): Testimonial {
-  const { avatarPath: _avatarPath, status: _status, urutan: _urutan, createdAt: _createdAt, updatedAt: _updatedAt, publishedAt: _publishedAt, ...testimonial } = testimonialRowToManaged(row, projectUrl);
-  return testimonial;
+  const testimonial = testimonialRowToManaged(row, projectUrl);
+  return {
+    id: testimonial.id,
+    nama_pembeli: testimonial.nama_pembeli,
+    role: testimonial.role,
+    isi_testimoni: testimonial.isi_testimoni,
+    rating: testimonial.rating,
+    kategori: testimonial.kategori,
+    avatarUrl: testimonial.avatarUrl,
+  };
 }
 
 export function settingsRowToDomain(row: SiteSettingsRow, projectUrl: string): SiteSettings {
@@ -100,9 +147,9 @@ export function settingsRowToDomain(row: SiteSettingsRow, projectUrl: string): S
     footerDescription: row.footer_description,
     announcementEnabled: row.announcement_enabled,
     announcementText: row.announcement_text ?? '',
-    siteUrl: row.site_url,
-    instagramUrl: row.instagram_url ?? '',
-    tiktokUrl: row.tiktok_url ?? '',
+    siteUrl: normalizeHttpUrl(row.site_url) ?? 'https://codelora-dev.com',
+    instagramUrl: normalizeHttpUrl(row.instagram_url) ?? '',
+    tiktokUrl: normalizeHttpUrl(row.tiktok_url) ?? '',
     seoTitle: row.seo_title,
     seoDescription: row.seo_description,
     updatedAt: row.updated_at,

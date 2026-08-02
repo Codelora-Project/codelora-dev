@@ -7,7 +7,13 @@ import type { SiteSettings } from '@/types';
 
 const PublicSettingsContext = createContext<SiteSettings>(DEFAULT_SITE_SETTINGS);
 
-export function PublicSettingsProvider({ settings, children }: { settings: SiteSettings; children: React.ReactNode }) {
+export function PublicSettingsProvider({
+  settings,
+  children,
+}: {
+  settings: SiteSettings;
+  children: React.ReactNode;
+}) {
   return <PublicSettingsContext.Provider value={settings}>{children}</PublicSettingsContext.Provider>;
 }
 

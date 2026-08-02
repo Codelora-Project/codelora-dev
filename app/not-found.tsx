@@ -5,13 +5,7 @@ import Link from 'next/link';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
-import {
-  Home,
-  Search,
-  Terminal,
-  AlertTriangle,
-  Code2,
-} from 'lucide-react';
+import { Home, Search, Terminal, AlertTriangle, Code2 } from 'lucide-react';
 
 export default function NotFoundPage() {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -42,13 +36,12 @@ export default function NotFoundPage() {
 
   const waLink = buildWhatsAppLink(
     undefined,
-    "Halo Codelora Dev! Saya sedang mencari halaman di website tapi nyasar ke 404, boleh minta rekomendasi layanan tugas/skripsi?"
+    'Halo Codelora Dev! Saya sedang mencari halaman di website tapi nyasar ke 404, boleh minta rekomendasi layanan tugas/skripsi?',
   );
 
   return (
     <div className="py-16 md:py-24 bg-stone-100 min-h-[85vh] flex items-center justify-center p-4">
       <div className="max-w-3xl w-full mx-auto pt-6" style={{ perspective: '1200px' }}>
-        
         {/* 3D Terminal 404 Window Card */}
         <motion.div
           ref={cardRef}
@@ -94,7 +87,6 @@ export default function NotFoundPage() {
 
           {/* Terminal Error Body */}
           <div className="p-6 sm:p-8 space-y-6" style={{ transform: 'translateZ(20px)' }}>
-            
             {/* Big 404 Title */}
             <div className="space-y-2 text-center sm:text-left">
               <h1 className="text-6xl sm:text-7xl font-black text-amber-400 font-mono tracking-tighter drop-shadow-md">
@@ -104,7 +96,8 @@ export default function NotFoundPage() {
                 Oops! Halaman Tidak Ditemukan
               </h2>
               <p className="text-xs sm:text-sm text-zinc-400 font-sans max-w-lg">
-                Halaman yang Anda cari mungkin sudah lulus sidang, direvisi dosen pembimbing, atau alamat URL yang dimasukkan salah.
+                Halaman yang Anda cari mungkin sudah lulus sidang, direvisi dosen pembimbing, atau alamat URL
+                yang dimasukkan salah.
               </p>
             </div>
 
@@ -118,7 +111,7 @@ export default function NotFoundPage() {
                 <span>ErrCode: #ERR_404_PAGE_MISSING</span>
               </div>
               <pre className="text-rose-300/90 whitespace-pre-wrap text-[11px] pt-1">
-{`try {
+                {`try {
   await CodeloraDev.loadRoute(currentUrl);
 } catch (error) {
   // ⚠️ Halaman tidak ditemukan di server!
@@ -159,10 +152,8 @@ export default function NotFoundPage() {
                 <span className="hidden sm:inline">Tanya CS WA</span>
               </a>
             </div>
-
           </div>
         </motion.div>
-
       </div>
     </div>
   );

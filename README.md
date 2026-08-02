@@ -1,42 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Codelora Dev
 
-## Getting Started
+Website katalog dan CMS berbasis Next.js 16, Supabase Auth, PostgreSQL/RLS, dan Supabase Storage.
 
-First, run the development server:
+## Menjalankan lokal
+
+1. Salin `.env.example` menjadi `.env.local`.
+2. Isi Project URL dan publishable key Supabase. Jangan gunakan service-role key.
+3. Jalankan:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Website tersedia di `http://localhost:3000` dan dashboard di `http://localhost:3000/admin/login`.
 
-Dashboard admin tersedia di [http://localhost:3000/admin/login](http://localhost:3000/admin/login) dan menggunakan Supabase Auth, Database, serta Storage. Hanya pengguna yang tercatat pada `admin_profiles` yang dapat masuk.
+`CONTENT_SOURCE=static` memakai data lokal. `CONTENT_SOURCE=supabase` membaca konten published langsung dari Supabase tanpa fallback diam-diam.
 
-Menu **Admin → Pengaturan** mengelola identitas bisnis, logo Navbar/Admin, logo Footer, favicon, OG Image, kontak, pengumuman, media sosial, dan SEO. Aset branding disimpan pada bucket public `brand-assets` dan tetap dilindungi policy upload admin.
+## Quality gates
 
-Konfigurasi Supabase dilakukan manual mengikuti [`docs/supabase-manual-setup.md`](docs/supabase-manual-setup.md). Pertahankan `CONTENT_SOURCE=static` sampai integration test dan seed Development selesai; Production memiliki checkpoint terpisah.
+```bash
+npm test
+npm run lint
+npm run build
+npm audit
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Semua quality gate harus lulus sebelum deployment. Konfigurasi dan migration Supabase dilakukan manual mengikuti [panduan setup](docs/supabase-manual-setup.md).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Supabase
 
-## Learn More
+Urutan migration saat ini:
 
-To learn more about Next.js, take a look at the following resources:
+1. `001_initial_content.sql`
+2. `002_branding_settings.sql`
+3. `003_security_and_atomic_reorder.sql`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Migration `003` harus dijalankan sebelum deployment kode ini karena repository menggunakan RPC `swap_content_order`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Untuk memperbarui tipe database setelah perubahan schema, login melalui Supabase CLI lalu jalankan:
 
-## Deploy on Vercel
+```powershell
+$env:SUPABASE_PROJECT_ID='project-reference'
+npm run types:supabase
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Project reference bukan secret, tetapi access token CLI tetap harus disimpan hanya di perangkat lokal.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Live demo
+
+Iframe hanya memuat host HTTPS yang masuk allowlist. Tambahkan host milik sendiri bila diperlukan:
+
+```text
+NEXT_PUBLIC_DEMO_ALLOWED_HOSTS=preview.example.com,demo.example.com
+```
+
+URL lain tetap dapat dibuka di tab baru, tetapi tidak dieksekusi sebagai iframe di dalam website.
+
+## Deployment
+
+- Development dan Production harus memakai proyek Supabase terpisah.
+- Jalankan migration dan verifikasi database sebelum deployment aplikasi.
+- Jangan commit `.env.local`, password database, service-role key, atau access token.
+- Seed hanya untuk instalasi awal; jangan jalankan ulang pada database yang kontennya sudah diedit tanpa backup dan peninjauan.

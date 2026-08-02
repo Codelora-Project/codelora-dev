@@ -2,7 +2,7 @@
 
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
-import { Briefcase, ArrowUpRight, Building2, Sparkles } from 'lucide-react';
+import { Briefcase, ArrowUpRight, Building2 } from 'lucide-react';
 import { buildStudioProLink } from '@/lib/whatsapp';
 import { usePublicSettings } from '@/components/providers/PublicSettingsProvider';
 
@@ -37,7 +37,6 @@ export default function ProB2BSection() {
   return (
     <section className="py-12 bg-zinc-950 text-white border-t border-zinc-800 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{ perspective: '1200px' }}>
-        
         <motion.div
           ref={cardRef}
           onMouseMove={handleMouseMove}
@@ -74,7 +73,9 @@ export default function ProB2BSection() {
                 Mewakili Perusahaan, Bisnis, atau UMKM?
               </h3>
               <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl leading-relaxed">
-                Jika Anda membutuhkan pembuatan website perusahaan (Company Profile), E-Commerce, Sistem Manajemen Enterprise, atau Aplikasi Mobile custom, kunjungi divisi B2B kami di Codelora Studio.
+                Jika Anda membutuhkan pembuatan website perusahaan (Company Profile), E-Commerce, Sistem
+                Manajemen Enterprise, atau Aplikasi Mobile custom, kunjungi divisi B2B kami di Codelora
+                Studio.
               </p>
             </div>
           </div>
@@ -91,9 +92,7 @@ export default function ProB2BSection() {
               <ArrowUpRight className="w-4 h-4 text-zinc-950 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
             </a>
           </div>
-
         </motion.div>
-
       </div>
     </section>
   );

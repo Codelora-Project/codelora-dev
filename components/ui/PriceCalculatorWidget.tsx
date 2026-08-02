@@ -13,11 +13,31 @@ interface ServiceOption {
 }
 
 const SERVICES: ServiceOption[] = [
-  { id: 'skripsi', name: 'Pendampingan & Bantuan Skripsi Web Fullstack', basePrice: 350000, category: 'akademik' },
+  {
+    id: 'skripsi',
+    name: 'Pendampingan & Bantuan Skripsi Web Fullstack',
+    basePrice: 350000,
+    category: 'akademik',
+  },
   { id: 'tugas', name: 'Pembuatan Web Tugas Praktikum / Kuliah', basePrice: 150000, category: 'akademik' },
-  { id: 'mentoring', name: 'Mentoring & Debugging 1-on-1 (Private GMeet)', basePrice: 95000, category: 'akademik' },
-  { id: 'starter', name: 'Starter Kit & Source Code Template Skripsi', basePrice: 199000, category: 'akademik' },
-  { id: 'bucin', name: 'Website Bucin & Kado Ultah Digital Interaktif', basePrice: 85000, category: 'kreatif' },
+  {
+    id: 'mentoring',
+    name: 'Mentoring & Debugging 1-on-1 (Private GMeet)',
+    basePrice: 95000,
+    category: 'akademik',
+  },
+  {
+    id: 'starter',
+    name: 'Starter Kit & Source Code Template Skripsi',
+    basePrice: 199000,
+    category: 'akademik',
+  },
+  {
+    id: 'bucin',
+    name: 'Website Bucin & Kado Ultah Digital Interaktif',
+    basePrice: 85000,
+    category: 'kreatif',
+  },
 ];
 
 const DEADLINES = [
@@ -33,12 +53,12 @@ export default function PriceCalculatorWidget() {
 
   const selectedService = useMemo(
     () => SERVICES.find((s) => s.id === selectedServiceId) || SERVICES[0],
-    [selectedServiceId]
+    [selectedServiceId],
   );
 
   const selectedDeadline = useMemo(
     () => DEADLINES.find((d) => d.id === selectedDeadlineId) || DEADLINES[1],
-    [selectedDeadlineId]
+    [selectedDeadlineId],
   );
 
   const estimatedPrice = useMemo(() => {
@@ -60,7 +80,6 @@ export default function PriceCalculatorWidget() {
 
   return (
     <div className="bg-zinc-900 text-white rounded-3xl p-6 sm:p-8 border border-zinc-800 shadow-2xl shadow-black/50 space-y-6">
-      
       {/* Widget Minimalist Dark Header */}
       <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
         <div className="flex items-center gap-3">
@@ -68,7 +87,9 @@ export default function PriceCalculatorWidget() {
             <Calculator className="w-5 h-5 text-amber-400" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-white tracking-tight font-mono">Kalkulator Estimasi Biaya</h3>
+            <h3 className="text-base font-bold text-white tracking-tight font-mono">
+              Kalkulator Estimasi Biaya
+            </h3>
             <p className="text-xs text-zinc-400">Simulasi harga &amp; estimasi waktu transparan</p>
           </div>
         </div>
@@ -79,12 +100,9 @@ export default function PriceCalculatorWidget() {
 
       {/* Inputs Form Container */}
       <div className="space-y-5 text-xs">
-        
         {/* Step 1: Sleek Dark Dropdown Select */}
         <div className="space-y-2">
-          <label className="block text-zinc-300 font-bold font-mono">
-            1. Pilih Jenis Layanan / Tugas:
-          </label>
+          <label className="block text-zinc-300 font-bold font-mono">1. Pilih Jenis Layanan / Tugas:</label>
           <div className="relative">
             <select
               value={selectedServiceId}
@@ -103,9 +121,7 @@ export default function PriceCalculatorWidget() {
 
         {/* Step 2: Dark Segmented Control Bar */}
         <div className="space-y-2">
-          <label className="block text-zinc-300 font-bold font-mono">
-            2. Target Deadline Pengerjaan:
-          </label>
+          <label className="block text-zinc-300 font-bold font-mono">2. Target Deadline Pengerjaan:</label>
           <div className="grid grid-cols-3 gap-2 bg-zinc-950 p-1.5 rounded-xl border border-zinc-800">
             {DEADLINES.map((d) => {
               const isActive = selectedDeadlineId === d.id;
@@ -138,7 +154,6 @@ export default function PriceCalculatorWidget() {
             <span>Tambah Sesi Live Screen-Share 1-on-1 GMeet (+ Rp 25.000)</span>
           </label>
         </div>
-
       </div>
 
       {/* Dark Output Highlight Box */}
@@ -164,7 +179,6 @@ export default function PriceCalculatorWidget() {
           <span>Kirim Brief via WA</span>
         </a>
       </div>
-
     </div>
   );
 }

@@ -1,22 +1,12 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import Link from 'next/link';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Product } from '@/types';
 import { playClickSound } from '@/lib/audio';
-import {
-  Search,
-  X,
-  Code,
-  Heart,
-  Play,
-  ArrowRight,
-  Sparkles,
-  Command,
-  BookOpen,
-} from 'lucide-react';
+import PublicImage from './PublicImage';
+import { Search, X, Code, Heart, Play, ArrowRight, Sparkles } from 'lucide-react';
 
 interface CommandPaletteModalProps {
   products: Product[];
@@ -33,6 +23,9 @@ export default function CommandPaletteModal({
 }: CommandPaletteModalProps) {
   const router = useRouter();
   const [query, setQuery] = useState('');
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   // Close on ESC key or Ctrl+K toggle
   useEffect(() => {
@@ -63,6 +56,39 @@ export default function CommandPaletteModal({
     }
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    searchRef.current?.focus();
+
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener('keydown', trapFocus);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', trapFocus);
+      previousFocusRef.current?.focus();
+    };
+  }, [isOpen]);
+
   const filteredProducts = useMemo(() => {
     if (!query.trim()) return products;
     const q = query.toLowerCase();
@@ -71,14 +97,14 @@ export default function CommandPaletteModal({
         p.judul.toLowerCase().includes(q) ||
         p.deskripsi.toLowerCase().includes(q) ||
         p.tags.some((t) => t.toLowerCase().includes(q)) ||
-        p.slug.toLowerCase().includes(q)
+        p.slug.toLowerCase().includes(q),
     );
   }, [products, query]);
 
-  const handleSelectProduct = (productId: string) => {
+  const handleSelectProduct = (product: Product) => {
     playClickSound();
     onClose();
-    router.push(`/produk/${productId}`);
+    router.push(`/produk/${product.slug}`);
   };
 
   const handleTriggerDemo = (product: Product) => {
@@ -94,9 +120,13 @@ export default function CommandPaletteModal({
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-[99999] flex items-start justify-center pt-16 sm:pt-24 p-4 overflow-y-auto">
-        
         {/* Backdrop Overlay */}
         <motion.div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Pencarian produk"
+          tabIndex={-1}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -117,8 +147,8 @@ export default function CommandPaletteModal({
             <div className="flex items-center gap-2.5 flex-grow">
               <Search className="w-4 h-4 text-amber-400 shrink-0" />
               <input
+                ref={searchRef}
                 type="text"
-                autoFocus
                 placeholder="Ketik kata kunci (Next.js, Skripsi, Mentoring, Bucin...)"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -132,6 +162,7 @@ export default function CommandPaletteModal({
               </kbd>
               <button
                 onClick={onClose}
+                aria-label="Tutup pencarian"
                 className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
               >
                 <X className="w-4 h-4" />
@@ -148,13 +179,22 @@ export default function CommandPaletteModal({
                   className="group bg-zinc-900/80 hover:bg-zinc-900 p-3 rounded-xl border border-zinc-800/80 hover:border-amber-400/40 transition-all flex items-center justify-between gap-3"
                 >
                   <div
-                    onClick={() => handleSelectProduct(product.id)}
+                    onClick={() => handleSelectProduct(product)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        handleSelectProduct(product);
+                      }
+                    }}
+                    role="button"
+                    tabIndex={0}
                     className="flex items-center gap-3 min-w-0 cursor-pointer flex-grow"
                   >
                     <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-zinc-800 border border-zinc-700">
-                      <img
+                      <PublicImage
                         src={product.thumbnail}
                         alt={product.judul}
+                        sizes="48px"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                       />
                     </div>
@@ -195,7 +235,7 @@ export default function CommandPaletteModal({
                     )}
 
                     <button
-                      onClick={() => handleSelectProduct(product.id)}
+                      onClick={() => handleSelectProduct(product)}
                       className="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white border border-zinc-700 text-[10px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition-colors"
                     >
                       <span>Detail</span>
@@ -216,7 +256,8 @@ export default function CommandPaletteModal({
           <div className="bg-zinc-950 px-4 py-2.5 border-t border-zinc-800 flex items-center justify-between text-[10px] font-mono text-zinc-500 shrink-0">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 py-0.5 bg-zinc-800 text-zinc-400 rounded">Ctrl</kbd> + <kbd className="px-1.5 py-0.5 bg-zinc-800 text-zinc-400 rounded">K</kbd> Toggle Palette
+                <kbd className="px-1.5 py-0.5 bg-zinc-800 text-zinc-400 rounded">Ctrl</kbd> +{' '}
+                <kbd className="px-1.5 py-0.5 bg-zinc-800 text-zinc-400 rounded">K</kbd> Toggle Palette
               </span>
             </div>
 
@@ -225,7 +266,6 @@ export default function CommandPaletteModal({
               <span>Codelora Dev Quick Finder</span>
             </div>
           </div>
-
         </motion.div>
       </div>
     </AnimatePresence>

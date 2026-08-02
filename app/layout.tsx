@@ -11,7 +11,10 @@ const geistMono = Geist_Mono({ variable: '--font-mono', subsets: ['latin'], disp
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}>
+    <html
+      lang="id"
+      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
+    >
       <body className="flex min-h-full flex-col bg-stone-100 font-sans text-zinc-900 selection:bg-amber-400 selection:text-zinc-950">
         {children}
       </body>

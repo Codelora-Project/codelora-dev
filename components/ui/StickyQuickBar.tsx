@@ -4,14 +4,14 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
-import { ShieldCheck, X, Sparkles } from 'lucide-react';
+import { X, Sparkles } from 'lucide-react';
 
 export default function StickyQuickBar() {
   const [isVisible, setIsVisible] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
   const waLink = useWhatsAppLink(
     undefined,
-    "Halo Codelora Dev! Saya sedang melihat website dan ingin konsultasi bantuan tugas web / skripsi koding express."
+    'Halo Codelora Dev! Saya sedang melihat website dan ingin konsultasi bantuan tugas web / skripsi koding express.',
   );
 
   useEffect(() => {
@@ -41,7 +41,6 @@ export default function StickyQuickBar() {
           className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9990] w-[94%] max-w-2xl"
         >
           <div className="relative bg-zinc-950/95 text-white p-3 sm:p-3.5 rounded-2xl border border-zinc-700/90 shadow-2xl backdrop-blur-xl flex items-center justify-between gap-3 overflow-hidden select-none">
-            
             {/* Ambient Accent Light Glow */}
             <div className="absolute inset-0 bg-gradient-to-r from-amber-500/10 via-transparent to-amber-500/10 pointer-events-none" />
 
@@ -84,7 +83,6 @@ export default function StickyQuickBar() {
                 <X className="w-4 h-4" />
               </button>
             </div>
-
           </div>
         </motion.div>
       )}

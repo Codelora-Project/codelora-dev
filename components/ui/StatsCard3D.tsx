@@ -2,7 +2,7 @@
 
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
-import { Terminal, Award, Sparkles, TrendingUp } from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 
 export default function StatsCard3D() {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -79,11 +79,17 @@ export default function StatsCard3D() {
           className="flex items-center justify-between border-b border-zinc-800/90 pb-4 font-mono text-xs text-zinc-400 mb-6"
           style={{ transform: 'translateZ(35px)', transformStyle: 'preserve-3d' }}
         >
-          <span className="flex items-center gap-2 font-bold text-zinc-200" style={{ transform: 'translateZ(45px)' }}>
+          <span
+            className="flex items-center gap-2 font-bold text-zinc-200"
+            style={{ transform: 'translateZ(45px)' }}
+          >
             <span className="text-amber-400 font-black">&gt;_</span>
             <span>codelora-stats.json</span>
           </span>
-          <span className="text-amber-400 font-bold bg-amber-400/10 px-2.5 py-0.5 rounded border border-amber-400/20" style={{ transform: 'translateZ(45px)' }}>
+          <span
+            className="text-amber-400 font-bold bg-amber-400/10 px-2.5 py-0.5 rounded border border-amber-400/20"
+            style={{ transform: 'translateZ(45px)' }}
+          >
             v2.1
           </span>
         </div>
@@ -102,9 +108,7 @@ export default function StatsCard3D() {
             <p className="text-2xl sm:text-3xl font-black text-amber-400 group-hover/stat:scale-105 transition-transform origin-left">
               150+
             </p>
-            <p className="text-[11px] text-zinc-400 font-sans font-semibold mt-1">
-              Project Skripsi Web
-            </p>
+            <p className="text-[11px] text-zinc-400 font-sans font-semibold mt-1">Project Skripsi Web</p>
           </motion.div>
 
           {/* Stat 2 */}
@@ -116,9 +120,7 @@ export default function StatsCard3D() {
             <p className="text-2xl sm:text-3xl font-black text-amber-400 group-hover/stat:scale-105 transition-transform origin-left">
               99%
             </p>
-            <p className="text-[11px] text-zinc-400 font-sans font-semibold mt-1">
-              Garansi Lulus Sidang
-            </p>
+            <p className="text-[11px] text-zinc-400 font-sans font-semibold mt-1">Garansi Lulus Sidang</p>
           </motion.div>
 
           {/* Stat 3 */}
@@ -130,9 +132,7 @@ export default function StatsCard3D() {
             <p className="text-2xl sm:text-3xl font-black text-amber-400 group-hover/stat:scale-105 transition-transform origin-left">
               24/7
             </p>
-            <p className="text-[11px] text-zinc-400 font-sans font-semibold mt-1">
-              Fast Response WA
-            </p>
+            <p className="text-[11px] text-zinc-400 font-sans font-semibold mt-1">Fast Response WA</p>
           </motion.div>
 
           {/* Stat 4 */}
@@ -144,9 +144,7 @@ export default function StatsCard3D() {
             <p className="text-2xl sm:text-3xl font-black text-amber-400 group-hover/stat:scale-105 transition-transform origin-left">
               4.9/5
             </p>
-            <p className="text-[11px] text-zinc-400 font-sans font-semibold mt-1">
-              Rating Mahasiswa
-            </p>
+            <p className="text-[11px] text-zinc-400 font-sans font-semibold mt-1">Rating Mahasiswa</p>
           </motion.div>
         </div>
 

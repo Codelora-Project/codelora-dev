@@ -138,3 +138,9 @@ html.custom-cursor-active .public-site:has([data-native-cursor]:hover) [data-cus
     scroll-behavior: auto !important;
   }
 }
+
+@media (forced-colors: active) {
+  [data-custom-cursor] {
+    display: none !important;
+  }
+}

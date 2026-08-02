@@ -12,19 +12,20 @@ import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 export default function HeroSection() {
   const waLink = useWhatsAppLink(
     undefined,
-    "Halo Codelora Dev! Saya mahasiswa/siswa butuh konsultasi bantuan tugas web / skripsi koding."
+    'Halo Codelora Dev! Saya mahasiswa/siswa butuh konsultasi bantuan tugas web / skripsi koding.',
   );
 
   return (
     <section className="relative overflow-hidden pt-8 pb-16 md:pt-20 md:pb-28 bg-gradient-to-b from-stone-100 via-stone-50 to-stone-100 border-b border-stone-200">
       {/* Decorative Background Code Pattern */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none font-mono text-xs select-none overflow-hidden leading-relaxed text-zinc-950">
-        {`function solveStudentTugas() { const deadline = "besok"; const stressLevel = 99; return CodeloraDev.bantuProgramSkripsi({ revisiGaransi: true, hargaNego: true }); }`.repeat(20)}
+        {`function solveStudentTugas() { const deadline = "besok"; const stressLevel = 99; return CodeloraDev.bantuProgramSkripsi({ revisiGaransi: true, hargaNego: true }); }`.repeat(
+          20,
+        )}
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          
           {/* Left Column: Headline & Action */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -37,12 +38,17 @@ export default function HeroSection() {
 
             {/* Main Headline */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-zinc-900 tracking-tight leading-[1.15] text-center sm:text-left">
-              Bantuan <span className="underline decoration-amber-400 decoration-wavy decoration-2">Tugas Web &amp; Skripsi</span>{" "}Mahasiswa, Cepat &amp; Terjangkau.
+              Bantuan{' '}
+              <span className="underline decoration-amber-400 decoration-wavy decoration-2">
+                Tugas Web &amp; Skripsi
+              </span>{' '}
+              Mahasiswa, Cepat &amp; Terjangkau.
             </h1>
 
             {/* Sub-headline */}
             <p className="text-base sm:text-lg text-zinc-600 leading-relaxed font-sans max-w-2xl text-center sm:text-left">
-              Stuck dengan kodingan praktikum atau dikejar deadline revisi skripsi dosen? Tim Codelora Dev siap bimbing 1-on-1, perbaiki bug, hingga buatkan program fullstack siap sidang.
+              Stuck dengan kodingan praktikum atau dikejar deadline revisi skripsi dosen? Tim Codelora Dev
+              siap bimbing 1-on-1, perbaiki bug, hingga buatkan program fullstack siap sidang.
             </p>
 
             {/* Value Proposition Badges */}
@@ -94,7 +100,9 @@ export default function HeroSection() {
             {/* Secondary note on creative items */}
             <p className="text-xs text-zinc-500 pt-2 flex items-center justify-center sm:justify-start gap-1.5 text-center sm:text-left">
               <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 shrink-0" />
-              <span>Juga melayani pembuatan website bucin, kado ultah digital interaktif, &amp; undangan web.</span>
+              <span>
+                Juga melayani pembuatan website bucin, kado ultah digital interaktif, &amp; undangan web.
+              </span>
             </p>
           </motion.div>
 
@@ -107,7 +115,6 @@ export default function HeroSection() {
           >
             <CodeTerminal3D />
           </motion.div>
-
         </div>
       </div>
     </section>

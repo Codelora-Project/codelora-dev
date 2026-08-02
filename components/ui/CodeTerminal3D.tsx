@@ -114,7 +114,6 @@ export default function CodeTerminal3D() {
         <div style={{ transform: 'translateZ(20px)' }}>
           {activeTab === 'code' ? (
             <div className="p-4 sm:p-5 font-mono text-xs overflow-x-auto bg-zinc-950/95 rounded-b-3xl min-h-[320px] leading-relaxed text-zinc-300 space-y-4">
-              
               {/* Interactive Configuration Selectors */}
               <div className="bg-zinc-900/90 p-3 rounded-xl border border-zinc-800 space-y-2.5">
                 <div className="flex items-center justify-between text-[11px]">
@@ -173,7 +172,7 @@ export default function CodeTerminal3D() {
               {/* Code Snippet Display */}
               <div className="pt-1">
                 <pre className="text-amber-300/90 whitespace-pre-wrap font-mono text-[11px] sm:text-xs">
-{`import { CodeloraDev } from '@codelora/core';
+                  {`import { CodeloraDev } from '@codelora/core';
 
 export async function handleMahasiswaTugas() {
   const dev = new CodeloraDev({
@@ -197,10 +196,13 @@ export async function handleMahasiswaTugas() {
                   className="w-full bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-zinc-950 font-extrabold text-xs py-2.5 rounded-xl shadow-lg transition-all border border-amber-300 flex items-center justify-center gap-2"
                 >
                   <Play className={`w-4 h-4 fill-current ${isRunning ? 'animate-spin' : ''}`} />
-                  <span>{isRunning ? 'Menganalisis & Kompilasi Skenario...' : 'Jalankan Simulasi Kode Ini (Run ▶)'}</span>
+                  <span>
+                    {isRunning
+                      ? 'Menganalisis & Kompilasi Skenario...'
+                      : 'Jalankan Simulasi Kode Ini (Run ▶)'}
+                  </span>
                 </button>
               </div>
-
             </div>
           ) : (
             <TerminalOutputConsole

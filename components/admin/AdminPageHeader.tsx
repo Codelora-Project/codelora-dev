@@ -20,7 +20,9 @@ export default function AdminPageHeader({
           <Icon className="h-5 w-5" />
         </div>
         <div>
-          <p className="mb-1 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-amber-700">{eyebrow}</p>
+          <p className="mb-1 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-amber-700">
+            {eyebrow}
+          </p>
           <h1 className="text-2xl font-black tracking-tight text-zinc-950 md:text-3xl">{title}</h1>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-zinc-500">{description}</p>
         </div>

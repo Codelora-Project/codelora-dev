@@ -15,7 +15,6 @@ export default function FAQSection({ faqs }: { faqs: FAQItem[] }) {
   return (
     <section id="faq" className="py-16 md:py-24 bg-stone-100 border-b border-stone-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-amber-600 bg-amber-50 px-3 py-1 rounded-full mb-3 border border-amber-200">
@@ -26,7 +25,8 @@ export default function FAQSection({ faqs }: { faqs: FAQItem[] }) {
             FAQ Layanan Codelora Dev
           </h2>
           <p className="text-sm text-zinc-600 mt-2">
-            Segala hal yang sering ditanyakan seputar pengerjaan tugas, skripsi web, revisi dosen, dan negosiasi biaya.
+            Segala hal yang sering ditanyakan seputar pengerjaan tugas, skripsi web, revisi dosen, dan
+            negosiasi biaya.
           </p>
         </div>
 
@@ -43,6 +43,8 @@ export default function FAQSection({ faqs }: { faqs: FAQItem[] }) {
                   onClick={() => toggleAccordion(faq.id)}
                   className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 focus:outline-none hover:bg-zinc-50/80 transition-colors"
                   aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${faq.id}`}
+                  id={`faq-button-${faq.id}`}
                 >
                   <span className="text-base font-bold text-zinc-900 flex items-center gap-2">
                     <span className="text-amber-500 font-mono text-sm">?</span>
@@ -58,6 +60,9 @@ export default function FAQSection({ faqs }: { faqs: FAQItem[] }) {
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
+                      id={`faq-panel-${faq.id}`}
+                      role="region"
+                      aria-labelledby={`faq-button-${faq.id}`}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
@@ -73,9 +78,12 @@ export default function FAQSection({ faqs }: { faqs: FAQItem[] }) {
               </div>
             );
           })}
-          {faqs.length === 0 && <p className="rounded-xl border border-dashed border-zinc-300 bg-white p-8 text-center text-sm text-zinc-500">Belum ada FAQ yang dipublikasikan.</p>}
+          {faqs.length === 0 && (
+            <p className="rounded-xl border border-dashed border-zinc-300 bg-white p-8 text-center text-sm text-zinc-500">
+              Belum ada FAQ yang dipublikasikan.
+            </p>
+          )}
         </div>
-
       </div>
     </section>
   );

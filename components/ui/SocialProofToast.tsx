@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, Sparkles, X, MessageCircle } from 'lucide-react';
+import { CheckCircle2, Sparkles, X } from 'lucide-react';
 
 interface SocialProofItem {
   id: number;
@@ -88,9 +88,11 @@ export default function SocialProofToast() {
             className="bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-zinc-200/90 max-w-sm flex items-start gap-3 relative group"
           >
             {/* Category Icon Badge */}
-            <div className={`p-2.5 rounded-xl text-white shrink-0 shadow-md ${
-              currentProof.category === 'akademik' ? 'bg-amber-500' : 'bg-rose-500'
-            }`}>
+            <div
+              className={`p-2.5 rounded-xl text-white shrink-0 shadow-md ${
+                currentProof.category === 'akademik' ? 'bg-amber-500' : 'bg-rose-500'
+              }`}
+            >
               {currentProof.category === 'akademik' ? (
                 <CheckCircle2 className="w-4 h-4" />
               ) : (
@@ -106,9 +108,7 @@ export default function SocialProofToast() {
                   ({currentProof.campusOrCity})
                 </span>
               </div>
-              <p className="text-zinc-600 leading-tight">
-                {currentProof.action}
-              </p>
+              <p className="text-zinc-600 leading-tight">{currentProof.action}</p>
               <span className="text-[10px] text-amber-600 font-mono font-semibold block pt-0.5">
                 • {currentProof.timeAgo}
               </span>

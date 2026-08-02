@@ -1,9 +1,4 @@
-import type {
-  FAQItem,
-  Product,
-  SiteSettings,
-  Testimonial,
-} from '@/types';
+import type { FAQItem, Product, SiteSettings, Testimonial } from '@/types';
 
 export type ValidationErrors = Record<string, string>;
 
@@ -17,6 +12,14 @@ export function slugify(value: string): string {
     .replace(/^-|-$/g, '');
 }
 
+export function deriveProductSlug(title: string, currentSlug: string, slugTouched: boolean): string {
+  return slugTouched ? currentSlug : slugify(title);
+}
+
+export function getNextSortOrder(items: Array<{ urutan: number }>): number {
+  return Math.max(0, ...items.map((item) => item.urutan)) + 1;
+}
+
 function isValidHttpUrl(value: string): boolean {
   if (!value) return true;
 
@@ -28,10 +31,7 @@ function isValidHttpUrl(value: string): boolean {
   }
 }
 
-export function validateProduct(
-  product: Product,
-  existingSlugs: string[] = [],
-): ValidationErrors {
+export function validateProduct(product: Product, existingSlugs: string[] = []): ValidationErrors {
   const errors: ValidationErrors = {};
 
   if (product.judul.trim().length < 5) {
@@ -56,7 +56,11 @@ export function validateProduct(
   }
   if (!product.thumbnail.trim()) {
     errors.thumbnail = 'Thumbnail wajib diisi.';
-  } else if (!isValidHttpUrl(product.thumbnail) && !product.thumbnail.startsWith('data:image/') && !product.thumbnail.startsWith('blob:')) {
+  } else if (
+    !isValidHttpUrl(product.thumbnail) &&
+    !product.thumbnail.startsWith('data:image/') &&
+    !product.thumbnail.startsWith('blob:')
+  ) {
     errors.thumbnail = 'Gunakan URL gambar valid atau pilih file gambar.';
   }
   if (!isValidHttpUrl(product.demoUrl ?? '')) {
@@ -82,7 +86,12 @@ export function validateTestimonial(testimonial: Testimonial): ValidationErrors 
   if (testimonial.role.trim().length < 2) errors.role = 'Role atau keterangan wajib diisi.';
   if (testimonial.isi_testimoni.trim().length < 20) errors.isi_testimoni = 'Testimoni minimal 20 karakter.';
   if (testimonial.rating < 1 || testimonial.rating > 5) errors.rating = 'Rating harus antara 1 sampai 5.';
-  if (testimonial.avatarUrl && !isValidHttpUrl(testimonial.avatarUrl) && !testimonial.avatarUrl.startsWith('data:image/') && !testimonial.avatarUrl.startsWith('blob:')) {
+  if (
+    testimonial.avatarUrl &&
+    !isValidHttpUrl(testimonial.avatarUrl) &&
+    !testimonial.avatarUrl.startsWith('data:image/') &&
+    !testimonial.avatarUrl.startsWith('blob:')
+  ) {
     errors.avatarUrl = 'URL avatar tidak valid.';
   }
   return errors;
@@ -102,14 +111,17 @@ export function validateSettings(settings: SiteSettings): ValidationErrors {
     errors.businessEmail = 'Alamat email tidak valid.';
   }
   const footerLength = settings.footerDescription.trim().length;
-  if (footerLength < 30 || footerLength > 300) errors.footerDescription = 'Deskripsi Footer harus 30–300 karakter.';
-  if (settings.businessHours.trim().length > 120) errors.businessHours = 'Jam operasional maksimal 120 karakter.';
+  if (footerLength < 30 || footerLength > 300)
+    errors.footerDescription = 'Deskripsi Footer harus 30–300 karakter.';
+  if (settings.businessHours.trim().length > 120)
+    errors.businessHours = 'Jam operasional maksimal 120 karakter.';
   const announcementLength = settings.announcementText.trim().length;
   if (settings.announcementEnabled && (announcementLength < 5 || announcementLength > 160)) {
     errors.announcementText = 'Pengumuman aktif harus berisi 5–160 karakter.';
   }
   if (settings.seoTitle.trim().length < 10) errors.seoTitle = 'Judul SEO minimal 10 karakter.';
-  if (settings.seoDescription.trim().length < 30) errors.seoDescription = 'Deskripsi SEO minimal 30 karakter.';
+  if (settings.seoDescription.trim().length < 30)
+    errors.seoDescription = 'Deskripsi SEO minimal 30 karakter.';
   return errors;
 }
 

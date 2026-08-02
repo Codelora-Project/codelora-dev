@@ -10,7 +10,7 @@ import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 export default function Footer() {
   const settings = usePublicSettings();
-  const waLink = useWhatsAppLink(undefined, "Halo Codelora Dev! Saya butuh bantuan tugas / skripsi web.");
+  const waLink = useWhatsAppLink(undefined, 'Halo Codelora Dev! Saya butuh bantuan tugas / skripsi web.');
 
   return (
     <footer className="bg-zinc-900 text-zinc-300 border-t border-zinc-800">
@@ -19,24 +19,33 @@ export default function Footer() {
           {/* Col 1: Brand Info */}
           <div className="space-y-4 md:col-span-1">
             <div className="flex items-center gap-2">
-              <div className={`grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-lg ${settings.footerLogoUrl ? 'border border-zinc-700 bg-zinc-800 p-1' : 'bg-amber-400 p-2 font-black text-zinc-950'}`}>
-                {settings.footerLogoUrl ? <img src={settings.footerLogoUrl} alt="" className="h-full w-full object-contain" /> : <Terminal className="w-5 h-5" />}
+              <div
+                className={`grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-lg ${settings.footerLogoUrl ? 'border border-zinc-700 bg-zinc-800 p-1' : 'bg-amber-400 p-2 font-black text-zinc-950'}`}
+              >
+                {settings.footerLogoUrl ? (
+                  <img src={settings.footerLogoUrl} alt="" className="h-full w-full object-contain" />
+                ) : (
+                  <Terminal className="w-5 h-5" />
+                )}
               </div>
-              <span className="font-bold text-xl text-white tracking-tight">
-                {settings.namaBisnis}
-              </span>
+              <span className="font-bold text-xl text-white tracking-tight">{settings.namaBisnis}</span>
             </div>
-            <p className="text-xs text-zinc-400 leading-relaxed font-sans">
-              {settings.footerDescription}
-            </p>
+            <p className="text-xs text-zinc-400 leading-relaxed font-sans">{settings.footerDescription}</p>
             {(settings.businessEmail || settings.businessHours) && (
               <div className="space-y-2 text-xs text-zinc-400">
                 {settings.businessEmail && (
-                  <a href={`mailto:${settings.businessEmail}`} className="flex items-center gap-2 hover:text-amber-400">
+                  <a
+                    href={`mailto:${settings.businessEmail}`}
+                    className="flex items-center gap-2 hover:text-amber-400"
+                  >
                     <Mail className="h-3.5 w-3.5" /> {settings.businessEmail}
                   </a>
                 )}
-                {settings.businessHours && <p className="flex items-start gap-2"><Clock3 className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {settings.businessHours}</p>}
+                {settings.businessHours && (
+                  <p className="flex items-start gap-2">
+                    <Clock3 className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {settings.businessHours}
+                  </p>
+                )}
               </div>
             )}
             <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-400">
@@ -122,8 +131,26 @@ export default function Footer() {
             </a>
             {(settings.instagramUrl || settings.tiktokUrl) && (
               <div className="flex flex-wrap gap-3 text-xs font-bold">
-                {settings.instagramUrl && <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-amber-400">Instagram</a>}
-                {settings.tiktokUrl && <a href={settings.tiktokUrl} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-amber-400">TikTok</a>}
+                {settings.instagramUrl && (
+                  <a
+                    href={settings.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-zinc-400 hover:text-amber-400"
+                  >
+                    Instagram
+                  </a>
+                )}
+                {settings.tiktokUrl && (
+                  <a
+                    href={settings.tiktokUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-zinc-400 hover:text-amber-400"
+                  >
+                    TikTok
+                  </a>
+                )}
               </div>
             )}
           </div>
@@ -131,7 +158,9 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
-          <p>© {new Date().getFullYear()} {settings.namaBisnis} — Part of Codelora Group. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {settings.namaBisnis} — Part of Codelora Group. All rights reserved.
+          </p>
           <div className="flex items-center space-x-4">
             <span className="flex items-center gap-1">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />

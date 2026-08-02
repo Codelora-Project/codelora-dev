@@ -1,22 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Product } from '@/types';
 import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import { getProductDemoUrl } from '@/lib/utils';
+import { isTrustedDemoUrl } from '@/lib/security';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
-import {
-  X,
-  ExternalLink,
-  Layers,
-  Database,
-  CheckCircle2,
-  Play,
-  RotateCw,
-  MousePointer,
-  Sparkles,
-} from 'lucide-react';
+import { X, Layers, Database, CheckCircle2, Play, RotateCw, MousePointer, Sparkles } from 'lucide-react';
 
 interface LiveDemoModalProps {
   product: Product | null;
@@ -28,20 +19,61 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
   const [activeTab, setActiveTab] = useState<'demo' | 'specs'>('demo');
   const [interactiveIframe, setInteractiveIframe] = useState(false);
   const [iframeKey, setIframeKey] = useState(0);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const targetDemoUrl = product ? getProductDemoUrl(product) : '';
+  const canEmbedDemo = isTrustedDemoUrl(targetDemoUrl);
   const waLink = useWhatsAppLink(
     undefined,
-    `Halo Codelora Dev! Saya sedang melihat Live Demo preview asli "${product?.judul ?? ''}" (${targetDemoUrl}) dan tertarik untuk memesan.`
+    `Halo Codelora Dev! Saya sedang melihat Live Demo preview asli "${product?.judul ?? ''}" (${targetDemoUrl}) dan tertarik untuk memesan.`,
   );
+
+  useEffect(() => {
+    if (!isOpen) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    dialogRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), iframe, input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      previousFocusRef.current?.focus();
+    };
+  }, [isOpen, onClose]);
 
   if (!product || !isOpen) return null;
 
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-[99999] flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto">
-        
         {/* Backdrop Overlay */}
         <motion.div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Live demo ${product.judul}`}
+          tabIndex={-1}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -59,11 +91,11 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
         >
           {/* macOS Window Header Bar */}
           <div className="bg-zinc-950 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-zinc-800 flex items-center justify-between gap-2 sm:gap-3 shrink-0">
-            
             {/* Traffic Lights */}
             <div className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
               <button
                 onClick={onClose}
+                aria-label="Tutup live demo"
                 className="w-3 h-3 rounded-full bg-red-500 hover:bg-red-600 transition-colors flex items-center justify-center group"
                 title="Tutup Modal"
               >
@@ -103,12 +135,12 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
             <div className="flex items-center gap-1 shrink-0">
               <button
                 onClick={onClose}
+                aria-label="Tutup live demo"
                 className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
               >
                 <X className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
             </div>
-
           </div>
 
           {/* Modal Tab Switcher Bar */}
@@ -152,7 +184,9 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
                 title="Aktifkan/Matikan Mode Klik Langsung pada Iframe"
               >
                 <MousePointer className="w-3 h-3 text-amber-400 shrink-0" />
-                <span className="hidden md:inline">{interactiveIframe ? 'Mode Klik Langsung: AKTIF' : 'Mode Smooth Cursor'}</span>
+                <span className="hidden md:inline">
+                  {interactiveIframe ? 'Mode Klik Langsung: AKTIF' : 'Mode Smooth Cursor'}
+                </span>
                 <span className="md:inline hidden sm:hidden">Klik: {interactiveIframe ? 'ON' : 'OFF'}</span>
                 <span className="sm:hidden">{interactiveIframe ? 'Klik: ON' : 'Cursor'}</span>
               </button>
@@ -161,7 +195,6 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
 
           {/* Modal Body Container */}
           <div className="p-2 sm:p-5 overflow-y-auto flex-grow bg-zinc-950/80">
-            
             {activeTab === 'demo' ? (
               <div className="w-full mx-auto transition-all duration-300">
                 {/* --- ACTUAL LIVE IFRAME PREVIEW CONTAINER --- */}
@@ -170,18 +203,36 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
                   style={{ cursor: 'auto' }}
                 >
                   {/* Actual Embedded Live Website Iframe */}
-                  <iframe
-                    key={iframeKey}
-                    src={targetDemoUrl}
-                    title={product.judul}
-                    className={`w-full h-full border-0 transition-opacity duration-300 ${
-                      interactiveIframe ? 'pointer-events-auto' : 'pointer-events-auto sm:pointer-events-none'
-                    }`}
-                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                  />
+                  {canEmbedDemo ? (
+                    <iframe
+                      key={iframeKey}
+                      src={targetDemoUrl}
+                      title={product.judul}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className={`w-full h-full border-0 transition-opacity duration-300 ${
+                        interactiveIframe
+                          ? 'pointer-events-auto'
+                          : 'pointer-events-auto sm:pointer-events-none'
+                      }`}
+                      sandbox="allow-scripts allow-forms allow-popups"
+                    />
+                  ) : (
+                    <div className="grid h-full place-items-center bg-zinc-950 p-8 text-center">
+                      <div className="max-w-md space-y-3">
+                        <p className="font-mono text-sm font-bold text-amber-300">
+                          Preview iframe dinonaktifkan
+                        </p>
+                        <p className="text-xs leading-relaxed text-zinc-400">
+                          Domain demo belum masuk allowlist keamanan. Gunakan tombol Buka Link untuk
+                          melihatnya di tab baru.
+                        </p>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Cursor Protection Layer & Quick Click Banner */}
-                  {!interactiveIframe && (
+                  {canEmbedDemo && !interactiveIframe && (
                     <div
                       onClick={() => setInteractiveIframe(true)}
                       className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-start justify-center pt-3 sm:pt-4 pointer-events-auto cursor-pointer"
@@ -195,7 +246,8 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
                 </div>
 
                 <p className="text-[10px] sm:text-[11px] text-zinc-500 font-mono text-center mt-1.5 sm:mt-2">
-                  *Buka langsung di tab baru via tombol <strong className="text-amber-400">Buka Live ↗</strong> jika halaman dibatasi oleh browser.
+                  *Buka langsung di tab baru via tombol{' '}
+                  <strong className="text-amber-400">Buka Live ↗</strong> jika halaman dibatasi oleh browser.
                 </p>
               </div>
             ) : (
@@ -208,7 +260,10 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
                   </h4>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
                     {product.fitur.map((fiturItem, idx) => (
-                      <li key={idx} className="flex items-start gap-2 bg-zinc-950 p-2 sm:p-2.5 rounded-xl border border-zinc-800/80">
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2 bg-zinc-950 p-2 sm:p-2.5 rounded-xl border border-zinc-800/80"
+                      >
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                         <span>{fiturItem}</span>
                       </li>
@@ -223,7 +278,15 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
                     <span>Tautan Demo Langsung &amp; Stack Teknologi:</span>
                   </h4>
                   <p className="text-xs text-zinc-400 font-mono truncate">
-                    Live Demo Link: <a href={targetDemoUrl} target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:underline font-bold">{targetDemoUrl} ↗</a>
+                    Live Demo Link:{' '}
+                    <a
+                      href={targetDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-amber-400 hover:underline font-bold"
+                    >
+                      {targetDemoUrl} ↗
+                    </a>
                   </p>
                   <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
                     {product.tags.map((tag, idx) => (
@@ -241,7 +304,6 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
                 </div>
               </div>
             )}
-
           </div>
 
           {/* Modal Footer Direct WA Action */}
@@ -252,7 +314,9 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
                 <span className="text-zinc-300 font-bold text-[11px] sm:text-xs">
                   Mulai: <strong className="text-amber-400 font-mono">{product.harga_mulai_dari}</strong>
                 </span>
-                {product.nego && <span className="text-emerald-400 text-[10px] sm:text-[11px]">(Bisa Nego)</span>}
+                {product.nego && (
+                  <span className="text-emerald-400 text-[10px] sm:text-[11px]">(Bisa Nego)</span>
+                )}
               </div>
             </div>
 
@@ -278,7 +342,6 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
               </a>
             </div>
           </div>
-
         </motion.div>
       </div>
     </AnimatePresence>

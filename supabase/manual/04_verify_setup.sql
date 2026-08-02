@@ -34,3 +34,21 @@ where table_schema = 'public'
     'announcement_enabled', 'announcement_text'
   )
 order by column_name;
+
+select routine_name, security_type
+from information_schema.routines
+where routine_schema = 'public'
+  and routine_name in ('is_admin', 'swap_content_order')
+order by routine_name;
+
+select table_name, constraint_name
+from information_schema.table_constraints
+where table_schema = 'public'
+  and constraint_name in (
+    'products_demo_url_http_check', 'products_thumbnail_path_check',
+    'testimonials_avatar_path_check', 'site_settings_site_url_http_check',
+    'site_settings_instagram_url_http_check', 'site_settings_tiktok_url_http_check',
+    'site_settings_logo_path_check', 'site_settings_footer_logo_path_check',
+    'site_settings_favicon_path_check', 'site_settings_og_image_path_check'
+  )
+order by table_name, constraint_name;

@@ -7,7 +7,6 @@ export default function CalculatorSection() {
     <section className="py-16 md:py-24 bg-stone-50 border-b border-stone-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
           {/* Left info column */}
           <div className="lg:col-span-5 space-y-4">
             <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-amber-700 bg-amber-100/80 px-3.5 py-1 rounded-full border border-amber-200">
@@ -20,7 +19,8 @@ export default function CalculatorSection() {
             </h2>
 
             <p className="text-sm text-zinc-600 leading-relaxed font-sans">
-              Sensitif soal budget mahasiswa? Gunakan simulasi kalkulator interaktif ini untuk mengetahui kisaran biaya dan estimasi waktu sebelum berkonsultasi via WhatsApp.
+              Sensitif soal budget mahasiswa? Gunakan simulasi kalkulator interaktif ini untuk mengetahui
+              kisaran biaya dan estimasi waktu sebelum berkonsultasi via WhatsApp.
             </p>
 
             <div className="space-y-3 pt-2 text-xs font-semibold text-zinc-800 font-sans">
@@ -43,7 +43,6 @@ export default function CalculatorSection() {
           <div className="lg:col-span-7">
             <PriceCalculatorWidget />
           </div>
-
         </div>
       </div>
     </section>
