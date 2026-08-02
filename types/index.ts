@@ -45,9 +45,9 @@ export interface FAQItem {
   kategori: 'akademik' | 'umum';
 }
 
-export type ManagedProduct = Product & ContentMetadata;
+export type ManagedProduct = Product & ContentMetadata & { thumbnailPath: string };
 export type ManagedFAQ = FAQItem & ContentMetadata;
-export type ManagedTestimonial = Testimonial & ContentMetadata;
+export type ManagedTestimonial = Testimonial & ContentMetadata & { avatarPath?: string };
 
 export interface SiteSettings {
   namaBisnis: string;

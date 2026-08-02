@@ -92,18 +92,19 @@ Salin `.env.example` menjadi `.env.local`, lalu isi sendiri:
 
 ```text
 CONTENT_SOURCE=static
-NEXT_PUBLIC_ENABLE_ADMIN_DEMO=false
 NEXT_PUBLIC_SUPABASE_URL=<Project URL Development>
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<Publishable key Development>
 ```
 
 Jangan tambahkan database password atau service-role key. `.env.local` telah diabaikan Git.
 
-Checkpoint: beri konfirmasi bahwa schema, Storage, admin, verification query, dan environment variable Development sudah selesai. Koneksi aplikasi baru boleh diimplementasikan dan diuji setelah konfirmasi tersebut.
+Checkpoint: schema, Storage, admin, verification query, dan environment variable Development harus selesai sebelum integrasi diuji.
 
 ### 7. Seed data lama
 
-Seed belum perlu dijalankan sampai integrasi Development siap ditinjau. File [seed.sql](../supabase/seed.sql) berisi 10 produk, 6 FAQ, 4 testimoni, dan 1 pengaturan situs. File menggunakan UUID deterministik dan `ON CONFLICT`, sehingga dapat ditinjau dan dijalankan ulang untuk memperbarui record seed yang sama.
+Jalankan seed hanya setelah kode integrasi lulus test, lint, build, dan dashboard database kosong berhasil dibuka. File [seed.sql](../supabase/seed.sql) berisi 10 produk, 6 FAQ, 4 testimoni, dan 1 pengaturan situs. File menggunakan UUID deterministik dan `ON CONFLICT`, sehingga dapat ditinjau dan dijalankan ulang untuk memperbarui record seed yang sama.
+
+Setelah seed diverifikasi melalui dashboard, ubah `CONTENT_SOURCE=supabase` hanya pada `.env.local` Development, restart server, lalu lakukan smoke test website publik. Jangan lakukan langkah ini pada Production tanpa checkpoint Production terpisah.
 
 ## Urutan Production
 

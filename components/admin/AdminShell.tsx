@@ -16,7 +16,7 @@ import {
   Terminal,
   X,
 } from 'lucide-react';
-import { MOCK_SESSION_KEY } from './AdminGuard';
+import { createClient } from '@/lib/supabase/client';
 
 const navigation = [
   { href: '/admin', label: 'Ringkasan', icon: Gauge, exact: true },
@@ -31,9 +31,10 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const router = useRouter();
 
-  const logout = () => {
-    window.localStorage.removeItem(MOCK_SESSION_KEY);
+  const logout = async () => {
+    await createClient().auth.signOut();
     router.replace('/admin/login');
+    router.refresh();
   };
 
   return (
@@ -49,8 +50,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       </div>
 
       <div className="mx-4 mt-4 rounded-xl border border-amber-400/20 bg-amber-400/10 px-3 py-2.5">
-        <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300">Mode Demo</p>
-        <p className="mt-1 text-xs leading-relaxed text-zinc-400">Data tersimpan lokal di browser ini. Belum terhubung ke Supabase.</p>
+        <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300">Supabase Development</p>
+        <p className="mt-1 text-xs leading-relaxed text-zinc-400">Perubahan disimpan ke database dan dilindungi RLS.</p>
       </div>
 
       <nav className="flex-1 space-y-1 px-3 py-5">
@@ -79,11 +80,11 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       <div className="border-t border-zinc-800 p-3">
         <button
           type="button"
-          onClick={logout}
+          onClick={() => void logout()}
           className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-zinc-400 hover:bg-red-500/10 hover:text-red-300"
         >
           <LogOut className="h-4 w-4" />
-          Keluar dari demo
+          Keluar
         </button>
       </div>
     </div>
@@ -136,7 +137,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             <p className="text-sm font-semibold text-zinc-800">Kelola konten website</p>
           </div>
           <div className="flex items-center gap-3">
-            <span className="hidden rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 sm:inline-flex">Mock aktif</span>
+            <span className="hidden rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 sm:inline-flex">Supabase aktif</span>
             <div className="grid h-9 w-9 place-items-center rounded-full bg-zinc-900 text-xs font-black text-amber-400">CA</div>
           </div>
         </header>

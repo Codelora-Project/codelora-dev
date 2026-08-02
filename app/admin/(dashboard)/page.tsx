@@ -1,14 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { Archive, CircleHelp, FilePlus2, FolderKanban, Gauge, MessageSquareQuote, RotateCcw } from 'lucide-react';
+import { Archive, CircleHelp, FilePlus2, FolderKanban, Gauge, MessageSquareQuote } from 'lucide-react';
 import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import AdminLoading from '@/components/admin/AdminLoading';
 import StatusBadge from '@/components/admin/StatusBadge';
 import { useAdminData } from '@/components/admin/AdminDataProvider';
 
 export default function AdminDashboardPage() {
-  const { snapshot, loading, error, resetMockData } = useAdminData();
+  const { snapshot, loading, error } = useAdminData();
   if (loading || !snapshot) return <AdminLoading />;
 
   const allContent = [...snapshot.products, ...snapshot.faqs, ...snapshot.testimonials];
@@ -22,7 +22,7 @@ export default function AdminDashboardPage() {
 
   return (
     <>
-      <AdminPageHeader eyebrow="Workspace" title="Ringkasan konten" description="Pantau katalog dan konten website dari satu tempat. Semua perubahan saat ini hanya tersimpan pada browser Anda." icon={Gauge} action={<Link href="/admin/produk/tambah" className="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 px-4 py-3 text-sm font-black text-white hover:bg-zinc-800"><FilePlus2 className="h-4 w-4" /> Tambah produk</Link>} />
+      <AdminPageHeader eyebrow="Workspace" title="Ringkasan konten" description="Pantau katalog dan konten website dari satu tempat. Semua perubahan tersimpan di Supabase Development." icon={Gauge} action={<Link href="/admin/produk/tambah" className="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 px-4 py-3 text-sm font-black text-white hover:bg-zinc-800"><FilePlus2 className="h-4 w-4" /> Tambah produk</Link>} />
       {error && <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</div>}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => { const Icon = stat.icon; return <Link key={stat.label} href={stat.href} className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"><div className={`mb-4 inline-flex rounded-xl border p-2.5 ${stat.color}`}><Icon className="h-5 w-5" /></div><p className="text-3xl font-black tracking-tight text-zinc-950">{stat.value}</p><p className="mt-1 text-sm font-semibold text-zinc-500">{stat.label}</p></Link>; })}
@@ -42,7 +42,6 @@ export default function AdminDashboardPage() {
           <div className="mt-5 space-y-3">
             {(['published', 'draft', 'archived'] as const).map((status) => { const count = allContent.filter((item) => item.status === status).length; const percent = allContent.length ? Math.round((count / allContent.length) * 100) : 0; return <div key={status}><div className="mb-1.5 flex items-center justify-between"><StatusBadge status={status} /><span className="text-xs font-black text-zinc-700">{count}</span></div><div className="h-2 overflow-hidden rounded-full bg-zinc-100"><div className={`h-full rounded-full ${status === 'published' ? 'bg-emerald-500' : status === 'draft' ? 'bg-amber-400' : 'bg-zinc-400'}`} style={{ width: `${percent}%` }} /></div></div>; })}
           </div>
-          <button type="button" onClick={() => { if (window.confirm('Kembalikan seluruh data mock ke kondisi awal?')) void resetMockData(); }} className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-200 px-3 py-2.5 text-xs font-bold text-zinc-600 hover:bg-zinc-50"><RotateCcw className="h-4 w-4" /> Reset data mock</button>
         </section>
       </div>
     </>

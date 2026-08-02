@@ -1,11 +1,14 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import { Terminal, ShieldCheck, Zap } from 'lucide-react';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { usePublicSettings, useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 export default function Footer() {
-  const waLink = buildWhatsAppLink(undefined, "Halo Codelora Dev! Saya butuh bantuan tugas / skripsi web.");
+  const settings = usePublicSettings();
+  const waLink = useWhatsAppLink(undefined, "Halo Codelora Dev! Saya butuh bantuan tugas / skripsi web.");
 
   return (
     <footer className="bg-zinc-900 text-zinc-300 border-t border-zinc-800">
@@ -18,7 +21,7 @@ export default function Footer() {
                 <Terminal className="w-5 h-5" />
               </div>
               <span className="font-bold text-xl text-white tracking-tight">
-                Codelora <span className="text-amber-400 font-mono">DEV</span>
+                {settings.namaBisnis}
               </span>
             </div>
             <p className="text-xs text-zinc-400 leading-relaxed font-sans">
@@ -105,12 +108,18 @@ export default function Footer() {
               <WhatsAppIcon className="w-4 h-4" fill="currentColor" />
               <span>Chat Fast Response WA</span>
             </a>
+            {(settings.instagramUrl || settings.tiktokUrl) && (
+              <div className="flex flex-wrap gap-3 text-xs font-bold">
+                {settings.instagramUrl && <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-amber-400">Instagram</a>}
+                {settings.tiktokUrl && <a href={settings.tiktokUrl} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-amber-400">TikTok</a>}
+              </div>
+            )}
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
-          <p>© {new Date().getFullYear()} Codelora Dev — Part of Codelora Group. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {settings.namaBisnis} — Part of Codelora Group. All rights reserved.</p>
           <div className="flex items-center space-x-4">
             <span className="flex items-center gap-1">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />

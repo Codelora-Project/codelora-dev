@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Product } from '@/types';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import { getProductDemoUrl } from '@/lib/utils';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import {
@@ -28,14 +28,13 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
   const [activeTab, setActiveTab] = useState<'demo' | 'specs'>('demo');
   const [interactiveIframe, setInteractiveIframe] = useState(false);
   const [iframeKey, setIframeKey] = useState(0);
+  const targetDemoUrl = product ? getProductDemoUrl(product) : '';
+  const waLink = useWhatsAppLink(
+    undefined,
+    `Halo Codelora Dev! Saya sedang melihat Live Demo preview asli "${product?.judul ?? ''}" (${targetDemoUrl}) dan tertarik untuk memesan.`
+  );
 
   if (!product || !isOpen) return null;
-
-  const targetDemoUrl = getProductDemoUrl(product);
-  const waLink = buildWhatsAppLink(
-    undefined,
-    `Halo Codelora Dev! Saya sedang melihat Live Demo preview asli "${product.judul}" (${targetDemoUrl}) dan tertarik untuk memesan.`
-  );
 
   return (
     <AnimatePresence>

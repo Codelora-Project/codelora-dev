@@ -4,13 +4,13 @@ import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Zap, BookOpen, Heart } from 'lucide-react';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import CodeTerminal3D from '@/components/ui/CodeTerminal3D';
 import TypewriterBadge from '@/components/ui/TypewriterBadge';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 export default function HeroSection() {
-  const waLink = buildWhatsAppLink(
+  const waLink = useWhatsAppLink(
     undefined,
     "Halo Codelora Dev! Saya mahasiswa/siswa butuh konsultasi bantuan tugas web / skripsi koding."
   );

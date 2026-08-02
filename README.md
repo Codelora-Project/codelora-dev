@@ -16,9 +16,9 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-Dashboard mock tersedia di [http://localhost:3000/admin/login](http://localhost:3000/admin/login). Dashboard ini menyimpan data pada browser dan belum terhubung ke Supabase.
+Dashboard admin tersedia di [http://localhost:3000/admin/login](http://localhost:3000/admin/login) dan menggunakan Supabase Auth, Database, serta Storage. Hanya pengguna yang tercatat pada `admin_profiles` yang dapat masuk.
 
-Konfigurasi Supabase harus dilakukan manual mengikuti [`docs/supabase-manual-setup.md`](docs/supabase-manual-setup.md). Jangan mengaktifkan `CONTENT_SOURCE=supabase` sebelum checkpoint Development selesai.
+Konfigurasi Supabase dilakukan manual mengikuti [`docs/supabase-manual-setup.md`](docs/supabase-manual-setup.md). Pertahankan `CONTENT_SOURCE=static` sampai integration test dan seed Development selesai; Production memiliki checkpoint terpisah.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

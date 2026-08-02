@@ -4,35 +4,50 @@ import { FormEvent, Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck, Terminal } from 'lucide-react';
-import { MOCK_SESSION_KEY } from '@/components/admin/AdminGuard';
+import { createClient } from '@/lib/supabase/client';
+import { safeAdminNextPath } from '@/lib/admin/navigation';
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [email, setEmail] = useState('admin@codelora.dev');
-  const [password, setPassword] = useState('demo-admin');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [pending, setPending] = useState(false);
-  const demoEnabled = process.env.NODE_ENV !== 'production' || process.env.NEXT_PUBLIC_ENABLE_ADMIN_DEMO === 'true';
-
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError('');
 
-    if (!demoEnabled) {
-      setError('Dashboard belum diaktifkan. Selesaikan checkpoint Supabase Development terlebih dahulu.');
-      return;
-    }
     if (!email.includes('@') || password.length < 6) {
       setError('Isi email valid dan password minimal 6 karakter.');
       return;
     }
 
     setPending(true);
-    window.localStorage.setItem(MOCK_SESSION_KEY, 'active');
-    const next = searchParams.get('next');
-    router.replace(next?.startsWith('/admin') ? next : '/admin');
+    const supabase = createClient();
+    const { data, error: signInError } = await supabase.auth.signInWithPassword({ email, password });
+    if (signInError || !data.user) {
+      setError('Email atau password tidak sesuai.');
+      setPending(false);
+      return;
+    }
+
+    const { data: profile, error: profileError } = await supabase
+      .from('admin_profiles')
+      .select('role')
+      .eq('user_id', data.user.id)
+      .eq('role', 'admin')
+      .maybeSingle();
+    if (profileError || !profile) {
+      await supabase.auth.signOut();
+      setError('Akun ini tidak memiliki akses administrator.');
+      setPending(false);
+      return;
+    }
+
+    router.replace(safeAdminNextPath(searchParams.get('next')));
+    router.refresh();
   };
 
   return (
@@ -44,11 +59,11 @@ function LoginForm() {
           <div><p className="text-xl font-black">Codelora Admin</p><p className="text-xs font-mono text-zinc-500">Content workspace</p></div>
         </div>
         <div className="relative max-w-lg">
-          <p className="mb-4 text-xs font-mono font-bold uppercase tracking-[0.2em] text-amber-400">Frontend-first workspace</p>
+          <p className="mb-4 text-xs font-mono font-bold uppercase tracking-[0.2em] text-amber-400">Secure content workspace</p>
           <h1 className="text-4xl font-black leading-tight tracking-tight">Kelola katalog tanpa menyentuh source code.</h1>
-          <p className="mt-5 text-base leading-relaxed text-zinc-400">Versi ini menggunakan data lokal untuk memvalidasi seluruh alur. Supabase baru akan dihubungkan setelah Anda menyelesaikan checkpoint manual.</p>
+          <p className="mt-5 text-base leading-relaxed text-zinc-400">Kelola katalog, publikasi, dan pengaturan website melalui ruang kerja yang terhubung ke Supabase.</p>
         </div>
-        <div className="relative flex items-center gap-2 text-xs text-zinc-500"><ShieldCheck className="h-4 w-4 text-emerald-400" /> Tidak ada kredensial Supabase yang digunakan.</div>
+        <div className="relative flex items-center gap-2 text-xs text-zinc-500"><ShieldCheck className="h-4 w-4 text-emerald-400" /> Akses dibatasi untuk akun administrator.</div>
       </section>
 
       <main className="flex items-center justify-center p-5 sm:p-10">
@@ -57,9 +72,9 @@ function LoginForm() {
           <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-xl shadow-zinc-200/50 sm:p-8">
             <div className="mb-7">
               <div className="mb-4 inline-flex rounded-xl border border-amber-200 bg-amber-50 p-2.5 text-amber-700 lg:hidden"><Terminal className="h-5 w-5" /></div>
-              <p className="text-xs font-mono font-bold uppercase tracking-wider text-amber-700">Mode Demo</p>
+              <p className="text-xs font-mono font-bold uppercase tracking-wider text-amber-700">Administrator</p>
               <h2 className="mt-2 text-2xl font-black tracking-tight text-zinc-950">Masuk ke dashboard</h2>
-              <p className="mt-2 text-sm text-zinc-500">Gunakan isian demo di bawah. Autentikasi asli belum diaktifkan.</p>
+              <p className="mt-2 text-sm text-zinc-500">Masuk menggunakan akun admin Supabase yang telah dikonfirmasi.</p>
             </div>
 
             <form onSubmit={submit} className="space-y-5">
@@ -79,10 +94,10 @@ function LoginForm() {
                 </span>
               </label>
               {error && <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-sm font-medium text-red-700">{error}</p>}
-              <button type="submit" disabled={pending} className="w-full rounded-xl bg-zinc-950 px-4 py-3.5 text-sm font-black text-white shadow-lg transition hover:bg-zinc-800 disabled:cursor-wait disabled:opacity-60">{pending ? 'Membuka dashboard…' : 'Masuk ke Mode Demo'}</button>
+              <button type="submit" disabled={pending} className="w-full rounded-xl bg-zinc-950 px-4 py-3.5 text-sm font-black text-white shadow-lg transition hover:bg-zinc-800 disabled:cursor-wait disabled:opacity-60">{pending ? 'Memverifikasi akses…' : 'Masuk ke Dashboard'}</button>
             </form>
           </div>
-          <p className="mt-5 text-center text-xs leading-relaxed text-zinc-500">Data demo hanya tersimpan pada browser dan perangkat ini.</p>
+          <p className="mt-5 text-center text-xs leading-relaxed text-zinc-500">Jangan bagikan password administrator kepada siapa pun.</p>
         </div>
       </main>
     </div>

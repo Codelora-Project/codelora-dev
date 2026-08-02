@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Terminal, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 interface TerminalOutputConsoleProps {
@@ -17,7 +17,7 @@ export default function TerminalOutputConsole({
   selectedDeadline,
 }: TerminalOutputConsoleProps) {
   const waMessage = `Halo Codelora Dev! Saya sedang mencoba Interactive Code Playground di website dengan skenario: Tech Stack ${selectedTech}, Deadline ${selectedDeadline}. Saya mau konsultasi/pesan pengerjaannya.`;
-  const waLink = buildWhatsAppLink(undefined, waMessage);
+  const waLink = useWhatsAppLink(undefined, waMessage);
 
   return (
     <div className="p-3.5 sm:p-5 font-mono text-xs text-zinc-300 space-y-3 bg-zinc-950/95 rounded-b-3xl min-h-[320px] flex flex-col justify-between">

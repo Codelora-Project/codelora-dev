@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { Calculator, ChevronDown } from 'lucide-react';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 interface ServiceOption {
@@ -56,7 +56,7 @@ export default function PriceCalculatorWidget() {
   }).format(estimatedPrice);
 
   const customWaText = `Halo Codelora Dev! Saya berminat untuk pesan "${selectedService.name}" dengan estimasi deadline ${selectedDeadline.label}. Estimasi kalkulator website: ${formattedPrice}. Mohon dibantu konsul lebih lanjut ya!`;
-  const waLink = buildWhatsAppLink(undefined, customWaText);
+  const waLink = useWhatsAppLink(undefined, customWaText);
 
   return (
     <div className="bg-zinc-900 text-white rounded-3xl p-6 sm:p-8 border border-zinc-800 shadow-2xl shadow-black/50 space-y-6">

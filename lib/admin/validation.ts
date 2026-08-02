@@ -56,7 +56,7 @@ export function validateProduct(
   }
   if (!product.thumbnail.trim()) {
     errors.thumbnail = 'Thumbnail wajib diisi.';
-  } else if (!isValidHttpUrl(product.thumbnail) && !product.thumbnail.startsWith('data:image/')) {
+  } else if (!isValidHttpUrl(product.thumbnail) && !product.thumbnail.startsWith('data:image/') && !product.thumbnail.startsWith('blob:')) {
     errors.thumbnail = 'Gunakan URL gambar valid atau pilih file gambar.';
   }
   if (!isValidHttpUrl(product.demoUrl ?? '')) {
@@ -82,7 +82,7 @@ export function validateTestimonial(testimonial: Testimonial): ValidationErrors 
   if (testimonial.role.trim().length < 2) errors.role = 'Role atau keterangan wajib diisi.';
   if (testimonial.isi_testimoni.trim().length < 20) errors.isi_testimoni = 'Testimoni minimal 20 karakter.';
   if (testimonial.rating < 1 || testimonial.rating > 5) errors.rating = 'Rating harus antara 1 sampai 5.';
-  if (testimonial.avatarUrl && !isValidHttpUrl(testimonial.avatarUrl) && !testimonial.avatarUrl.startsWith('data:image/')) {
+  if (testimonial.avatarUrl && !isValidHttpUrl(testimonial.avatarUrl) && !testimonial.avatarUrl.startsWith('data:image/') && !testimonial.avatarUrl.startsWith('blob:')) {
     errors.avatarUrl = 'URL avatar tidak valid.';
   }
   return errors;

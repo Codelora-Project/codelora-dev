@@ -22,6 +22,7 @@ function createEmptyProduct(order: number): ManagedProduct {
     judul: '',
     kategori: 'akademik',
     thumbnail: '',
+    thumbnailPath: '',
     deskripsi: '',
     deskripsiLengkap: '',
     unggulan: false,
@@ -46,6 +47,7 @@ export default function ProductForm({ product }: { product?: ManagedProduct }) {
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [dirty, setDirty] = useState(false);
   const [pending, setPending] = useState(false);
+  const [thumbnailFile, setThumbnailFile] = useState<File | undefined>();
   const [tagsText, setTagsText] = useState(form.tags.join(', '));
   const [featuresText, setFeaturesText] = useState(form.fitur.join('\n'));
 
@@ -85,13 +87,10 @@ export default function ProductForm({ product }: { product?: ManagedProduct }) {
       setErrors((current) => ({ ...current, thumbnail: error }));
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      update('thumbnail', String(reader.result));
-      setErrors((current) => ({ ...current, thumbnail: '' }));
-      notify('Preview gambar mock diperbarui. File belum diunggah ke Supabase.', 'info');
-    };
-    reader.readAsDataURL(file);
+    setThumbnailFile(file);
+    update('thumbnail', URL.createObjectURL(file));
+    setErrors((current) => ({ ...current, thumbnail: '' }));
+    notify('Gambar siap diunggah saat produk disimpan.', 'info');
   };
 
   const persist = async (status: ContentStatus) => {
@@ -112,7 +111,7 @@ export default function ProductForm({ product }: { product?: ManagedProduct }) {
 
     setPending(true);
     try {
-      await saveProduct(candidate);
+      await saveProduct(candidate, thumbnailFile);
       setDirty(false);
       router.push('/admin/produk');
     } finally {
@@ -176,12 +175,12 @@ export default function ProductForm({ product }: { product?: ManagedProduct }) {
             <h2 className="mb-4 text-base font-black text-zinc-950">Thumbnail</h2>
             <div className="relative aspect-video overflow-hidden rounded-xl border border-dashed border-zinc-300 bg-zinc-50">
               {form.thumbnail ? <img src={form.thumbnail} alt="Preview thumbnail" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-center text-zinc-400"><div><ImagePlus className="mx-auto mb-2 h-7 w-7" /><p className="text-xs font-semibold">Belum ada gambar</p></div></div>}
-              {form.thumbnail && <button type="button" onClick={() => update('thumbnail', '')} className="absolute right-2 top-2 rounded-lg bg-zinc-950/80 p-1.5 text-white" aria-label="Hapus gambar"><X className="h-4 w-4" /></button>}
+              {form.thumbnail && <button type="button" onClick={() => { setThumbnailFile(undefined); update('thumbnail', ''); update('thumbnailPath', ''); }} className="absolute right-2 top-2 rounded-lg bg-zinc-950/80 p-1.5 text-white" aria-label="Hapus gambar"><X className="h-4 w-4" /></button>}
             </div>
             <label className="mt-3 block cursor-pointer rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-center text-xs font-bold text-zinc-700 hover:bg-zinc-50">Pilih JPG, PNG, atau WebP<input type="file" accept="image/jpeg,image/png,image/webp" onChange={readImage} className="sr-only" /></label>
-            <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">Maksimal 2 MB. Pada mode mock, gambar disimpan sebagai preview lokal.</p>
+            <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">Maksimal 2 MB. File diunggah ke Supabase Storage saat disimpan.</p>
             <FieldError message={errors.thumbnail} />
-            <label className="mt-4 block text-xs font-bold text-zinc-700">Atau URL gambar<input value={form.thumbnail.startsWith('data:') ? '' : form.thumbnail} onChange={(event) => update('thumbnail', event.target.value)} className={inputClass} placeholder="https://..." /></label>
+            <label className="mt-4 block text-xs font-bold text-zinc-700">Atau URL gambar<input value={form.thumbnail.startsWith('blob:') ? '' : form.thumbnail} onChange={(event) => { setThumbnailFile(undefined); update('thumbnail', event.target.value); update('thumbnailPath', event.target.value); }} className={inputClass} placeholder="https://..." /></label>
           </section>
 
           <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">

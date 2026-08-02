@@ -8,7 +8,7 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { MockContentRepository } from '@/lib/admin/mock-repository';
+import { SupabaseContentRepository } from '@/lib/admin/supabase-repository';
 import type { ContentCollection } from '@/lib/admin/repository';
 import type {
   AdminContentSnapshot,
@@ -31,18 +31,17 @@ interface AdminDataContextValue {
   error: string | null;
   toasts: ToastMessage[];
   refresh: () => Promise<void>;
-  saveProduct: (product: ManagedProduct) => Promise<void>;
+  saveProduct: (product: ManagedProduct, thumbnailFile?: File) => Promise<void>;
   saveFAQ: (faq: ManagedFAQ) => Promise<void>;
-  saveTestimonial: (testimonial: ManagedTestimonial) => Promise<void>;
+  saveTestimonial: (testimonial: ManagedTestimonial, avatarFile?: File) => Promise<void>;
   saveSettings: (settings: SiteSettings) => Promise<void>;
   setStatus: (collection: ContentCollection, id: string, status: ContentStatus) => Promise<void>;
   reorder: (collection: 'faqs' | 'testimonials', id: string, direction: -1 | 1) => Promise<void>;
-  resetMockData: () => Promise<void>;
   notify: (message: string, tone?: ToastMessage['tone']) => void;
 }
 
 const AdminDataContext = createContext<AdminDataContextValue | null>(null);
-const repository = new MockContentRepository();
+const repository = new SupabaseContentRepository();
 
 export function AdminDataProvider({ children }: { children: React.ReactNode }) {
   const [snapshot, setSnapshot] = useState<AdminContentSnapshot | null>(null);
@@ -71,7 +70,7 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // Repository mock adalah external store (localStorage); sinkronisasi awal memang dilakukan setelah mount.
+    // Snapshot Supabase dimuat setelah provider client aktif.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void refresh();
   }, [refresh]);
@@ -97,9 +96,9 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
     toasts,
     refresh,
     notify,
-    saveProduct: async (product) => runAndRefresh(() => repository.saveProduct(product), 'Produk berhasil disimpan.'),
+    saveProduct: async (product, thumbnailFile) => runAndRefresh(() => repository.saveProduct(product, thumbnailFile), 'Produk berhasil disimpan.'),
     saveFAQ: async (faq) => runAndRefresh(() => repository.saveFAQ(faq), 'FAQ berhasil disimpan.'),
-    saveTestimonial: async (testimonial) => runAndRefresh(() => repository.saveTestimonial(testimonial), 'Testimoni berhasil disimpan.'),
+    saveTestimonial: async (testimonial, avatarFile) => runAndRefresh(() => repository.saveTestimonial(testimonial, avatarFile), 'Testimoni berhasil disimpan.'),
     saveSettings: async (settings) => runAndRefresh(() => repository.saveSettings(settings), 'Pengaturan berhasil disimpan.'),
     setStatus: async (collection, id, status) => runAndRefresh(
       () => repository.setStatus(collection, id, status),
@@ -109,7 +108,6 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
       () => repository.reorder(collection, id, direction),
       'Urutan konten diperbarui.',
     ),
-    resetMockData: async () => runAndRefresh(() => repository.reset(), 'Data mock dikembalikan ke kondisi awal.'),
   }), [error, loading, notify, refresh, runAndRefresh, snapshot, toasts]);
 
   return (

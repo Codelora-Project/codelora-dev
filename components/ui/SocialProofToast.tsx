@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, Sparkles, X, MessageCircle } from 'lucide-react';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 interface SocialProofItem {
   id: number;
@@ -75,8 +74,6 @@ export default function SocialProofToast() {
   }, []);
 
   const currentProof = SOCIAL_PROOFS[currentIndex];
-  const waLink = buildWhatsAppLink(undefined, `Halo Codelora Dev! Saya mau tanya-tanya mengenai pengerjaan tugas web / skripsi koding.`);
-
   if (!currentProof) return null;
 
   return (

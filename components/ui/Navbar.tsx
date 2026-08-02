@@ -3,12 +3,14 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Terminal, Menu, X, Volume2, VolumeX, Search, Command } from 'lucide-react';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { usePublicSettings, useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import { toggleSoundState, initSoundState, playClickSound } from '@/lib/audio';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import CommandPaletteModal from '@/components/ui/CommandPaletteModal';
+import type { Product } from '@/types';
 
-export default function Navbar() {
+export default function Navbar({ products }: { products: Product[] }) {
+  const settings = usePublicSettings();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isSoundOn, setIsSoundOn] = useState(true);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
@@ -43,7 +45,7 @@ export default function Navbar() {
     setIsCommandPaletteOpen(true);
   };
 
-  const waLink = buildWhatsAppLink(undefined, "Halo Codelora Dev! Saya berminat konsultasi bantuan tugas / project web.");
+  const waLink = useWhatsAppLink(undefined, "Halo Codelora Dev! Saya berminat konsultasi bantuan tugas / project web.");
 
   return (
     <>
@@ -57,10 +59,7 @@ export default function Navbar() {
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-1.5 font-bold text-lg text-zinc-900 tracking-tight">
-                  <span>Codelora</span>
-                  <span className="bg-amber-400 text-zinc-950 text-xs px-1.5 py-0.5 rounded font-mono font-black">
-                    DEV
-                  </span>
+                  <span>{settings.namaBisnis}</span>
                 </div>
                 <span className="text-[10px] font-mono text-zinc-500 -mt-1">
                   Academic &amp; Edu Tech
@@ -250,6 +249,7 @@ export default function Navbar() {
 
       {/* Command Palette Quick Search Modal */}
       <CommandPaletteModal
+        products={products}
         isOpen={isCommandPaletteOpen}
         onClose={() => setIsCommandPaletteOpen(false)}
       />
