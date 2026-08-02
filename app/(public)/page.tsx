@@ -11,7 +11,9 @@ import { getPublishedFAQs, getPublishedProducts, getPublishedTestimonials } from
 
 export default async function HomePage() {
   const [products, faqs, testimonials] = await Promise.all([
-    getPublishedProducts(), getPublishedFAQs(), getPublishedTestimonials(),
+    getPublishedProducts(),
+    getPublishedFAQs(),
+    getPublishedTestimonials(),
   ]);
   return (
     <>

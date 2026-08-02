@@ -9,7 +9,7 @@ interface TypewriterBadgeProps {
 }
 
 export default function TypewriterBadge({
-  text = "npx codelora-dev@latest --help-skripsi",
+  text = 'npx codelora-dev@latest --help-skripsi',
   speed = 70,
 }: TypewriterBadgeProps) {
   const [displayedText, setDisplayedText] = useState('');

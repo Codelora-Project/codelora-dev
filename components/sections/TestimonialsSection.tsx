@@ -91,7 +91,6 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
   return (
     <section id="testimoni" className="py-16 md:py-24 bg-stone-50 border-b border-stone-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
           <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-amber-600 bg-amber-100 px-3 py-1 rounded-full mb-3 border border-amber-200">
@@ -102,7 +101,8 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
             Cerita Sukses Mahasiswa &amp; Klien
           </h2>
           <p className="text-sm text-zinc-600 mt-2">
-            Pengalaman nyata teman-teman mahasiswa yang terbantu lolos skripsi web dan tugas praktikum bersama Codelora Dev.
+            Pengalaman nyata teman-teman mahasiswa yang terbantu lolos skripsi web dan tugas praktikum bersama
+            Codelora Dev.
           </p>
         </div>
 
@@ -119,9 +119,12 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
               <Testimonial3DCard testi={testi} />
             </motion.div>
           ))}
-          {testimonials.length === 0 && <p className="md:col-span-2 lg:col-span-3 rounded-xl border border-dashed border-zinc-300 bg-white p-8 text-center text-sm text-zinc-500">Belum ada testimoni yang dipublikasikan.</p>}
+          {testimonials.length === 0 && (
+            <p className="md:col-span-2 lg:col-span-3 rounded-xl border border-dashed border-zinc-300 bg-white p-8 text-center text-sm text-zinc-500">
+              Belum ada testimoni yang dipublikasikan.
+            </p>
+          )}
         </div>
-
       </div>
     </section>
   );

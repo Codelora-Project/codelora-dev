@@ -39,16 +39,53 @@
   animation-play-state: paused;
 }
 
-/* Global Custom Cursor Hide OS Cursor Class */
-html.custom-cursor-active,
-html.custom-cursor-active body,
-html.custom-cursor-active a,
-html.custom-cursor-active button,
-html.custom-cursor-active input,
-html.custom-cursor-active select,
-html.custom-cursor-active textarea,
-html.custom-cursor-active [role="button"] {
+/* Hide the OS cursor only inside the public site. Admin routes keep the native cursor. */
+html.custom-cursor-active .public-site,
+html.custom-cursor-active .public-site * {
   cursor: none !important;
+}
+
+/* Form fields opt out of the decorative cursor and keep an accessible native cursor. */
+html.custom-cursor-active .public-site input,
+html.custom-cursor-active .public-site textarea,
+html.custom-cursor-active .public-site select,
+html.custom-cursor-active .public-site [contenteditable="true"],
+html.custom-cursor-active .public-site [role="textbox"],
+html.custom-cursor-active .public-site [data-native-cursor] {
+  cursor: default !important;
+  caret-color: #18181B;
+}
+
+html.custom-cursor-active .public-site select,
+html.custom-cursor-active .public-site input[type="checkbox"],
+html.custom-cursor-active .public-site input[type="radio"],
+html.custom-cursor-active .public-site input[type="range"],
+html.custom-cursor-active .public-site input[type="file"] {
+  cursor: pointer !important;
+}
+
+html.custom-cursor-active .public-site:has(input:hover) [data-custom-cursor],
+html.custom-cursor-active .public-site:has(textarea:hover) [data-custom-cursor],
+html.custom-cursor-active .public-site:has(select:hover) [data-custom-cursor],
+html.custom-cursor-active .public-site:has([contenteditable="true"]:hover) [data-custom-cursor],
+html.custom-cursor-active .public-site:has([role="textbox"]:hover) [data-custom-cursor],
+html.custom-cursor-active .public-site:has([data-native-cursor]:hover) [data-custom-cursor] {
+  display: none;
+}
+
+/* Admin login always uses a visible native pointer, even after cached client navigation. */
+.admin-native-cursor input {
+  cursor: default !important;
+  caret-color: #18181B;
+}
+
+.admin-native-cursor a,
+.admin-native-cursor button {
+  cursor: pointer !important;
+}
+
+.admin-native-cursor button:disabled {
+  cursor: wait !important;
 }
 
 /* Custom Scrollbar */
@@ -99,5 +136,11 @@ html.custom-cursor-active [role="button"] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-custom-cursor] {
+    display: none !important;
   }
 }

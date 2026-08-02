@@ -28,7 +28,11 @@ const TECH_STACKS: TechItem[] = [
   { name: 'Next.js 14/15', category: 'Fullstack', icon: <Globe className="w-4 h-4 text-amber-400" /> },
   { name: 'React.js', category: 'Frontend', icon: <Code2 className="w-4 h-4 text-cyan-400" /> },
   { name: 'Laravel 11', category: 'PHP Framework', icon: <Flame className="w-4 h-4 text-rose-500" /> },
-  { name: 'Node.js & Express', category: 'Backend API', icon: <Server className="w-4 h-4 text-emerald-400" /> },
+  {
+    name: 'Node.js & Express',
+    category: 'Backend API',
+    icon: <Server className="w-4 h-4 text-emerald-400" />,
+  },
   { name: 'TypeScript', category: 'Type Safety', icon: <FileCode className="w-4 h-4 text-blue-400" /> },
   { name: 'Tailwind CSS v4', category: 'Styling UI', icon: <Layers className="w-4 h-4 text-sky-400" /> },
   { name: 'Python & FastAPI', category: 'AI & Data', icon: <Cpu className="w-4 h-4 text-yellow-400" /> },
@@ -75,7 +79,6 @@ export default function TechMarqueeSection() {
   return (
     <section className="py-8 bg-stone-100 border-b border-stone-200 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative" style={{ perspective: '1200px' }}>
-        
         {/* Floating 3D Parallax Badge Top-Right */}
         <div className="absolute -top-3 right-10 z-40 bg-zinc-950 text-amber-400 text-[11px] font-mono font-bold px-3 py-1 rounded-xl border border-amber-400/40 shadow-lg flex items-center gap-1.5 backdrop-blur-md">
           <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
@@ -126,9 +129,7 @@ export default function TechMarqueeSection() {
           {/* Left & Right Gradient Blur Mask */}
           <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-zinc-900 via-zinc-900/90 to-transparent z-20 pointer-events-none rounded-l-3xl" />
           <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-zinc-900 via-zinc-900/90 to-transparent z-20 pointer-events-none rounded-r-3xl" />
-
         </motion.div>
-
       </div>
     </section>
   );

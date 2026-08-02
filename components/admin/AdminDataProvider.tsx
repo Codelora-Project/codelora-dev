@@ -1,15 +1,10 @@
 'use client';
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { SupabaseContentRepository } from '@/lib/admin/supabase-repository';
-import type { ContentCollection } from '@/lib/admin/repository';
+import AdminLoading from './AdminLoading';
+import AdminLoadError from './AdminLoadError';
+import type { BrandAssetChanges, ContentCollection, ContentRepository } from '@/lib/admin/repository';
 import type {
   AdminContentSnapshot,
   ContentStatus,
@@ -31,19 +26,25 @@ interface AdminDataContextValue {
   error: string | null;
   toasts: ToastMessage[];
   refresh: () => Promise<void>;
-  saveProduct: (product: ManagedProduct, thumbnailFile?: File) => Promise<void>;
-  saveFAQ: (faq: ManagedFAQ) => Promise<void>;
-  saveTestimonial: (testimonial: ManagedTestimonial, avatarFile?: File) => Promise<void>;
-  saveSettings: (settings: SiteSettings) => Promise<void>;
-  setStatus: (collection: ContentCollection, id: string, status: ContentStatus) => Promise<void>;
-  reorder: (collection: 'faqs' | 'testimonials', id: string, direction: -1 | 1) => Promise<void>;
+  saveProduct: (product: ManagedProduct, thumbnailFile?: File) => Promise<boolean>;
+  saveFAQ: (faq: ManagedFAQ) => Promise<boolean>;
+  saveTestimonial: (testimonial: ManagedTestimonial, avatarFile?: File) => Promise<boolean>;
+  saveSettings: (settings: SiteSettings, assetChanges?: BrandAssetChanges) => Promise<boolean>;
+  setStatus: (collection: ContentCollection, id: string, status: ContentStatus) => Promise<boolean>;
+  reorder: (collection: 'faqs' | 'testimonials', id: string, direction: -1 | 1) => Promise<boolean>;
   notify: (message: string, tone?: ToastMessage['tone']) => void;
 }
 
 const AdminDataContext = createContext<AdminDataContextValue | null>(null);
-const repository = new SupabaseContentRepository();
 
-export function AdminDataProvider({ children }: { children: React.ReactNode }) {
+export function AdminDataProvider({
+  children,
+  repository,
+}: {
+  children: React.ReactNode;
+  repository?: ContentRepository;
+}) {
+  const [activeRepository] = useState<ContentRepository>(() => repository ?? new SupabaseContentRepository());
   const [snapshot, setSnapshot] = useState<AdminContentSnapshot | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -61,13 +62,13 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
     try {
       setLoading(true);
       setError(null);
-      setSnapshot(await repository.load());
+      setSnapshot(await activeRepository.load());
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Gagal memuat data dashboard.');
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [activeRepository]);
 
   useEffect(() => {
     // Snapshot Supabase dimuat setelah provider client aktif.
@@ -75,45 +76,82 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
     void refresh();
   }, [refresh]);
 
-  const runAndRefresh = useCallback(async (operation: () => Promise<unknown>, message: string) => {
-    try {
-      setError(null);
-      await operation();
-      setSnapshot(await repository.load());
-      notify(message);
-    } catch (cause) {
-      const messageText = cause instanceof Error ? cause.message : 'Operasi gagal dilakukan.';
-      setError(messageText);
-      notify(messageText, 'error');
-      throw cause;
-    }
-  }, [notify]);
+  const runAndRefresh = useCallback(
+    async (operation: () => Promise<unknown>, message: string): Promise<boolean> => {
+      try {
+        setError(null);
+        await operation();
+        setSnapshot(await activeRepository.load());
+        notify(message);
+        return true;
+      } catch (cause) {
+        const messageText = cause instanceof Error ? cause.message : 'Operasi gagal dilakukan.';
+        setError(messageText);
+        notify(messageText, 'error');
+        return false;
+      }
+    },
+    [activeRepository, notify],
+  );
 
-  const value = useMemo<AdminDataContextValue>(() => ({
-    snapshot,
-    loading,
-    error,
-    toasts,
-    refresh,
-    notify,
-    saveProduct: async (product, thumbnailFile) => runAndRefresh(() => repository.saveProduct(product, thumbnailFile), 'Produk berhasil disimpan.'),
-    saveFAQ: async (faq) => runAndRefresh(() => repository.saveFAQ(faq), 'FAQ berhasil disimpan.'),
-    saveTestimonial: async (testimonial, avatarFile) => runAndRefresh(() => repository.saveTestimonial(testimonial, avatarFile), 'Testimoni berhasil disimpan.'),
-    saveSettings: async (settings) => runAndRefresh(() => repository.saveSettings(settings), 'Pengaturan berhasil disimpan.'),
-    setStatus: async (collection, id, status) => runAndRefresh(
-      () => repository.setStatus(collection, id, status),
-      status === 'archived' ? 'Konten dipindahkan ke arsip.' : status === 'published' ? 'Konten berhasil dipublikasikan.' : 'Konten dikembalikan ke draft.',
-    ),
-    reorder: async (collection, id, direction) => runAndRefresh(
-      () => repository.reorder(collection, id, direction),
-      'Urutan konten diperbarui.',
-    ),
-  }), [error, loading, notify, refresh, runAndRefresh, snapshot, toasts]);
+  const value = useMemo<AdminDataContextValue>(
+    () => ({
+      snapshot,
+      loading,
+      error,
+      toasts,
+      refresh,
+      notify,
+      saveProduct: async (product, thumbnailFile) =>
+        runAndRefresh(
+          () => activeRepository.saveProduct(product, thumbnailFile),
+          'Produk berhasil disimpan.',
+        ),
+      saveFAQ: async (faq) => runAndRefresh(() => activeRepository.saveFAQ(faq), 'FAQ berhasil disimpan.'),
+      saveTestimonial: async (testimonial, avatarFile) =>
+        runAndRefresh(
+          () => activeRepository.saveTestimonial(testimonial, avatarFile),
+          'Testimoni berhasil disimpan.',
+        ),
+      saveSettings: async (settings, assetChanges) =>
+        runAndRefresh(
+          () => activeRepository.saveSettings(settings, assetChanges),
+          'Pengaturan berhasil disimpan.',
+        ),
+      setStatus: async (collection, id, status) =>
+        runAndRefresh(
+          () => activeRepository.setStatus(collection, id, status),
+          status === 'archived'
+            ? 'Konten dipindahkan ke arsip.'
+            : status === 'published'
+              ? 'Konten berhasil dipublikasikan.'
+              : 'Konten dikembalikan ke draft.',
+        ),
+      reorder: async (collection, id, direction) =>
+        runAndRefresh(() => activeRepository.reorder(collection, id, direction), 'Urutan konten diperbarui.'),
+    }),
+    [activeRepository, error, loading, notify, refresh, runAndRefresh, snapshot, toasts],
+  );
+
+  if (!snapshot) {
+    if (loading)
+      return (
+        <div className="grid min-h-screen place-items-center bg-stone-100">
+          <AdminLoading />
+        </div>
+      );
+    return (
+      <AdminLoadError message={error ?? 'Data dashboard tidak tersedia.'} onRetry={() => void refresh()} />
+    );
+  }
 
   return (
     <AdminDataContext.Provider value={value}>
       {children}
-      <div className="fixed bottom-5 right-5 z-[100] flex w-[min(360px,calc(100vw-2rem))] flex-col gap-2" aria-live="polite">
+      <div
+        className="fixed bottom-5 right-5 z-[100] flex w-[min(360px,calc(100vw-2rem))] flex-col gap-2"
+        aria-live="polite"
+      >
         {toasts.map((toast) => (
           <div
             key={toast.id}

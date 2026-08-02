@@ -6,16 +6,10 @@ import ProductCard from '@/components/ui/ProductCard';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { getProductFullDescription } from '@/lib/utils';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
-import {
-  Code,
-  Heart,
-  Clock,
-  CheckCircle2,
-  ArrowLeft,
-  Zap,
-  Terminal,
-} from 'lucide-react';
+import PublicImage from '@/components/ui/PublicImage';
+import { Code, Heart, Clock, CheckCircle2, ArrowLeft, Zap, Terminal } from 'lucide-react';
 import { getPublishedProduct, getPublishedProducts, getPublicSiteSettings } from '@/lib/content/public-data';
+import { serializeJsonLd } from '@/lib/security';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -28,15 +22,28 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: product.judul,
     description: product.deskripsi,
-    openGraph: { title: product.judul, description: product.deskripsi, images: product.thumbnail ? [product.thumbnail] : [] },
-    twitter: { card: 'summary_large_image', title: product.judul, description: product.deskripsi, images: product.thumbnail ? [product.thumbnail] : [] },
+    alternates: { canonical: `/produk/${product.slug}` },
+    openGraph: {
+      title: product.judul,
+      description: product.deskripsi,
+      url: `/produk/${product.slug}`,
+      images: product.thumbnail ? [product.thumbnail] : [],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: product.judul,
+      description: product.deskripsi,
+      images: product.thumbnail ? [product.thumbnail] : [],
+    },
   };
 }
 
 export default async function ProductDetailPage({ params }: PageProps) {
   const { id } = await params;
   const [product, products, settings] = await Promise.all([
-    getPublishedProduct(id), getPublishedProducts(), getPublicSiteSettings(),
+    getPublishedProduct(id),
+    getPublishedProducts(),
+    getPublicSiteSettings(),
   ]);
 
   if (!product) {
@@ -45,16 +52,33 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
   const isAcademic = product.kategori === 'akademik';
   const waLink = buildWhatsAppLink(product.judul, undefined, settings);
+  const productUrl = new URL(`/produk/${product.slug}`, settings.siteUrl).toString();
+  const productSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.judul,
+    description: product.deskripsi,
+    image: product.thumbnail || undefined,
+    url: productUrl,
+    offers: {
+      '@type': 'Offer',
+      url: productUrl,
+      priceCurrency: 'IDR',
+      price: product.harga_number,
+      availability: 'https://schema.org/InStock',
+    },
+  };
 
   // Recommendations (3 other products)
-  const relatedProducts = products
-    .filter((p) => p.id !== product.id)
-    .slice(0, 3);
+  const relatedProducts = products.filter((p) => p.id !== product.id).slice(0, 3);
 
   return (
     <div className="py-10 md:py-16 bg-stone-100 min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(productSchema) }}
+      />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Breadcrumb Navigation */}
         <div className="mb-6 flex items-center gap-2 text-xs text-zinc-500 font-mono">
           <Link href="/" className="hover:text-amber-600 transition-colors">
@@ -80,7 +104,6 @@ export default async function ProductDetailPage({ params }: PageProps) {
         {/* Product Main Detail Card Grid */}
         <div className="bg-white rounded-3xl border border-zinc-200 shadow-lg overflow-hidden mb-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-            
             {/* Left Column: Visual Preview */}
             <div className="lg:col-span-6 bg-zinc-900 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden text-white">
               <div className="relative z-10 space-y-4">
@@ -104,9 +127,11 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 </div>
 
                 <div className="h-64 sm:h-80 w-full rounded-2xl overflow-hidden border border-zinc-700 shadow-2xl relative my-4">
-                  <img
+                  <PublicImage
                     src={product.thumbnail}
                     alt={product.judul}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    priority
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
@@ -195,9 +220,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   *Klik tombol akan langsung membuka WhatsApp dengan template pesan otomatis.
                 </p>
               </div>
-
             </div>
-
           </div>
         </div>
 
@@ -211,19 +234,27 @@ export default async function ProductDetailPage({ params }: PageProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
             <div className="bg-stone-50 p-4 rounded-xl border border-zinc-200 space-y-2">
               <span className="font-mono font-bold text-amber-600 text-sm">01. Brief &amp; Nego</span>
-              <p className="text-zinc-600">Kirimkan detail tugas/proposal skripsi via WhatsApp untuk sepakati budget &amp; deadline.</p>
+              <p className="text-zinc-600">
+                Kirimkan detail tugas/proposal skripsi via WhatsApp untuk sepakati budget &amp; deadline.
+              </p>
             </div>
             <div className="bg-stone-50 p-4 rounded-xl border border-zinc-200 space-y-2">
               <span className="font-mono font-bold text-amber-600 text-sm">02. DP &amp; Eksekusi</span>
-              <p className="text-zinc-600">Pengerjaan dimulai segera setelah kesepakatan DP. Progres di-update secara berkala.</p>
+              <p className="text-zinc-600">
+                Pengerjaan dimulai segera setelah kesepakatan DP. Progres di-update secara berkala.
+              </p>
             </div>
             <div className="bg-stone-50 p-4 rounded-xl border border-zinc-200 space-y-2">
               <span className="font-mono font-bold text-amber-600 text-sm">03. Demo &amp; Mentoring</span>
-              <p className="text-zinc-600">Demo program via video/Zoom. Kami jelaskan alur kodenya sampai kamu benar-benar paham.</p>
+              <p className="text-zinc-600">
+                Demo program via video/Zoom. Kami jelaskan alur kodenya sampai kamu benar-benar paham.
+              </p>
             </div>
             <div className="bg-stone-50 p-4 rounded-xl border border-zinc-200 space-y-2">
               <span className="font-mono font-bold text-amber-600 text-sm">04. Pelunasan &amp; Revisi</span>
-              <p className="text-zinc-600">Penyerahan full source code + garansi revisi jika ada catatan perbaikan dari dosen.</p>
+              <p className="text-zinc-600">
+                Penyerahan full source code + garansi revisi jika ada catatan perbaikan dari dosen.
+              </p>
             </div>
           </div>
         </div>
@@ -237,7 +268,6 @@ export default async function ProductDetailPage({ params }: PageProps) {
             ))}
           </div>
         </div>
-
       </div>
     </div>
   );

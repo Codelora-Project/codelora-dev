@@ -2,7 +2,7 @@
 
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
-import { Lightbulb, Sparkles, ArrowRight, Video, FileCode2, CheckCircle2 } from 'lucide-react';
+import { Lightbulb, Sparkles, Video, FileCode2, CheckCircle2 } from 'lucide-react';
 import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
@@ -10,7 +10,7 @@ export default function CustomRequestSection() {
   const cardRef = useRef<HTMLDivElement>(null);
   const waLink = useWhatsAppLink(
     undefined,
-    "Halo Codelora Dev! Saya punya ide custom website / aplikasi sendiri dan mau konsultasi pengerjaannya dari nol."
+    'Halo Codelora Dev! Saya punya ide custom website / aplikasi sendiri dan mau konsultasi pengerjaannya dari nol.',
   );
 
   const x = useMotionValue(0);
@@ -39,7 +39,6 @@ export default function CustomRequestSection() {
   return (
     <section className="py-16 md:py-24 bg-stone-100 border-b border-stone-200 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{ perspective: '1200px' }}>
-        
         <motion.div
           ref={cardRef}
           onMouseMove={handleMouseMove}
@@ -57,7 +56,6 @@ export default function CustomRequestSection() {
           <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 blur-3xl rounded-full pointer-events-none group-hover:bg-amber-500/20 transition-colors" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            
             {/* Left Content */}
             <div className="lg:col-span-8 space-y-5" style={{ transform: 'translateZ(35px)' }}>
               <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-amber-400 bg-amber-400/10 px-3.5 py-1.5 rounded-full border border-amber-400/30">
@@ -70,7 +68,11 @@ export default function CustomRequestSection() {
               </h2>
 
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-sans max-w-2xl">
-                Nemu inspirasi video kado unik di TikTok / Instagram? Atau punya brief spesifikasi praktikum &amp; proposal skripsi khusus yang tidak ada di template umum? <strong className="text-amber-400">Kirim ide &amp; videomu, kami wujudkan khusus dari nol!</strong>
+                Nemu inspirasi video kado unik di TikTok / Instagram? Atau punya brief spesifikasi praktikum
+                &amp; proposal skripsi khusus yang tidak ada di template umum?{' '}
+                <strong className="text-amber-400">
+                  Kirim ide &amp; videomu, kami wujudkan khusus dari nol!
+                </strong>
               </p>
 
               {/* Badges Grid */}
@@ -95,7 +97,10 @@ export default function CustomRequestSection() {
             </div>
 
             {/* Right Action CTA Column */}
-            <div className="lg:col-span-4 flex flex-col items-center lg:items-end justify-center" style={{ transform: 'translateZ(55px)' }}>
+            <div
+              className="lg:col-span-4 flex flex-col items-center lg:items-end justify-center"
+              style={{ transform: 'translateZ(55px)' }}
+            >
               <div className="bg-zinc-950 p-6 rounded-2xl border border-amber-400/30 text-center w-full max-w-sm space-y-4 shadow-xl">
                 <div className="w-12 h-12 bg-amber-400/20 text-amber-400 rounded-2xl flex items-center justify-center mx-auto border border-amber-400/40">
                   <Lightbulb className="w-6 h-6" />
@@ -115,10 +120,8 @@ export default function CustomRequestSection() {
                 </a>
               </div>
             </div>
-
           </div>
         </motion.div>
-
       </div>
     </section>
   );

@@ -7,6 +7,7 @@ import { Product } from '@/types';
 import { Code, Heart, ArrowRight, Clock, Play } from 'lucide-react';
 import { getOptimizedImageUrl } from '@/lib/utils';
 import { playClickSound } from '@/lib/audio';
+import PublicImage from './PublicImage';
 
 interface ProductCardProps {
   product: Product;
@@ -67,9 +68,7 @@ function ProductCardComponent({ product, onOpenDemo }: ProductCardProps) {
         whileTap={{ scale: 0.98 }}
         transition={{ duration: 0.2 }}
         className={`group relative flex flex-col justify-between h-full rounded-2xl overflow-hidden border bg-white shadow-md hover:shadow-xl transition-shadow ${
-          isAcademic
-            ? 'border-zinc-200 hover:border-amber-400'
-            : 'border-zinc-200 hover:border-rose-300'
+          isAcademic ? 'border-zinc-200 hover:border-amber-400' : 'border-zinc-200 hover:border-rose-300'
         }`}
       >
         <div>
@@ -108,16 +107,18 @@ function ProductCardComponent({ product, onOpenDemo }: ProductCardProps) {
           )}
 
           {/* Thumbnail Image Container */}
-          <div className="relative h-44 w-full overflow-hidden bg-zinc-100" style={{ transform: 'translateZ(15px)' }}>
-            <img
+          <div
+            className="relative h-44 w-full overflow-hidden bg-zinc-100"
+            style={{ transform: 'translateZ(15px)' }}
+          >
+            <PublicImage
               src={optimizedThumbnail}
               alt={product.judul}
-              loading="lazy"
-              decoding="async"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-            
+
             {/* Live Demo Trigger Button Top-Right Badge */}
             {onOpenDemo && (
               <button
@@ -163,15 +164,15 @@ function ProductCardComponent({ product, onOpenDemo }: ProductCardProps) {
               {product.judul}
             </h3>
 
-            <p className="text-xs text-zinc-600 line-clamp-2 leading-relaxed mb-4">
-              {product.deskripsi}
-            </p>
+            <p className="text-xs text-zinc-600 line-clamp-2 leading-relaxed mb-4">{product.deskripsi}</p>
 
             {/* Key Features Bullet List */}
             <ul className="space-y-1.5 mb-4">
               {product.fitur.slice(0, 3).map((fiturItem, idx) => (
                 <li key={idx} className="text-xs text-zinc-700 flex items-start gap-2">
-                  <span className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${isAcademic ? 'bg-amber-500' : 'bg-rose-400'}`} />
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${isAcademic ? 'bg-amber-500' : 'bg-rose-400'}`}
+                  />
                   <span>{fiturItem}</span>
                 </li>
               ))}
@@ -208,7 +209,7 @@ function ProductCardComponent({ product, onOpenDemo }: ProductCardProps) {
           )}
 
           <Link
-            href={`/produk/${product.id}`}
+            href={`/produk/${product.slug}`}
             onClick={playClickSound}
             aria-label={`Rincian Detail ${product.judul}`}
             className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold text-zinc-800 bg-zinc-100 hover:bg-zinc-200 rounded-xl transition-colors border border-zinc-300"

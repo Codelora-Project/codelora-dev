@@ -7,7 +7,9 @@ let soundEnabled = true;
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
   if (!audioCtx) {
-    const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const AudioContextClass =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (AudioContextClass) {
       audioCtx = new AudioContextClass();
     }
@@ -64,7 +66,7 @@ export function playClickSound() {
 
     osc.start();
     osc.stop(ctx.currentTime + 0.04);
-  } catch (e) {
+  } catch {
     // Ignore audio errors if blocked
   }
 }
@@ -93,7 +95,7 @@ export function playSuccessSound() {
 
     osc.start();
     osc.stop(ctx.currentTime + 0.12);
-  } catch (e) {
+  } catch {
     // Ignore audio errors if blocked
   }
 }

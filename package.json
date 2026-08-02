@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "format": "prettier --write \"{app,components,hooks,lib,types}/**/*.{ts,tsx}\" \"*.ts\" \"scripts/*.mjs\"",
+    "format:check": "prettier --check \"{app,components,hooks,lib,types}/**/*.{ts,tsx}\" \"*.ts\" \"scripts/*.mjs\"",
+    "types:supabase": "node scripts/generate-supabase-types.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",
@@ -25,8 +28,15 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.12",
+    "prettier": "^3.9.6",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^4.1.10"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.25",
+      "sharp": "0.35.3"
+    }
   }
 }

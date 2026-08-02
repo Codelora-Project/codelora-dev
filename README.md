@@ -1,40 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Codelora Dev
 
-## Getting Started
+Website katalog dan CMS berbasis Next.js 16, Supabase Auth, PostgreSQL/RLS, dan Supabase Storage.
 
-First, run the development server:
+## Menjalankan lokal
+
+1. Salin `.env.example` menjadi `.env.local`.
+2. Isi Project URL dan publishable key Supabase. Jangan gunakan service-role key.
+3. Jalankan:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Website tersedia di `http://localhost:3000` dan dashboard di `http://localhost:3000/admin/login`.
 
-Dashboard admin tersedia di [http://localhost:3000/admin/login](http://localhost:3000/admin/login) dan menggunakan Supabase Auth, Database, serta Storage. Hanya pengguna yang tercatat pada `admin_profiles` yang dapat masuk.
+`CONTENT_SOURCE=static` memakai data lokal. `CONTENT_SOURCE=supabase` membaca konten published langsung dari Supabase tanpa fallback diam-diam.
 
-Konfigurasi Supabase dilakukan manual mengikuti [`docs/supabase-manual-setup.md`](docs/supabase-manual-setup.md). Pertahankan `CONTENT_SOURCE=static` sampai integration test dan seed Development selesai; Production memiliki checkpoint terpisah.
+## Quality gates
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm test
+npm run lint
+npm run build
+npm audit
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Semua quality gate harus lulus sebelum deployment. Konfigurasi dan migration Supabase dilakukan manual mengikuti [panduan setup](docs/supabase-manual-setup.md).
 
-## Learn More
+## Supabase
 
-To learn more about Next.js, take a look at the following resources:
+Urutan migration saat ini:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. `001_initial_content.sql`
+2. `002_branding_settings.sql`
+3. `003_security_and_atomic_reorder.sql`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Migration `003` harus dijalankan sebelum deployment kode ini karena repository menggunakan RPC `swap_content_order`.
 
-## Deploy on Vercel
+Untuk memperbarui tipe database setelah perubahan schema, login melalui Supabase CLI lalu jalankan:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```powershell
+$env:SUPABASE_PROJECT_ID='project-reference'
+npm run types:supabase
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Project reference bukan secret, tetapi access token CLI tetap harus disimpan hanya di perangkat lokal.
+
+## Live demo
+
+Iframe hanya memuat host HTTPS yang masuk allowlist. Tambahkan host milik sendiri bila diperlukan:
+
+```text
+NEXT_PUBLIC_DEMO_ALLOWED_HOSTS=preview.example.com,demo.example.com
+```
+
+URL lain tetap dapat dibuka di tab baru, tetapi tidak dieksekusi sebagai iframe di dalam website.
+
+## Deployment
+
+- Development dan Production harus memakai proyek Supabase terpisah.
+- Jalankan migration dan verifikasi database sebelum deployment aplikasi.
+- Jangan commit `.env.local`, password database, service-role key, atau access token.
+- Seed hanya untuk instalasi awal; jangan jalankan ulang pada database yang kontennya sudah diedit tanpa backup dan peninjauan.

@@ -44,16 +44,21 @@ Setelah setuju:
 
 Migration awal tidak dirancang untuk dijalankan ulang karena enum dan tabel sudah ada setelah eksekusi pertama. Verifikasi dengan [04_verify_setup.sql](../supabase/manual/04_verify_setup.sql).
 
+Setelah migration awal, jalankan [002_branding_settings.sql](../supabase/migrations/002_branding_settings.sql). Migration additive ini menambahkan aset branding, tagline, informasi Footer, email, jam operasional, dan pengumuman. Untuk proyek yang sudah aktif, cukup jalankan migration `002`; jangan jalankan ulang migration awal atau seed.
+
+Setelah itu jalankan [003_security_and_atomic_reorder.sql](../supabase/migrations/003_security_and_atomic_reorder.sql). Migration ini menambahkan constraint URL/media dan RPC transaction `swap_content_order`. Migration `003` wajib selesai sebelum kode aplikasi terbaru dideploy. Jika perlu membatalkannya, tinjau [rollback 003](../supabase/rollback/003_security_and_atomic_reorder.rollback.sql) terlebih dahulu.
+
 Rollback tersedia di [001_initial_content.rollback.sql](../supabase/rollback/001_initial_content.rollback.sql), tetapi bersifat destruktif dan hanya digunakan setelah backup serta peninjauan khusus.
 
 ### 3. Buat bucket Storage melalui UI
 
-Buka **Storage** dan buat dua bucket public:
+Buka **Storage** dan buat tiga bucket public:
 
 | Bucket | Public | Maksimal file | MIME types |
 |---|---:|---:|---|
 | `product-images` | Ya | 2 MB | `image/jpeg`, `image/png`, `image/webp` |
 | `testimonial-avatars` | Ya | 2 MB | `image/jpeg`, `image/png`, `image/webp` |
+| `brand-assets` | Ya | 2 MB | `image/jpeg`, `image/png`, `image/webp` |
 
 Nama bucket harus sama persis. Jangan mengunggah file dahulu.
 
@@ -61,6 +66,12 @@ Setelah bucket selesai, tinjau dan jalankan [02_storage_policies.sql](../supabas
 
 ```text
 <auth-user-uuid>/<random-uuid>.<extension>
+```
+
+Untuk bucket `brand-assets`, jalankan juga [05_brand_storage_policies.sql](../supabase/manual/05_brand_storage_policies.sql). Aset branding menggunakan path:
+
+```text
+<auth-user-uuid>/<jenis-aset>/<random-uuid>.<extension>
 ```
 
 ### 4. Atur Authentication dan buat admin
@@ -84,7 +95,8 @@ Jalankan [04_verify_setup.sql](../supabase/manual/04_verify_setup.sql). Hasil ya
 - Policy public/admin tampil.
 - `admin_count = 1`.
 - Content count masih 0.
-- Dua bucket tampil sebagai public, limit 2 MB, dan MIME sesuai.
+- Tiga bucket tampil sebagai public, limit 2 MB, dan MIME sesuai.
+- Sepuluh kolom branding/pengaturan tambahan tampil pada `site_settings`.
 
 ### 6. Masukkan environment variable sendiri
 
@@ -94,6 +106,7 @@ Salin `.env.example` menjadi `.env.local`, lalu isi sendiri:
 CONTENT_SOURCE=static
 NEXT_PUBLIC_SUPABASE_URL=<Project URL Development>
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<Publishable key Development>
+NEXT_PUBLIC_DEMO_ALLOWED_HOSTS=<host demo HTTPS dipisahkan koma, opsional>
 ```
 
 Jangan tambahkan database password atau service-role key. `.env.local` telah diabaikan Git.
@@ -117,3 +130,30 @@ CONTENT_SOURCE=static
 ```
 
 sampai smoke test dan persetujuan eksplisit selesai. Perubahan ke `CONTENT_SOURCE=supabase` merupakan checkpoint terpisah.
+
+## Upgrade branding pada proyek yang sudah aktif
+
+Gunakan urutan berikut pada Development lebih dahulu, lalu ulangi pada Production:
+
+1. Jalankan hanya [002_branding_settings.sql](../supabase/migrations/002_branding_settings.sql).
+2. Buat bucket public `brand-assets` dengan limit dan MIME yang tercantum di atas.
+3. Jalankan [05_brand_storage_policies.sql](../supabase/manual/05_brand_storage_policies.sql).
+4. Jalankan [04_verify_setup.sql](../supabase/manual/04_verify_setup.sql).
+5. Deploy kode baru. Selama aset belum diunggah, website menggunakan ikon dan favicon lama sebagai fallback.
+6. Unggah logo Navbar/Admin, logo Footer, favicon, dan OG Image melalui **Admin → Pengaturan**.
+
+Jangan menjalankan ulang `seed.sql` saat upgrade branding karena seed dapat menimpa konten yang telah diedit. Jika perlu rollback aplikasi, promosikan deployment Vercel sebelumnya; kolom dan bucket additive aman dibiarkan tersedia.
+
+## Upgrade keamanan dan reorder atomik
+
+Untuk proyek Development atau Production yang schema awalnya sudah aktif:
+
+1. Backup database dan tinjau migration `003`.
+2. Jalankan [003_security_and_atomic_reorder.sql](../supabase/migrations/003_security_and_atomic_reorder.sql).
+3. Pastikan function `swap_content_order` tersedia dan hanya dapat dijalankan role `authenticated`.
+4. Uji reorder FAQ dan testimoni menggunakan akun admin.
+5. Deploy kode aplikasi setelah migration berhasil.
+
+Jangan membalik urutan langkah 2 dan 5 karena versi repository terbaru memanggil RPC tersebut.
+
+Setelah perubahan schema berikutnya, tipe TypeScript dapat disinkronkan menggunakan `npm run types:supabase` seperti dijelaskan di README.
