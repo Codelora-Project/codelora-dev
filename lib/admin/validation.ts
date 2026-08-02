@@ -91,12 +91,23 @@ export function validateTestimonial(testimonial: Testimonial): ValidationErrors 
 export function validateSettings(settings: SiteSettings): ValidationErrors {
   const errors: ValidationErrors = {};
   if (settings.namaBisnis.trim().length < 2) errors.namaBisnis = 'Nama bisnis wajib diisi.';
+  if (settings.tagline.trim().length > 80) errors.tagline = 'Tagline maksimal 80 karakter.';
   if (!/^\d{8,15}$/.test(settings.nomorWhatsApp)) {
     errors.nomorWhatsApp = 'Gunakan nomor internasional tanpa +, spasi, atau tanda hubung.';
   }
   if (!isValidHttpUrl(settings.siteUrl)) errors.siteUrl = 'URL website tidak valid.';
   if (!isValidHttpUrl(settings.instagramUrl)) errors.instagramUrl = 'URL Instagram tidak valid.';
   if (!isValidHttpUrl(settings.tiktokUrl)) errors.tiktokUrl = 'URL TikTok tidak valid.';
+  if (settings.businessEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(settings.businessEmail)) {
+    errors.businessEmail = 'Alamat email tidak valid.';
+  }
+  const footerLength = settings.footerDescription.trim().length;
+  if (footerLength < 30 || footerLength > 300) errors.footerDescription = 'Deskripsi Footer harus 30–300 karakter.';
+  if (settings.businessHours.trim().length > 120) errors.businessHours = 'Jam operasional maksimal 120 karakter.';
+  const announcementLength = settings.announcementText.trim().length;
+  if (settings.announcementEnabled && (announcementLength < 5 || announcementLength > 160)) {
+    errors.announcementText = 'Pengumuman aktif harus berisi 5–160 karakter.';
+  }
   if (settings.seoTitle.trim().length < 10) errors.seoTitle = 'Judul SEO minimal 10 karakter.';
   if (settings.seoDescription.trim().length < 30) errors.seoDescription = 'Deskripsi SEO minimal 30 karakter.';
   return errors;

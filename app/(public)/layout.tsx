@@ -6,17 +6,20 @@ import ProB2BSection from '@/components/sections/ProB2BSection';
 import SocialProofToast from '@/components/ui/SocialProofToast';
 import CustomCursor from '@/components/ui/CustomCursor';
 import StickyQuickBar from '@/components/ui/StickyQuickBar';
+import AnnouncementBar from '@/components/ui/AnnouncementBar';
 import { PublicSettingsProvider } from '@/components/providers/PublicSettingsProvider';
 import { getPublishedProducts, getPublicSiteSettings } from '@/lib/content/public-data';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicSiteSettings();
+  const socialImages = settings.ogImageUrl ? [{ url: settings.ogImageUrl, alt: settings.namaBisnis }] : undefined;
   return {
     metadataBase: new URL(settings.siteUrl),
     title: { default: settings.seoTitle, template: `%s | ${settings.namaBisnis}` },
     description: settings.seoDescription,
-    openGraph: { title: settings.seoTitle, description: settings.seoDescription, url: settings.siteUrl, siteName: settings.namaBisnis, locale: 'id_ID', type: 'website' },
-    twitter: { card: 'summary_large_image', title: settings.seoTitle, description: settings.seoDescription },
+    icons: { icon: settings.faviconUrl || '/default-favicon.ico' },
+    openGraph: { title: settings.seoTitle, description: settings.seoDescription, url: settings.siteUrl, siteName: settings.namaBisnis, locale: 'id_ID', type: 'website', images: socialImages },
+    twitter: { card: 'summary_large_image', title: settings.seoTitle, description: settings.seoDescription, images: socialImages },
   };
 }
 
@@ -25,12 +28,14 @@ export default async function PublicLayout({ children }: { children: React.React
   const jsonLdSchema = {
     '@context': 'https://schema.org', '@type': 'ProfessionalService',
     name: settings.namaBisnis, url: settings.siteUrl, description: settings.seoDescription,
-    telephone: `+${settings.nomorWhatsApp}`, address: { '@type': 'PostalAddress', addressCountry: 'ID' },
+    telephone: `+${settings.nomorWhatsApp}`, email: settings.businessEmail || undefined,
+    address: { '@type': 'PostalAddress', addressCountry: 'ID' },
   };
   return (
     <PublicSettingsProvider settings={settings}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }} />
       <CustomCursor />
+      <AnnouncementBar />
       <Navbar products={products} />
       <main className="flex-grow">{children}</main>
       <ProB2BSection />

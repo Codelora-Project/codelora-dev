@@ -51,8 +51,22 @@ export type ManagedTestimonial = Testimonial & ContentMetadata & { avatarPath?: 
 
 export interface SiteSettings {
   namaBisnis: string;
+  tagline: string;
+  logoUrl: string;
+  logoPath: string;
+  footerLogoUrl: string;
+  footerLogoPath: string;
+  faviconUrl: string;
+  faviconPath: string;
+  ogImageUrl: string;
+  ogImagePath: string;
   nomorWhatsApp: string;
   pesanWhatsAppDefault: string;
+  businessEmail: string;
+  businessHours: string;
+  footerDescription: string;
+  announcementEnabled: boolean;
+  announcementText: string;
   siteUrl: string;
   instagramUrl: string;
   tiktokUrl: string;

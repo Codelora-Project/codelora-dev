@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react';
 import { SupabaseContentRepository } from '@/lib/admin/supabase-repository';
-import type { ContentCollection } from '@/lib/admin/repository';
+import type { BrandAssetChanges, ContentCollection } from '@/lib/admin/repository';
 import type {
   AdminContentSnapshot,
   ContentStatus,
@@ -34,7 +34,7 @@ interface AdminDataContextValue {
   saveProduct: (product: ManagedProduct, thumbnailFile?: File) => Promise<void>;
   saveFAQ: (faq: ManagedFAQ) => Promise<void>;
   saveTestimonial: (testimonial: ManagedTestimonial, avatarFile?: File) => Promise<void>;
-  saveSettings: (settings: SiteSettings) => Promise<void>;
+  saveSettings: (settings: SiteSettings, assetChanges?: BrandAssetChanges) => Promise<void>;
   setStatus: (collection: ContentCollection, id: string, status: ContentStatus) => Promise<void>;
   reorder: (collection: 'faqs' | 'testimonials', id: string, direction: -1 | 1) => Promise<void>;
   notify: (message: string, tone?: ToastMessage['tone']) => void;
@@ -99,7 +99,7 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
     saveProduct: async (product, thumbnailFile) => runAndRefresh(() => repository.saveProduct(product, thumbnailFile), 'Produk berhasil disimpan.'),
     saveFAQ: async (faq) => runAndRefresh(() => repository.saveFAQ(faq), 'FAQ berhasil disimpan.'),
     saveTestimonial: async (testimonial, avatarFile) => runAndRefresh(() => repository.saveTestimonial(testimonial, avatarFile), 'Testimoni berhasil disimpan.'),
-    saveSettings: async (settings) => runAndRefresh(() => repository.saveSettings(settings), 'Pengaturan berhasil disimpan.'),
+    saveSettings: async (settings, assetChanges) => runAndRefresh(() => repository.saveSettings(settings, assetChanges), 'Pengaturan berhasil disimpan.'),
     setStatus: async (collection, id, status) => runAndRefresh(
       () => repository.setStatus(collection, id, status),
       status === 'archived' ? 'Konten dipindahkan ke arsip.' : status === 'published' ? 'Konten berhasil dipublikasikan.' : 'Konten dikembalikan ke draft.',

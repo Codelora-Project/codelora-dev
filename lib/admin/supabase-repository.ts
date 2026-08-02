@@ -17,7 +17,7 @@ import type {
   AdminContentSnapshot, ContentStatus, ManagedFAQ, ManagedProduct,
   ManagedTestimonial, SiteSettings,
 } from '@/types';
-import type { ContentCollection, ContentRepository } from './repository';
+import type { BrandAssetChanges, BrandAssetKey, ContentCollection, ContentRepository } from './repository';
 
 const MIME_EXTENSIONS: Record<string, string> = {
   'image/jpeg': 'jpg',
@@ -36,13 +36,14 @@ async function uploadMedia(
   supabase: SupabaseClient<Database>,
   bucket: MediaBucket,
   file: File,
+  folder?: string,
 ): Promise<string> {
   const extension = MIME_EXTENSIONS[file.type];
   if (!extension || file.size > 2 * 1024 * 1024) throw new Error('File harus JPG, PNG, atau WebP dengan ukuran maksimal 2 MB.');
   const { data: claimsData, error: claimsError } = await supabase.auth.getClaims();
   const userId = claimsData?.claims?.sub;
   if (claimsError || !userId) throw new Error('Sesi admin telah berakhir. Silakan masuk kembali.');
-  const path = `${userId}/${crypto.randomUUID()}.${extension}`;
+  const path = `${userId}/${folder ? `${folder}/` : ''}${crypto.randomUUID()}.${extension}`;
   const { error } = await supabase.storage.from(bucket).upload(path, file, { cacheControl: '3600', contentType: file.type, upsert: false });
   if (error) throw new Error(`Gagal mengunggah gambar: ${error.message}`);
   return path;
@@ -69,7 +70,7 @@ export class SupabaseContentRepository implements ContentRepository {
       products: (productsResult.data ?? []).map((row) => productRowToManaged(row, this.projectUrl)),
       faqs: (faqsResult.data ?? []).map(faqRowToManaged),
       testimonials: (testimonialsResult.data ?? []).map((row) => testimonialRowToManaged(row, this.projectUrl)),
-      settings: settingsResult.data ? settingsRowToDomain(settingsResult.data) : { ...DEFAULT_SITE_SETTINGS },
+      settings: settingsResult.data ? settingsRowToDomain(settingsResult.data, this.projectUrl) : { ...DEFAULT_SITE_SETTINGS },
     };
   }
 
@@ -127,17 +128,66 @@ export class SupabaseContentRepository implements ContentRepository {
     return testimonialRowToManaged(data, this.projectUrl);
   }
 
-  async saveSettings(settings: SiteSettings): Promise<SiteSettings> {
+  async saveSettings(settings: SiteSettings, assetChanges: BrandAssetChanges = {}): Promise<SiteSettings> {
+    const oldPaths: Record<BrandAssetKey, string> = {
+      logo: settings.logoPath,
+      footerLogo: settings.footerLogoPath,
+      favicon: settings.faviconPath,
+      ogImage: settings.ogImagePath,
+    };
+    const nextPaths: Record<BrandAssetKey, string | null> = {
+      logo: settings.logoPath || null,
+      footerLogo: settings.footerLogoPath || null,
+      favicon: settings.faviconPath || null,
+      ogImage: settings.ogImagePath || null,
+    };
+    const uploadedPaths: string[] = [];
+    const keys = Object.keys(assetChanges) as BrandAssetKey[];
+
+    try {
+      for (const key of keys) {
+        const change = assetChanges[key];
+        if (change instanceof File) {
+          const uploadedPath = await uploadMedia(this.supabase, 'brand-assets', change, key);
+          nextPaths[key] = uploadedPath;
+          uploadedPaths.push(uploadedPath);
+        } else if (change === null) {
+          nextPaths[key] = null;
+        }
+      }
+    } catch (cause) {
+      await Promise.all(uploadedPaths.map((path) => removeManagedMedia(this.supabase, 'brand-assets', path)));
+      throw cause;
+    }
+
     const payload: Database['public']['Tables']['site_settings']['Insert'] = {
       singleton_key: 'global', business_name: settings.namaBisnis,
+      tagline: settings.tagline,
+      logo_path: nextPaths.logo,
+      footer_logo_path: nextPaths.footerLogo,
+      favicon_path: nextPaths.favicon,
+      og_image_path: nextPaths.ogImage,
       whatsapp_number: settings.nomorWhatsApp, whatsapp_default_message: settings.pesanWhatsAppDefault,
+      business_email: settings.businessEmail || null,
+      business_hours: settings.businessHours || null,
+      footer_description: settings.footerDescription,
+      announcement_enabled: settings.announcementEnabled,
+      announcement_text: settings.announcementText || null,
       site_url: settings.siteUrl, instagram_url: settings.instagramUrl || null,
       tiktok_url: settings.tiktokUrl || null, seo_title: settings.seoTitle,
       seo_description: settings.seoDescription,
     };
     const { data, error } = await this.supabase.from('site_settings').upsert(payload, { onConflict: 'singleton_key' }).select().single();
-    if (error) throw explainError(error);
-    return settingsRowToDomain(data);
+    if (error) {
+      await Promise.all(uploadedPaths.map((path) => removeManagedMedia(this.supabase, 'brand-assets', path)));
+      throw explainError(error);
+    }
+
+    await Promise.all(keys.map(async (key) => {
+      const oldPath = oldPaths[key];
+      if (oldPath && oldPath !== nextPaths[key]) await removeManagedMedia(this.supabase, 'brand-assets', oldPath);
+    }));
+    return settingsRowToDomain(data, this.projectUrl);
   }
 
   async setStatus(collection: ContentCollection, id: string, status: ContentStatus): Promise<void> {

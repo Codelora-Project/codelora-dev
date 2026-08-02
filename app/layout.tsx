@@ -1,5 +1,10 @@
 import { Geist, Geist_Mono } from 'next/font/google';
+import type { Metadata } from 'next';
 import './globals.css';
+
+export const metadata: Metadata = {
+  icons: { icon: '/default-favicon.ico' },
+};
 
 const geistSans = Geist({ variable: '--font-sans', subsets: ['latin'], display: 'swap', preload: true });
 const geistMono = Geist_Mono({ variable: '--font-mono', subsets: ['latin'], display: 'swap', preload: true });

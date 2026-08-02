@@ -46,8 +46,17 @@ describe('database mappers', () => {
       singleton_key: 'global', business_name: 'Codelora Dev', whatsapp_number: '6285111245634',
       whatsapp_default_message: 'Pesan default yang cukup panjang', site_url: 'https://codelora.dev',
       instagram_url: null, tiktok_url: null, seo_title: 'Judul SEO Codelora',
-      seo_description: 'Deskripsi SEO Codelora yang cukup panjang untuk pengujian.', updated_at: '2026-01-01T00:00:00.000Z',
+      seo_description: 'Deskripsi SEO Codelora yang cukup panjang untuk pengujian.',
+      logo_path: 'admin/logo/logo.webp', footer_logo_path: null, favicon_path: null,
+      og_image_path: null, tagline: 'Academic & Edu Tech',
+      footer_description: 'Deskripsi Footer yang cukup panjang untuk kebutuhan pengujian mapper.',
+      business_email: null, business_hours: null, announcement_enabled: false,
+      announcement_text: null, updated_at: '2026-01-01T00:00:00.000Z',
     };
-    expect(settingsRowToDomain(row)).toMatchObject({ instagramUrl: '', tiktokUrl: '' });
+    expect(settingsRowToDomain(row, 'https://demo.supabase.co')).toMatchObject({
+      instagramUrl: '', tiktokUrl: '', businessEmail: '', businessHours: '',
+      announcementText: '', logoPath: 'admin/logo/logo.webp',
+      logoUrl: 'https://demo.supabase.co/storage/v1/object/public/brand-assets/admin/logo/logo.webp',
+    });
   });
 });

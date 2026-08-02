@@ -68,12 +68,22 @@ export interface Database {
         Row: {
           singleton_key: string; business_name: string; whatsapp_number: string;
           whatsapp_default_message: string; site_url: string; instagram_url: string | null;
-          tiktok_url: string | null; seo_title: string; seo_description: string; updated_at: string;
+          tiktok_url: string | null; seo_title: string; seo_description: string;
+          logo_path: string | null; footer_logo_path: string | null;
+          favicon_path: string | null; og_image_path: string | null;
+          tagline: string; footer_description: string; business_email: string | null;
+          business_hours: string | null; announcement_enabled: boolean;
+          announcement_text: string | null; updated_at: string;
         };
         Insert: {
           singleton_key?: string; business_name: string; whatsapp_number: string;
           whatsapp_default_message: string; site_url: string; instagram_url?: string | null;
-          tiktok_url?: string | null; seo_title: string; seo_description: string; updated_at?: string;
+          tiktok_url?: string | null; seo_title: string; seo_description: string;
+          logo_path?: string | null; footer_logo_path?: string | null;
+          favicon_path?: string | null; og_image_path?: string | null;
+          tagline?: string; footer_description?: string; business_email?: string | null;
+          business_hours?: string | null; announcement_enabled?: boolean;
+          announcement_text?: string | null; updated_at?: string;
         };
         Update: Partial<Database['public']['Tables']['site_settings']['Insert']>;
         Relationships: [];

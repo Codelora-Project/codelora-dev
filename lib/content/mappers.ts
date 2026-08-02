@@ -2,7 +2,7 @@ import { formatRupiah } from '@/lib/admin/validation';
 import type { FAQRow, ProductRow, SiteSettingsRow, TestimonialRow } from '@/lib/supabase/database.types';
 import type { ManagedFAQ, ManagedProduct, ManagedTestimonial, Product, SiteSettings, Testimonial } from '@/types';
 
-export type MediaBucket = 'product-images' | 'testimonial-avatars';
+export type MediaBucket = 'product-images' | 'testimonial-avatars' | 'brand-assets';
 
 export function isExternalMedia(value: string | null | undefined): boolean {
   return Boolean(value && /^https?:\/\//i.test(value));
@@ -81,11 +81,25 @@ export function testimonialRowToPublic(row: TestimonialRow, projectUrl: string):
   return testimonial;
 }
 
-export function settingsRowToDomain(row: SiteSettingsRow): SiteSettings {
+export function settingsRowToDomain(row: SiteSettingsRow, projectUrl: string): SiteSettings {
   return {
     namaBisnis: row.business_name,
+    tagline: row.tagline,
+    logoUrl: resolveMediaUrl(projectUrl, 'brand-assets', row.logo_path),
+    logoPath: row.logo_path ?? '',
+    footerLogoUrl: resolveMediaUrl(projectUrl, 'brand-assets', row.footer_logo_path),
+    footerLogoPath: row.footer_logo_path ?? '',
+    faviconUrl: resolveMediaUrl(projectUrl, 'brand-assets', row.favicon_path),
+    faviconPath: row.favicon_path ?? '',
+    ogImageUrl: resolveMediaUrl(projectUrl, 'brand-assets', row.og_image_path),
+    ogImagePath: row.og_image_path ?? '',
     nomorWhatsApp: row.whatsapp_number,
     pesanWhatsAppDefault: row.whatsapp_default_message,
+    businessEmail: row.business_email ?? '',
+    businessHours: row.business_hours ?? '',
+    footerDescription: row.footer_description,
+    announcementEnabled: row.announcement_enabled,
+    announcementText: row.announcement_text ?? '',
     siteUrl: row.site_url,
     instagramUrl: row.instagram_url ?? '',
     tiktokUrl: row.tiktok_url ?? '',

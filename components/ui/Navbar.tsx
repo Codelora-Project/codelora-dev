@@ -1,5 +1,7 @@
 'use client';
 
+/* eslint-disable @next/next/no-img-element */
+
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Terminal, Menu, X, Volume2, VolumeX, Search, Command } from 'lucide-react';
@@ -54,15 +56,15 @@ export default function Navbar({ products }: { products: Product[] }) {
           <div className="flex items-center justify-between h-16">
             {/* Brand Logo */}
             <Link href="/" onClick={playClickSound} className="flex items-center gap-2 group">
-              <div className="bg-zinc-900 text-amber-400 p-2 rounded-lg border border-zinc-800 shadow-md group-hover:border-amber-400 transition-colors">
-                <Terminal className="w-5 h-5" />
+              <div className={`grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-lg border shadow-md transition-colors ${settings.logoUrl ? 'border-zinc-200 bg-white p-1 group-hover:border-amber-400' : 'border-zinc-800 bg-zinc-900 p-2 text-amber-400 group-hover:border-amber-400'}`}>
+                {settings.logoUrl ? <img src={settings.logoUrl} alt="" className="h-full w-full object-contain" /> : <Terminal className="w-5 h-5" />}
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-1.5 font-bold text-lg text-zinc-900 tracking-tight">
                   <span>{settings.namaBisnis}</span>
                 </div>
                 <span className="text-[10px] font-mono text-zinc-500 -mt-1">
-                  Academic &amp; Edu Tech
+                  {settings.tagline}
                 </span>
               </div>
             </Link>

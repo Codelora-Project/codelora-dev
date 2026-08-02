@@ -51,7 +51,7 @@ export async function getPublicSiteSettings(): Promise<SiteSettings> {
   if (await getRequestContentSource() === 'static') return { ...DEFAULT_SITE_SETTINGS };
   const { data, error } = await createPublicClient().from('site_settings').select('*').eq('singleton_key', 'global').maybeSingle();
   if (error) throw queryError('pengaturan situs', error.message);
-  return data ? settingsRowToDomain(data) : { ...DEFAULT_SITE_SETTINGS };
+  return data ? settingsRowToDomain(data, getSupabaseEnv().url) : { ...DEFAULT_SITE_SETTINGS };
 }
 
 export async function getPublishedProduct(identifier: string): Promise<Product | null> {

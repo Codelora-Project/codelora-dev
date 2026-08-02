@@ -1,5 +1,7 @@
 'use client';
 
+/* eslint-disable @next/next/no-img-element */
+
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -17,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import { useAdminData } from '@/components/admin/AdminDataProvider';
 
 const navigation = [
   { href: '/admin', label: 'Ringkasan', icon: Gauge, exact: true },
@@ -30,6 +33,8 @@ const navigation = [
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const router = useRouter();
+  const { snapshot } = useAdminData();
+  const settings = snapshot?.settings;
 
   const logout = async () => {
     await createClient().auth.signOut();
@@ -40,17 +45,17 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex h-16 items-center gap-3 border-b border-zinc-800 px-5">
-        <div className="rounded-lg border border-zinc-700 bg-zinc-800 p-2 text-amber-400">
-          <Terminal className="h-5 w-5" />
+        <div className={`grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-lg border ${settings?.logoUrl ? 'border-zinc-700 bg-white p-1' : 'border-zinc-700 bg-zinc-800 p-2 text-amber-400'}`}>
+          {settings?.logoUrl ? <img src={settings.logoUrl} alt="" className="h-full w-full object-contain" /> : <Terminal className="h-5 w-5" />}
         </div>
         <div>
-          <p className="font-black tracking-tight text-white">Codelora Admin</p>
+          <p className="font-black tracking-tight text-white">{settings?.namaBisnis ?? 'Codelora'} Admin</p>
           <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Content workspace</p>
         </div>
       </div>
 
       <div className="mx-4 mt-4 rounded-xl border border-amber-400/20 bg-amber-400/10 px-3 py-2.5">
-        <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300">Supabase Development</p>
+        <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300">Supabase Content</p>
         <p className="mt-1 text-xs leading-relaxed text-zinc-400">Perubahan disimpan ke database dan dilindungi RLS.</p>
       </div>
 

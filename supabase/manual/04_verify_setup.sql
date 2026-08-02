@@ -21,5 +21,16 @@ select
 
 select id, name, public, file_size_limit, allowed_mime_types
 from storage.buckets
-where id in ('product-images', 'testimonial-avatars')
+where id in ('brand-assets', 'product-images', 'testimonial-avatars')
 order by id;
+
+select column_name, data_type, is_nullable
+from information_schema.columns
+where table_schema = 'public'
+  and table_name = 'site_settings'
+  and column_name in (
+    'logo_path', 'footer_logo_path', 'favicon_path', 'og_image_path',
+    'tagline', 'footer_description', 'business_email', 'business_hours',
+    'announcement_enabled', 'announcement_text'
+  )
+order by column_name;

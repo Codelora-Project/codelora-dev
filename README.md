@@ -18,6 +18,8 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 Dashboard admin tersedia di [http://localhost:3000/admin/login](http://localhost:3000/admin/login) dan menggunakan Supabase Auth, Database, serta Storage. Hanya pengguna yang tercatat pada `admin_profiles` yang dapat masuk.
 
+Menu **Admin → Pengaturan** mengelola identitas bisnis, logo Navbar/Admin, logo Footer, favicon, OG Image, kontak, pengumuman, media sosial, dan SEO. Aset branding disimpan pada bucket public `brand-assets` dan tetap dilindungi policy upload admin.
+
 Konfigurasi Supabase dilakukan manual mengikuti [`docs/supabase-manual-setup.md`](docs/supabase-manual-setup.md). Pertahankan `CONTENT_SOURCE=static` sampai integration test dan seed Development selesai; Production memiliki checkpoint terpisah.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
