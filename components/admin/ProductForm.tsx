@@ -42,6 +42,7 @@ function createEmptyProduct(order: number): ManagedProduct {
     nego: true,
     estimasi: '',
     tags: [],
+    highlightBadges: [],
     demoUrl: '',
     fitur: [''],
     status: 'draft',
@@ -68,6 +69,7 @@ export default function ProductForm({
   const [thumbnailFile, setThumbnailFile] = useState<File | undefined>();
   const [tagsText, setTagsText] = useState(form.tags.join(', '));
   const [featuresText, setFeaturesText] = useState(form.fitur.join('\n'));
+  const [badgesText, setBadgesText] = useState(form.highlightBadges.join('\n'));
   const [demoEnabled, setDemoEnabled] = useState(Boolean(form.demoUrl?.trim()));
 
   useEffect(() => {
@@ -132,6 +134,14 @@ export default function ProductForm({
         .split('\n')
         .map((value) => value.trim())
         .filter(Boolean),
+      highlightBadges: [
+        ...new Set(
+          badgesText
+            .split('\n')
+            .map((value) => value.trim())
+            .filter(Boolean),
+        ),
+      ],
       status,
       publishedAt: status === 'published' ? new Date().toISOString() : form.publishedAt,
     };
@@ -372,6 +382,24 @@ export default function ProductForm({
                   className={inputClass}
                 />
                 <FieldError message={errors.fitur} />
+              </label>
+              <label className="block text-sm font-bold text-zinc-800 sm:col-span-2">
+                Badge tambahan, satu per baris
+                <textarea
+                  rows={4}
+                  maxLength={220}
+                  value={badgesText}
+                  onChange={(event) => {
+                    setDirty(true);
+                    setBadgesText(event.target.value);
+                  }}
+                  className={inputClass}
+                  placeholder={'Garansi Revisi Dosen\nFull Source Code'}
+                />
+                <span className="mt-1.5 block text-xs font-medium text-zinc-500">
+                  Maksimal 5 badge. Kosongkan untuk menyembunyikan badge tambahan.
+                </span>
+                <FieldError message={errors.highlightBadges} />
               </label>
             </div>
           </section>

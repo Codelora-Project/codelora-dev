@@ -8,10 +8,13 @@ import ProductCard from '@/components/ui/ProductCard';
 import { useLiveDemoModal } from '@/hooks/useLiveDemoModal';
 import { BookOpen, Sparkles, ArrowRight } from 'lucide-react';
 import type { Product } from '@/types';
+import { usePublicSettings } from '@/components/providers/PublicSettingsProvider';
 
 const LiveDemoModal = dynamic(() => import('@/components/ui/LiveDemoModal'), { ssr: false });
 
 export default function FeaturedCatalogSection({ products }: { products: Product[] }) {
+  const sections = usePublicSettings().contentConfig.sections;
+  const content = sections.featured;
   const { demoProduct, isOpen, openDemo, closeDemo } = useLiveDemoModal();
 
   // Select featured items (mostly Academic & Edu)
@@ -25,15 +28,12 @@ export default function FeaturedCatalogSection({ products }: { products: Product
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-amber-600 bg-amber-100 px-3 py-1 rounded-full mb-3 border border-amber-200">
               <BookOpen className="w-3.5 h-3.5" />
-              <span>KATALOG UNGGULAN (FASE 1)</span>
+              <span>{content.eyebrow}</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight">
-              Layanan &amp; Bantuan Akademik Terpopuler
+              {content.title}
             </h2>
-            <p className="text-sm text-zinc-600 max-w-xl mt-2">
-              Dipercaya ratusan mahasiswa untuk menyelesaikan skripsi web, tugas praktikum, hingga sesi
-              mentoring koding 1-on-1 dengan harga terjangkau.
-            </p>
+            <p className="text-sm text-zinc-600 max-w-xl mt-2">{content.description}</p>
           </div>
 
           <Link
@@ -65,12 +65,9 @@ export default function FeaturedCatalogSection({ products }: { products: Product
           <div className="space-y-1 text-center sm:text-left">
             <h3 className="text-base font-bold text-zinc-900 flex items-center justify-center sm:justify-start gap-2">
               <Sparkles className="w-4 h-4 text-rose-500" />
-              <span>Mencari Produk Kreatif Pelengkap?</span>
+              <span>{sections.customRequest.title}</span>
             </h3>
-            <p className="text-xs text-zinc-600 max-w-lg">
-              Kami juga menyediakan pembuatan website bucin romantis, kado ultah digital interaktif, dan
-              undangan digital unik.
-            </p>
+            <p className="text-xs text-zinc-600 max-w-lg">{sections.customRequest.description}</p>
           </div>
           <Link
             href="/produk?kategori=kreatif_lainnya"

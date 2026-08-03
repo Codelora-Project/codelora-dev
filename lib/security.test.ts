@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isTrustedDemoUrl, normalizeHttpUrl, serializeJsonLd } from './security';
+import { normalizeHttpUrl, normalizeHttpsUrl, serializeJsonLd } from './security';
 
 describe('serializeJsonLd', () => {
   it('mencegah penutupan elemen script dari data CMS', () => {
@@ -16,11 +16,14 @@ describe('normalizeHttpUrl', () => {
   });
 });
 
-describe('isTrustedDemoUrl', () => {
-  it('hanya menerima HTTPS dari host allowlist', () => {
-    expect(isTrustedDemoUrl('https://react.dev')).toBe(true);
-    expect(isTrustedDemoUrl('http://react.dev')).toBe(false);
-    expect(isTrustedDemoUrl('https://evil.example')).toBe(false);
-    expect(isTrustedDemoUrl('https://preview.example/path', 'preview.example')).toBe(true);
+describe('normalizeHttpsUrl', () => {
+  it('menerima URL HTTPS dari domain mana pun', () => {
+    expect(normalizeHttpsUrl('https://bucin-50.vercel.app/demo')).toBe('https://bucin-50.vercel.app/demo');
+    expect(normalizeHttpsUrl('https://demo.example.com')).toBe('https://demo.example.com/');
+  });
+
+  it('menolak HTTP dan skema yang dapat menjalankan script', () => {
+    expect(normalizeHttpsUrl('http://demo.example.com')).toBeNull();
+    expect(normalizeHttpsUrl('javascript:alert(1)')).toBeNull();
   });
 });

@@ -12,13 +12,14 @@ describe('getProductDemoUrl', () => {
     expect(getProductDemoUrl(product)).toBe('');
   });
 
-  it('mengembalikan URL demo HTTP yang valid', () => {
+  it('mengembalikan URL demo HTTPS yang valid dari domain mana pun', () => {
     expect(getProductDemoUrl({ ...product, demoUrl: 'https://demo.example.com/app' })).toBe(
       'https://demo.example.com/app',
     );
   });
 
-  it('menolak URL demo dengan skema yang tidak aman', () => {
+  it('menolak URL HTTP dan skema yang tidak aman', () => {
+    expect(getProductDemoUrl({ ...product, demoUrl: 'http://demo.example.com' })).toBe('');
     expect(getProductDemoUrl({ ...product, demoUrl: 'javascript:alert(1)' })).toBe('');
   });
 });

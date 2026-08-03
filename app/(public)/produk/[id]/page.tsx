@@ -52,6 +52,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
   const isAcademic = product.kategori === 'akademik';
   const waLink = buildWhatsAppLink(product.judul, undefined, settings);
+  const processSteps = settings.contentConfig.productProcesses[product.kategori];
   const productUrl = new URL(`/produk/${product.slug}`, settings.siteUrl).toString();
   const productSchema = {
     '@context': 'https://schema.org',
@@ -198,6 +199,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
                       #{tag}
                     </span>
                   ))}
+                  {product.highlightBadges.map((badge) => (
+                    <span
+                      key={badge}
+                      className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-700"
+                    >
+                      ✓ {badge}
+                    </span>
+                  ))}
                 </div>
               </div>
 
@@ -232,30 +241,17 @@ export default async function ProductDetailPage({ params }: PageProps) {
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-            <div className="bg-stone-50 p-4 rounded-xl border border-zinc-200 space-y-2">
-              <span className="font-mono font-bold text-amber-600 text-sm">01. Brief &amp; Nego</span>
-              <p className="text-zinc-600">
-                Kirimkan detail tugas/proposal skripsi via WhatsApp untuk sepakati budget &amp; deadline.
-              </p>
-            </div>
-            <div className="bg-stone-50 p-4 rounded-xl border border-zinc-200 space-y-2">
-              <span className="font-mono font-bold text-amber-600 text-sm">02. DP &amp; Eksekusi</span>
-              <p className="text-zinc-600">
-                Pengerjaan dimulai segera setelah kesepakatan DP. Progres di-update secara berkala.
-              </p>
-            </div>
-            <div className="bg-stone-50 p-4 rounded-xl border border-zinc-200 space-y-2">
-              <span className="font-mono font-bold text-amber-600 text-sm">03. Demo &amp; Mentoring</span>
-              <p className="text-zinc-600">
-                Demo program via video/Zoom. Kami jelaskan alur kodenya sampai kamu benar-benar paham.
-              </p>
-            </div>
-            <div className="bg-stone-50 p-4 rounded-xl border border-zinc-200 space-y-2">
-              <span className="font-mono font-bold text-amber-600 text-sm">04. Pelunasan &amp; Revisi</span>
-              <p className="text-zinc-600">
-                Penyerahan full source code + garansi revisi jika ada catatan perbaikan dari dosen.
-              </p>
-            </div>
+            {processSteps.map((step, index) => (
+              <div
+                key={`${step.title}-${index}`}
+                className="bg-stone-50 p-4 rounded-xl border border-zinc-200 space-y-2"
+              >
+                <span className="font-mono font-bold text-amber-600 text-sm">
+                  {String(index + 1).padStart(2, '0')}. {step.title}
+                </span>
+                <p className="text-zinc-600">{step.description}</p>
+              </div>
+            ))}
           </div>
         </div>
 

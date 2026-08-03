@@ -8,7 +8,11 @@ import CustomCursor from '@/components/ui/CustomCursor';
 import StickyQuickBar from '@/components/ui/StickyQuickBar';
 import AnnouncementBar from '@/components/ui/AnnouncementBar';
 import { PublicSettingsProvider } from '@/components/providers/PublicSettingsProvider';
-import { getPublishedProducts, getPublicSiteSettings } from '@/lib/content/public-data';
+import {
+  getPublishedProducts,
+  getPublishedTestimonials,
+  getPublicSiteSettings,
+} from '@/lib/content/public-data';
 import { serializeJsonLd } from '@/lib/security';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -41,7 +45,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
-  const [settings, products] = await Promise.all([getPublicSiteSettings(), getPublishedProducts()]);
+  const [settings, products, testimonials] = await Promise.all([
+    getPublicSiteSettings(),
+    getPublishedProducts(),
+    getPublishedTestimonials(),
+  ]);
   const jsonLdSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
@@ -67,7 +75,7 @@ export default async function PublicLayout({ children }: { children: React.React
         <Footer />
         <FloatingWhatsApp />
         <StickyQuickBar />
-        <SocialProofToast />
+        <SocialProofToast testimonials={testimonials} />
       </div>
     </PublicSettingsProvider>
   );

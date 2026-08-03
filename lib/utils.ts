@@ -1,5 +1,5 @@
 import { Product } from '@/types';
-import { normalizeHttpUrl } from '@/lib/security';
+import { normalizeHttpsUrl } from '@/lib/security';
 
 /**
  * Optimizes Unsplash image URLs by injecting WebP format, target width, and quality parameters.
@@ -15,7 +15,7 @@ export function getOptimizedImageUrl(url: string, width = 800, height = 500, qua
 
 /** Safely resolves the optional Live Demo URL for a product. */
 export function getProductDemoUrl(product: Product): string {
-  return normalizeHttpUrl(product.demoUrl) ?? '';
+  return normalizeHttpsUrl(product.demoUrl) ?? '';
 }
 
 /**

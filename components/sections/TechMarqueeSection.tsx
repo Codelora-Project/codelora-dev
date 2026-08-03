@@ -17,33 +17,10 @@ import {
   FileCode,
   Sparkles,
 } from 'lucide-react';
-
-interface TechItem {
-  name: string;
-  category: string;
-  icon: React.ReactNode;
-}
-
-const TECH_STACKS: TechItem[] = [
-  { name: 'Next.js 14/15', category: 'Fullstack', icon: <Globe className="w-4 h-4 text-amber-400" /> },
-  { name: 'React.js', category: 'Frontend', icon: <Code2 className="w-4 h-4 text-cyan-400" /> },
-  { name: 'Laravel 11', category: 'PHP Framework', icon: <Flame className="w-4 h-4 text-rose-500" /> },
-  {
-    name: 'Node.js & Express',
-    category: 'Backend API',
-    icon: <Server className="w-4 h-4 text-emerald-400" />,
-  },
-  { name: 'TypeScript', category: 'Type Safety', icon: <FileCode className="w-4 h-4 text-blue-400" /> },
-  { name: 'Tailwind CSS v4', category: 'Styling UI', icon: <Layers className="w-4 h-4 text-sky-400" /> },
-  { name: 'Python & FastAPI', category: 'AI & Data', icon: <Cpu className="w-4 h-4 text-yellow-400" /> },
-  { name: 'MySQL & PostgreSQL', category: 'Database', icon: <Database className="w-4 h-4 text-blue-300" /> },
-  { name: 'Vue.js & Nuxt', category: 'Frontend', icon: <Boxes className="w-4 h-4 text-emerald-400" /> },
-  { name: 'Docker & Linux', category: 'DevOps', icon: <Shield className="w-4 h-4 text-indigo-400" /> },
-  { name: 'Firebase & Supabase', category: 'BaaS & Auth', icon: <Zap className="w-4 h-4 text-amber-300" /> },
-  { name: 'CodeIgniter 4', category: 'PHP Web', icon: <Terminal className="w-4 h-4 text-orange-500" /> },
-];
+import { usePublicSettings } from '@/components/providers/PublicSettingsProvider';
 
 export default function TechMarqueeSection() {
+  const stacks = usePublicSettings().contentConfig.techStacks;
   const containerRef = useRef<HTMLDivElement>(null);
 
   const x = useMotionValue(0);
@@ -74,7 +51,8 @@ export default function TechMarqueeSection() {
     y.set(0);
   };
 
-  const marqueeItems = [...TECH_STACKS, ...TECH_STACKS];
+  const icons = [Globe, Code2, Flame, Server, FileCode, Layers, Cpu, Database, Boxes, Shield, Zap, Terminal];
+  const marqueeItems = [...stacks, ...stacks];
 
   return (
     <section className="py-8 bg-stone-100 border-b border-stone-200 overflow-hidden">
@@ -115,7 +93,10 @@ export default function TechMarqueeSection() {
                 key={idx}
                 className="flex items-center gap-2.5 bg-zinc-950/95 text-zinc-100 px-4 py-2 rounded-xl border border-zinc-700/80 shadow-lg shrink-0 hover:border-amber-400 hover:bg-zinc-900 transition-all cursor-pointer group/badge"
               >
-                {tech.icon}
+                {(() => {
+                  const Icon = icons[idx % icons.length];
+                  return <Icon className="w-4 h-4 text-amber-400" />;
+                })()}
                 <span className="text-xs font-mono font-bold text-zinc-100 group-hover/badge:text-amber-400 transition-colors">
                   {tech.name}
                 </span>

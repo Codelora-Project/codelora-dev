@@ -2,17 +2,15 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
+import { usePublicSettings, useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { X, Sparkles } from 'lucide-react';
 
 export default function StickyQuickBar() {
+  const content = usePublicSettings().contentConfig;
   const [isVisible, setIsVisible] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
-  const waLink = useWhatsAppLink(
-    undefined,
-    'Halo Codelora Dev! Saya sedang melihat website dan ingin konsultasi bantuan tugas web / skripsi koding express.',
-  );
+  const waLink = useWhatsAppLink();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -54,11 +52,9 @@ export default function StickyQuickBar() {
               <div className="min-w-0 space-y-0.5">
                 <div className="flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] text-amber-400 font-bold">
                   <Sparkles className="w-3 h-3 text-amber-400 shrink-0 hidden sm:inline" />
-                  <span className="truncate">CS Online — Balas &lt; 3 Menit</span>
+                  <span className="truncate">{content.footer.statusText}</span>
                 </div>
-                <p className="text-xs font-bold text-zinc-100 truncate">
-                  Bantuan Tugas &amp; Skripsi Web Express
-                </p>
+                <p className="text-xs font-bold text-zinc-100 truncate">{content.hero.titleHighlight}</p>
               </div>
             </div>
 
@@ -71,7 +67,7 @@ export default function StickyQuickBar() {
                 className="flex items-center justify-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-xs px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-lg transition-all border border-amber-300 whitespace-nowrap"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5" fill="currentColor" />
-                <span className="hidden sm:inline">Konsultasi Express</span>
+                <span className="hidden sm:inline">{content.hero.primaryCta}</span>
                 <span className="sm:hidden">Chat WA</span>
               </a>
 

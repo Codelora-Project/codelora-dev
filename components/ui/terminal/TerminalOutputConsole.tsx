@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Terminal, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
-import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
+import { usePublicSettings, useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 interface TerminalOutputConsoleProps {
@@ -16,7 +16,8 @@ export default function TerminalOutputConsole({
   selectedTech,
   selectedDeadline,
 }: TerminalOutputConsoleProps) {
-  const waMessage = `Halo Codelora Dev! Saya sedang mencoba Interactive Code Playground di website dengan skenario: Tech Stack ${selectedTech}, Deadline ${selectedDeadline}. Saya mau konsultasi/pesan pengerjaannya.`;
+  const settings = usePublicSettings();
+  const waMessage = `${settings.contentConfig.whatsappTemplates.general} Tech stack: ${selectedTech}. Target: ${selectedDeadline}.`;
   const waLink = useWhatsAppLink(undefined, waMessage);
 
   return (
@@ -56,7 +57,7 @@ export default function TerminalOutputConsole({
         <div className="bg-zinc-900/90 p-2.5 rounded-xl border border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-zinc-400">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
-            <span>Garansi Revisi Dosen sampai Sidang Selesai</span>
+            <span>{settings.contentConfig.footer.highlights[0] ?? 'Dukungan sesuai kesepakatan'}</span>
           </div>
           <div className="flex items-center gap-1.5 text-emerald-400 font-bold">
             <CheckCircle2 className="w-3.5 h-3.5" />

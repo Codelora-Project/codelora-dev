@@ -14,6 +14,7 @@ import {
   LogOut,
   Menu,
   MessageSquareQuote,
+  PanelsTopLeft,
   Settings,
   Terminal,
   X,
@@ -26,6 +27,7 @@ const navigation = [
   { href: '/admin/produk', label: 'Produk', icon: FolderKanban },
   { href: '/admin/faq', label: 'FAQ', icon: CircleHelp },
   { href: '/admin/testimoni', label: 'Testimoni', icon: MessageSquareQuote },
+  { href: '/admin/konten', label: 'Konten Situs', icon: PanelsTopLeft },
   { href: '/admin/pengaturan', label: 'Pengaturan', icon: Settings },
   { href: '/admin/arsip', label: 'Arsip', icon: Archive },
 ];

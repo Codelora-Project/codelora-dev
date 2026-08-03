@@ -129,6 +129,7 @@ export class SupabaseContentRepository implements ContentRepository {
       estimate: product.estimasi,
       tags: product.tags,
       features: product.fitur,
+      highlight_badges: product.highlightBadges,
       demo_url: product.demoUrl || null,
       status: product.status,
       sort_order: product.urutan,
@@ -258,6 +259,8 @@ export class SupabaseContentRepository implements ContentRepository {
       tiktok_url: settings.tiktokUrl || null,
       seo_title: settings.seoTitle,
       seo_description: settings.seoDescription,
+      content_config:
+        settings.contentConfig as unknown as Database['public']['Tables']['site_settings']['Insert']['content_config'],
     };
     const { data, error } = await this.supabase
       .from('site_settings')

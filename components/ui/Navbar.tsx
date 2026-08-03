@@ -47,10 +47,7 @@ export default function Navbar({ products }: { products: Product[] }) {
     setIsCommandPaletteOpen(true);
   };
 
-  const waLink = useWhatsAppLink(
-    undefined,
-    'Halo Codelora Dev! Saya berminat konsultasi bantuan tugas / project web.',
-  );
+  const waLink = useWhatsAppLink();
 
   return (
     <>

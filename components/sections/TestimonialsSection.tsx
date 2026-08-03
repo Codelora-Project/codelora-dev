@@ -4,6 +4,7 @@ import React, { useRef } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { Testimonial } from '@/types';
 import { Star, Quote, CheckCircle2, UserCheck } from 'lucide-react';
+import { usePublicSettings } from '@/components/providers/PublicSettingsProvider';
 
 function Testimonial3DCard({ testi }: { testi: Testimonial }) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -88,6 +89,7 @@ function Testimonial3DCard({ testi }: { testi: Testimonial }) {
 }
 
 export default function TestimonialsSection({ testimonials }: { testimonials: Testimonial[] }) {
+  const content = usePublicSettings().contentConfig.sections.testimonials;
   return (
     <section id="testimoni" className="py-16 md:py-24 bg-stone-50 border-b border-stone-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -95,15 +97,12 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
         <div className="text-center max-w-2xl mx-auto mb-14">
           <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-amber-600 bg-amber-100 px-3 py-1 rounded-full mb-3 border border-amber-200">
             <UserCheck className="w-3.5 h-3.5 text-amber-600" />
-            <span>TESTIMONI PEMBELI (INTERACTIVE 3D)</span>
+            <span>{content.eyebrow}</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight">
-            Cerita Sukses Mahasiswa &amp; Klien
+            {content.title}
           </h2>
-          <p className="text-sm text-zinc-600 mt-2">
-            Pengalaman nyata teman-teman mahasiswa yang terbantu lolos skripsi web dan tugas praktikum bersama
-            Codelora Dev.
-          </p>
+          <p className="text-sm text-zinc-600 mt-2">{content.description}</p>
         </div>
 
         {/* Testimonial Cards Grid with 3D Tilt */}

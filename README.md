@@ -92,13 +92,9 @@ Sebelum snapshot Supabase pertama tersedia, fallback menggunakan data statis baw
 
 ## Live demo
 
-Iframe hanya memuat host HTTPS yang masuk allowlist. Tambahkan host milik sendiri bila diperlukan:
-
-```text
-NEXT_PUBLIC_DEMO_ALLOWED_HOSTS=preview.example.com,demo.example.com
-```
-
-URL lain tetap dapat dibuka di tab baru, tetapi tidak dieksekusi sebagai iframe di dalam website.
+Saat admin mengaktifkan Live Demo pada produk, URL HTTPS yang valid otomatis dapat dimuat dalam
+iframe untuk produk tersebut. Iframe tetap dibatasi dengan atribut `sandbox`, dan produk tanpa URL
+demo tidak menampilkan tombol Live Demo.
 
 ## Deployment
 

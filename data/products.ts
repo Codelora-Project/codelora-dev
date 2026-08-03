@@ -15,6 +15,7 @@ export const productsData: Product[] = [
     nego: true,
     estimasi: '3 - 7 Hari (bisa express)',
     tags: ['Next.js', 'Laravel', 'React', 'Skripsi', 'Fullstack'],
+    highlightBadges: ['Garansi Revisi Dosen'],
     demoUrl: 'https://react.dev',
     fitur: [
       'Full Source Code Clean & Modular',
@@ -37,6 +38,7 @@ export const productsData: Product[] = [
     nego: true,
     estimasi: '1 - 2 Jam / Sesi',
     tags: ['Debugging', '1-on-1 Mentoring', 'JavaScript', 'Python', 'Web Dev'],
+    highlightBadges: ['Pendampingan 1-on-1'],
     demoUrl: 'https://nextjs.org',
     fitur: [
       'Direct Screen-share Live Debugging',
@@ -59,6 +61,7 @@ export const productsData: Product[] = [
     nego: true,
     estimasi: '1 - 2 Hari',
     tags: ['HTML/CSS', 'JavaScript', 'PHP Native', 'Tugas Kuliah', 'Express'],
+    highlightBadges: ['Revisi Sesuai Brief'],
     demoUrl: 'https://tailwindcss.com',
     fitur: [
       'Pengerjaan Express (1-2 Hari)',
@@ -81,6 +84,7 @@ export const productsData: Product[] = [
     nego: false,
     estimasi: 'Instant Download / Setup < 1 Jam',
     tags: ['Starter Kit', 'Next.js', 'Dashboard Admin', 'CRUD', 'Skripsi'],
+    highlightBadges: ['Full Source Code'],
     demoUrl: 'https://prisma.io',
     fitur: [
       'Siap Jalankan di Localhost',
@@ -103,6 +107,7 @@ export const productsData: Product[] = [
     nego: true,
     estimasi: '12 - 48 Jam',
     tags: ['Revisi Skripsi', 'Express Service', 'Database Fix', 'API Integration'],
+    highlightBadges: ['Garansi Revisi Dosen'],
     demoUrl: 'https://typescriptlang.org',
     fitur: [
       'Penanganan Darurat H-1 sampai H-3 Sidang',
@@ -125,6 +130,7 @@ export const productsData: Product[] = [
     nego: true,
     estimasi: '1 Hari',
     tags: ['Website Bucin', 'Kado Romantis', 'Anniversary', 'Interactive Page'],
+    highlightBadges: [],
     demoUrl: 'https://bucin-01.vercel.app/',
     fitur: [
       'Custom Audio Background Music',
@@ -147,6 +153,7 @@ export const productsData: Product[] = [
     nego: true,
     estimasi: '1 Hari',
     tags: ['Kado Ultah', 'Birthday Card', 'Mini Game', 'Surprise Web'],
+    highlightBadges: [],
     demoUrl: 'https://canvas-confetti.js.org',
     fitur: [
       'Mini Quest & Interactive Unboxing',
@@ -169,6 +176,7 @@ export const productsData: Product[] = [
     nego: true,
     estimasi: '1 - 2 Hari',
     tags: ['Undangan Web', 'Graduation', 'Event Page', 'RSVP Digital'],
+    highlightBadges: [],
     demoUrl: 'https://framer.com',
     fitur: [
       'Form Konfirmasi RSVP Kehadiran',
@@ -191,6 +199,7 @@ export const productsData: Product[] = [
     nego: true,
     estimasi: '1 - 2 Hari',
     tags: ['Custom Request', 'Bucin Unik', 'Ide Sendiri', 'Interactive Web'],
+    highlightBadges: [],
     demoUrl: 'https://stitch.withgoogle.com',
     fitur: [
       'Bebas Kirim Referensi Video TikTok / Instagram',
@@ -213,6 +222,7 @@ export const productsData: Product[] = [
     nego: true,
     estimasi: '2 - 5 Hari',
     tags: ['Custom Feature', 'Brief Dosen', 'Bikin dari Nol', 'Fullstack Custom'],
+    highlightBadges: ['Revisi Sesuai Brief'],
     demoUrl: 'https://nextjs.org',
     fitur: [
       'Pengerjaan Sesuai Spesifikasi Brief & Rubrik Dosen',

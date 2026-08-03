@@ -9,7 +9,8 @@ import { usePublicSettings } from '@/components/providers/PublicSettingsProvider
 export default function ProB2BSection() {
   const cardRef = useRef<HTMLDivElement>(null);
   const settings = usePublicSettings();
-  const b2bLink = buildStudioProLink(settings.nomorWhatsApp);
+  const content = settings.contentConfig.sections.b2b;
+  const b2bLink = buildStudioProLink(settings.nomorWhatsApp, settings.contentConfig.whatsappTemplates.b2b);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -67,15 +68,11 @@ export default function ProB2BSection() {
                 style={{ transform: 'translateZ(40px)' }}
               >
                 <Briefcase className="w-3.5 h-3.5" />
-                <span>CODELORA STUDIO (B2B DIVISION)</span>
+                <span>{content.eyebrow}</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                Mewakili Perusahaan, Bisnis, atau UMKM?
-              </h3>
+              <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">{content.title}</h3>
               <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl leading-relaxed">
-                Jika Anda membutuhkan pembuatan website perusahaan (Company Profile), E-Commerce, Sistem
-                Manajemen Enterprise, atau Aplikasi Mobile custom, kunjungi divisi B2B kami di Codelora
-                Studio.
+                {content.description}
               </p>
             </div>
           </div>
@@ -88,7 +85,7 @@ export default function ProB2BSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-xs px-6 py-4 rounded-xl transition-all shadow-xl shadow-amber-500/20 shrink-0 border border-amber-300 group/btn"
             >
-              <span>Hubungi Codelora Studio B2B</span>
+              <span>{content.ctaLabel}</span>
               <ArrowUpRight className="w-4 h-4 text-zinc-950 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
             </a>
           </div>

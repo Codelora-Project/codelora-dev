@@ -106,6 +106,7 @@ async function buildSnapshot(env) {
       fitur: row.features,
       estimasi: row.estimate,
       tags: row.tags,
+      highlightBadges: row.highlight_badges ?? [],
       demoUrl: row.demo_url ?? '',
     })),
   );
@@ -154,6 +155,7 @@ async function buildSnapshot(env) {
         tiktokUrl: normalizeHttpUrl(row.tiktok_url),
         seoTitle: row.seo_title,
         seoDescription: row.seo_description,
+        contentConfig: row.content_config ?? {},
         updatedAt: row.updated_at,
       }
     : null;

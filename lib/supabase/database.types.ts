@@ -29,6 +29,7 @@ export interface Database {
           estimate: string;
           tags: string[];
           features: string[];
+          highlight_badges: string[];
           demo_url: string | null;
           status: ContentStatus;
           sort_order: number;
@@ -50,6 +51,7 @@ export interface Database {
           estimate: string;
           tags?: string[];
           features?: string[];
+          highlight_badges?: string[];
           demo_url?: string | null;
           status?: ContentStatus;
           sort_order?: number;
@@ -139,6 +141,7 @@ export interface Database {
           business_hours: string | null;
           announcement_enabled: boolean;
           announcement_text: string | null;
+          content_config: Json;
           updated_at: string;
         };
         Insert: {
@@ -161,6 +164,7 @@ export interface Database {
           business_hours?: string | null;
           announcement_enabled?: boolean;
           announcement_text?: string | null;
+          content_config?: Json;
           updated_at?: string;
         };
         Update: Partial<Database['public']['Tables']['site_settings']['Insert']>;
