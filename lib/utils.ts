@@ -13,13 +13,9 @@ export function getOptimizedImageUrl(url: string, width = 800, height = 500, qua
   return url;
 }
 
-/**
- * Safely resolves the Live Demo URL for a product, falling back to a structured default link.
- */
+/** Safely resolves the optional Live Demo URL for a product. */
 export function getProductDemoUrl(product: Product): string {
-  const configuredUrl = normalizeHttpUrl(product.demoUrl);
-  if (configuredUrl) return configuredUrl;
-  return `https://demo.codelora-dev.com/${product.slug}`;
+  return normalizeHttpUrl(product.demoUrl) ?? '';
 }
 
 /**

@@ -68,6 +68,7 @@ export default function ProductForm({
   const [thumbnailFile, setThumbnailFile] = useState<File | undefined>();
   const [tagsText, setTagsText] = useState(form.tags.join(', '));
   const [featuresText, setFeaturesText] = useState(form.fitur.join('\n'));
+  const [demoEnabled, setDemoEnabled] = useState(Boolean(form.demoUrl?.trim()));
 
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
@@ -121,6 +122,7 @@ export default function ProductForm({
   const persist = async (status: ContentStatus) => {
     const candidate: ManagedProduct = {
       ...form,
+      demoUrl: demoEnabled ? (form.demoUrl?.trim() ?? '') : '',
       harga_mulai_dari: formatRupiah(form.harga_number),
       tags: tagsText
         .split(',')
@@ -134,6 +136,9 @@ export default function ProductForm({
       publishedAt: status === 'published' ? new Date().toISOString() : form.publishedAt,
     };
     const nextErrors = validateProduct(candidate, otherSlugs);
+    if (demoEnabled && !candidate.demoUrl) {
+      nextErrors.demoUrl = 'Masukkan URL demo saat Live Demo diaktifkan.';
+    }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       notify('Periksa kembali kolom yang ditandai.', 'error');
@@ -305,17 +310,44 @@ export default function ProductForm({
                 />
                 <FieldError message={errors.estimasi} />
               </label>
-              <label className="block text-sm font-bold text-zinc-800 sm:col-span-2">
-                URL demo (opsional)
-                <input
-                  type="url"
-                  value={form.demoUrl}
-                  onChange={(event) => update('demoUrl', event.target.value)}
-                  className={inputClass}
-                  placeholder="https://..."
-                />
-                <FieldError message={errors.demoUrl} />
-              </label>
+              <div className="sm:col-span-2">
+                <label className="flex items-start gap-3 rounded-xl border border-zinc-200 p-3">
+                  <input
+                    type="checkbox"
+                    checked={demoEnabled}
+                    onChange={(event) => {
+                      const enabled = event.target.checked;
+                      setDemoEnabled(enabled);
+                      setDirty(true);
+                      if (!enabled) {
+                        update('demoUrl', '');
+                        setErrors((current) => ({ ...current, demoUrl: '' }));
+                      }
+                    }}
+                    className="mt-0.5 h-4 w-4 accent-amber-500"
+                  />
+                  <span>
+                    <span className="block text-sm font-bold text-zinc-800">Tampilkan Live Demo</span>
+                    <span className="text-xs text-zinc-500">
+                      Aktifkan tombol dan preview demo pada kartu produk.
+                    </span>
+                  </span>
+                </label>
+
+                {demoEnabled && (
+                  <label className="mt-3 block text-sm font-bold text-zinc-800">
+                    URL demo
+                    <input
+                      type="url"
+                      value={form.demoUrl}
+                      onChange={(event) => update('demoUrl', event.target.value)}
+                      className={inputClass}
+                      placeholder="https://..."
+                    />
+                    <FieldError message={errors.demoUrl} />
+                  </label>
+                )}
+              </div>
               <label className="block text-sm font-bold text-zinc-800 sm:col-span-2">
                 Tags, pisahkan dengan koma
                 <input
