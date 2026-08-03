@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Product } from '@/types';
 import { playClickSound } from '@/lib/audio';
+import { getProductDemoUrl } from '@/lib/utils';
 import PublicImage from './PublicImage';
 import { Search, X, Code, Heart, Play, ArrowRight, Sparkles } from 'lucide-react';
 
@@ -223,7 +224,7 @@ export default function CommandPaletteModal({
 
                   {/* Actions */}
                   <div className="flex items-center gap-1.5 shrink-0">
-                    {onOpenDemo && (
+                    {onOpenDemo && getProductDemoUrl(product) && (
                       <button
                         onClick={() => handleTriggerDemo(product)}
                         className="bg-amber-400/20 hover:bg-amber-400 hover:text-zinc-950 text-amber-300 border border-amber-400/40 text-[10px] font-bold px-2 py-1.5 rounded-lg flex items-center gap-1 transition-colors"

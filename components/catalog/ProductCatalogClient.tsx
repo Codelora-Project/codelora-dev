@@ -9,10 +9,12 @@ import ProductCard from '@/components/ui/ProductCard';
 import CustomRequestSection from '@/components/sections/CustomRequestSection';
 import { useLiveDemoModal } from '@/hooks/useLiveDemoModal';
 import type { Product, ProductCategory } from '@/types';
+import { usePublicSettings } from '@/components/providers/PublicSettingsProvider';
 
 const LiveDemoModal = dynamic(() => import('@/components/ui/LiveDemoModal'), { ssr: false });
 
 export default function ProductCatalogClient({ products }: { products: Product[] }) {
+  const content = usePublicSettings().contentConfig.sections.catalog;
   const searchParams = useSearchParams();
   const requestedCategory = searchParams.get('kategori');
   const initialCategory: ProductCategory | 'semua' =
@@ -41,14 +43,10 @@ export default function ProductCatalogClient({ products }: { products: Product[]
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-10 max-w-3xl space-y-3 text-center">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-600">
-            <Terminal className="h-3.5 w-3.5" /> KATALOG SERVICE &amp; PRODUK CODELORA DEV
+            <Terminal className="h-3.5 w-3.5" /> {content.eyebrow}
           </div>
-          <h1 className="text-3xl font-black tracking-tight text-zinc-900 sm:text-5xl">
-            Semua Layanan Akademik &amp; Produk Kreatif
-          </h1>
-          <p className="text-sm text-zinc-600">
-            Temukan solusi tugas web, skripsi fullstack, mentoring koding, hingga produk digital interaktif.
-          </p>
+          <h1 className="text-3xl font-black tracking-tight text-zinc-900 sm:text-5xl">{content.title}</h1>
+          <p className="text-sm text-zinc-600">{content.description}</p>
         </div>
 
         <div className="mb-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm md:flex-row">

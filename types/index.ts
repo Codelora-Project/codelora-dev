@@ -25,7 +25,106 @@ export interface Product {
   fitur: string[];
   estimasi: string;
   tags: string[];
+  highlightBadges: string[];
   demoUrl?: string;
+}
+
+export interface ProcessStep {
+  title: string;
+  description: string;
+}
+
+export interface CalculatorService {
+  id: string;
+  name: string;
+  basePrice: number;
+  productId?: string;
+}
+
+export interface CalculatorDeadline {
+  id: string;
+  label: string;
+  multiplier: number;
+}
+
+export interface BusinessStat {
+  value: string;
+  label: string;
+}
+
+export interface ContentLink {
+  label: string;
+  href: string;
+}
+
+export interface TechStackItem {
+  name: string;
+  category: string;
+}
+
+export interface SectionCopy {
+  eyebrow: string;
+  title: string;
+  description: string;
+}
+
+export interface SiteContentConfig {
+  hero: {
+    titlePrefix: string;
+    titleHighlight: string;
+    titleSuffix: string;
+    description: string;
+    benefits: Array<{ title: string; subtitle: string }>;
+    primaryCta: string;
+    secondaryCta: string;
+    secondaryNote: string;
+  };
+  sections: {
+    featured: SectionCopy;
+    calculator: SectionCopy & { highlights: string[] };
+    testimonials: SectionCopy;
+    faq: SectionCopy;
+    about: SectionCopy & { paragraphs: string[]; highlights: string[]; quote: string };
+    customRequest: SectionCopy & {
+      highlights: string[];
+      ctaTitle: string;
+      ctaDescription: string;
+      ctaLabel: string;
+    };
+    b2b: SectionCopy & { ctaLabel: string };
+    catalog: SectionCopy;
+  };
+  productProcesses: {
+    akademik: ProcessStep[];
+    kreatif_lainnya: ProcessStep[];
+  };
+  calculator: {
+    services: CalculatorService[];
+    deadlines: CalculatorDeadline[];
+    addonLabel: string;
+    addonPrice: number;
+    negotiableLabel: string;
+    disclaimer: string;
+  };
+  stats: BusinessStat[];
+  whatsappTemplates: {
+    general: string;
+    product: string;
+    liveDemo: string;
+    customRequest: string;
+    calculator: string;
+    b2b: string;
+  };
+  footer: {
+    statusText: string;
+    primaryLinks: ContentLink[];
+    creativeLinks: ContentLink[];
+    contactText: string;
+    contactCta: string;
+    copyrightSuffix: string;
+    highlights: string[];
+  };
+  techStacks: TechStackItem[];
 }
 
 export interface Testimonial {
@@ -72,6 +171,7 @@ export interface SiteSettings {
   tiktokUrl: string;
   seoTitle: string;
   seoDescription: string;
+  contentConfig: SiteContentConfig;
   updatedAt: string;
 }
 

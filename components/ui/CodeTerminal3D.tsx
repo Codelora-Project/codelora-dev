@@ -6,11 +6,13 @@ import TerminalTabs from '@/components/ui/terminal/TerminalTabs';
 import TerminalOutputConsole from '@/components/ui/terminal/TerminalOutputConsole';
 import { playClickSound, playSuccessSound } from '@/lib/audio';
 import { Sparkles, Play, Clock, Code2 } from 'lucide-react';
+import { usePublicSettings } from '@/components/providers/PublicSettingsProvider';
 
 const TECH_OPTIONS = ['Next.js 15 & React', 'Laravel 11 & Vue', 'Node.js & Express', 'Python & FastAPI'];
 const DEADLINE_OPTIONS = ['Express (1 Hari)', 'H-2 Sidang', 'Normal (3-5 Hari)'];
 
 export default function CodeTerminal3D() {
+  const settings = usePublicSettings();
   const cardRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<'code' | 'logs'>('code');
 
@@ -25,7 +27,7 @@ export default function CodeTerminal3D() {
     'Connecting to student task specifications...',
     `Configured Stack: ${selectedTech}`,
     `Configured Deadline: ${selectedDeadline}`,
-    'Garansi Revisi Dosen & Pendampingan 1-on-1: ACTIVE',
+    `${settings.contentConfig.footer.highlights[0] ?? 'Dukungan revisi'}: ACTIVE`,
     'Pengerjaan Selesai 100% — Siap Sidang & Demo!',
   ]);
 
@@ -178,7 +180,7 @@ export async function handleMahasiswaTugas() {
   const dev = new CodeloraDev({
     techStack: '${selectedTech}',
     deadlineTarget: '${selectedDeadline}',
-    garansiRevisi: true,
+    dukunganRevisi: true,
     bimbinganOneOnOne: true,
   });
 

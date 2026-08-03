@@ -3,9 +3,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Product } from '@/types';
-import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
+import { usePublicSettings, useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
+import { renderMessageTemplate } from '@/lib/whatsapp';
 import { getProductDemoUrl } from '@/lib/utils';
-import { isTrustedDemoUrl } from '@/lib/security';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { X, Layers, Database, CheckCircle2, Play, RotateCw, MousePointer, Sparkles } from 'lucide-react';
 
@@ -16,16 +16,20 @@ interface LiveDemoModalProps {
 }
 
 export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModalProps) {
+  const settings = usePublicSettings();
   const [activeTab, setActiveTab] = useState<'demo' | 'specs'>('demo');
   const [interactiveIframe, setInteractiveIframe] = useState(false);
   const [iframeKey, setIframeKey] = useState(0);
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const targetDemoUrl = product ? getProductDemoUrl(product) : '';
-  const canEmbedDemo = isTrustedDemoUrl(targetDemoUrl);
+  const canEmbedDemo = Boolean(targetDemoUrl);
   const waLink = useWhatsAppLink(
     undefined,
-    `Halo Codelora Dev! Saya sedang melihat Live Demo preview asli "${product?.judul ?? ''}" (${targetDemoUrl}) dan tertarik untuk memesan.`,
+    renderMessageTemplate(settings.contentConfig.whatsappTemplates.liveDemo, {
+      product_title: product?.judul,
+      demo_url: targetDemoUrl,
+    }),
   );
 
   useEffect(() => {
@@ -224,8 +228,7 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
                           Preview iframe dinonaktifkan
                         </p>
                         <p className="text-xs leading-relaxed text-zinc-400">
-                          Domain demo belum masuk allowlist keamanan. Gunakan tombol Buka Link untuk
-                          melihatnya di tab baru.
+                          URL demo tidak tersedia atau tidak menggunakan HTTPS.
                         </p>
                       </div>
                     </div>
@@ -297,9 +300,14 @@ export default function LiveDemoModal({ product, isOpen, onClose }: LiveDemoModa
                         #{tag}
                       </span>
                     ))}
-                    <span className="bg-emerald-950 text-emerald-300 border border-emerald-800 px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-bold">
-                      ✔ Garansi Revisi Dosen
-                    </span>
+                    {product.highlightBadges.map((badge) => (
+                      <span
+                        key={badge}
+                        className="bg-emerald-950 text-emerald-300 border border-emerald-800 px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-bold"
+                      >
+                        ✔ {badge}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>

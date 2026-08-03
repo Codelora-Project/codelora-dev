@@ -4,8 +4,10 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HelpCircle, ChevronDown } from 'lucide-react';
 import type { FAQItem } from '@/types';
+import { usePublicSettings } from '@/components/providers/PublicSettingsProvider';
 
 export default function FAQSection({ faqs }: { faqs: FAQItem[] }) {
+  const content = usePublicSettings().contentConfig.sections.faq;
   const [openId, setOpenId] = useState<string | null>(faqs[0]?.id ?? null);
 
   const toggleAccordion = (id: string) => {
@@ -19,15 +21,12 @@ export default function FAQSection({ faqs }: { faqs: FAQItem[] }) {
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-amber-600 bg-amber-50 px-3 py-1 rounded-full mb-3 border border-amber-200">
             <HelpCircle className="w-3.5 h-3.5" />
-            <span>PERTANYAAN UMUM</span>
+            <span>{content.eyebrow}</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight">
-            FAQ Layanan Codelora Dev
+            {content.title}
           </h2>
-          <p className="text-sm text-zinc-600 mt-2">
-            Segala hal yang sering ditanyakan seputar pengerjaan tugas, skripsi web, revisi dosen, dan
-            negosiasi biaya.
-          </p>
+          <p className="text-sm text-zinc-600 mt-2">{content.description}</p>
         </div>
 
         {/* Accordion List */}

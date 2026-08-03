@@ -20,7 +20,7 @@ export default async function HomePage() {
       <HeroSection />
       <TechMarqueeSection />
       <FeaturedCatalogSection products={products} />
-      <CalculatorSection />
+      <CalculatorSection products={products} />
       <TestimonialsSection testimonials={testimonials} />
       <CustomRequestSection />
       <FAQSection faqs={faqs} />

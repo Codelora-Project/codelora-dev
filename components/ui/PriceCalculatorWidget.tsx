@@ -2,72 +2,52 @@
 
 import React, { useState, useMemo } from 'react';
 import { Calculator, ChevronDown } from 'lucide-react';
-import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
+import { usePublicSettings, useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
+import { renderMessageTemplate } from '@/lib/whatsapp';
+import type { Product } from '@/types';
 
-interface ServiceOption {
-  id: string;
-  name: string;
-  basePrice: number;
-  category: 'akademik' | 'kreatif';
-}
-
-const SERVICES: ServiceOption[] = [
-  {
-    id: 'skripsi',
-    name: 'Pendampingan & Bantuan Skripsi Web Fullstack',
-    basePrice: 350000,
-    category: 'akademik',
-  },
-  { id: 'tugas', name: 'Pembuatan Web Tugas Praktikum / Kuliah', basePrice: 150000, category: 'akademik' },
-  {
-    id: 'mentoring',
-    name: 'Mentoring & Debugging 1-on-1 (Private GMeet)',
-    basePrice: 95000,
-    category: 'akademik',
-  },
-  {
-    id: 'starter',
-    name: 'Starter Kit & Source Code Template Skripsi',
-    basePrice: 199000,
-    category: 'akademik',
-  },
-  {
-    id: 'bucin',
-    name: 'Website Bucin & Kado Ultah Digital Interaktif',
-    basePrice: 85000,
-    category: 'kreatif',
-  },
-];
-
-const DEADLINES = [
-  { id: 'express', label: 'Express (1-2 Hari)', multiplier: 1.25 },
-  { id: 'standard', label: 'Standar (3-5 Hari)', multiplier: 1.0 },
-  { id: 'relax', label: 'Santai (> 7 Hari)', multiplier: 0.9 },
-];
-
-export default function PriceCalculatorWidget() {
-  const [selectedServiceId, setSelectedServiceId] = useState<string>('skripsi');
-  const [selectedDeadlineId, setSelectedDeadlineId] = useState<string>('standard');
+export default function PriceCalculatorWidget({ products }: { products: Product[] }) {
+  const settings = usePublicSettings();
+  const calculator = settings.contentConfig.calculator;
+  const services = useMemo(
+    () =>
+      calculator.services.map((service) => {
+        const product = service.productId
+          ? products.find((item) => item.id === service.productId)
+          : undefined;
+        return {
+          ...service,
+          name: product?.judul ?? service.name,
+          basePrice: product?.harga_number ?? service.basePrice,
+        };
+      }),
+    [calculator.services, products],
+  );
+  const [selectedServiceId, setSelectedServiceId] = useState<string>(() => services[0]?.id ?? '');
+  const [selectedDeadlineId, setSelectedDeadlineId] = useState<string>(
+    () => calculator.deadlines[0]?.id ?? '',
+  );
   const [includeLiveSession, setIncludeLiveSession] = useState<boolean>(true);
 
   const selectedService = useMemo(
-    () => SERVICES.find((s) => s.id === selectedServiceId) || SERVICES[0],
-    [selectedServiceId],
+    () => services.find((s) => s.id === selectedServiceId) || services[0],
+    [selectedServiceId, services],
   );
 
   const selectedDeadline = useMemo(
-    () => DEADLINES.find((d) => d.id === selectedDeadlineId) || DEADLINES[1],
-    [selectedDeadlineId],
+    () => calculator.deadlines.find((d) => d.id === selectedDeadlineId) || calculator.deadlines[0],
+    [calculator.deadlines, selectedDeadlineId],
   );
 
   const estimatedPrice = useMemo(() => {
+    if (!selectedService || !selectedDeadline) return 0;
     let total = selectedService.basePrice * selectedDeadline.multiplier;
-    if (includeLiveSession && selectedService.id !== 'mentoring') {
-      total += 25000;
+    if (includeLiveSession) {
+      total += calculator.addonPrice;
     }
     return Math.round(total / 5000) * 5000; // Round to nearest 5k
-  }, [selectedService, selectedDeadline, includeLiveSession]);
+  }, [calculator.addonPrice, selectedService, selectedDeadline, includeLiveSession]);
 
   const formattedPrice = new Intl.NumberFormat('id-ID', {
     style: 'currency',
@@ -75,8 +55,13 @@ export default function PriceCalculatorWidget() {
     maximumFractionDigits: 0,
   }).format(estimatedPrice);
 
-  const customWaText = `Halo Codelora Dev! Saya berminat untuk pesan "${selectedService.name}" dengan estimasi deadline ${selectedDeadline.label}. Estimasi kalkulator website: ${formattedPrice}. Mohon dibantu konsul lebih lanjut ya!`;
+  const customWaText = renderMessageTemplate(settings.contentConfig.whatsappTemplates.calculator, {
+    service_name: selectedService?.name,
+    deadline: selectedDeadline?.label,
+    estimated_price: formattedPrice,
+  });
   const waLink = useWhatsAppLink(undefined, customWaText);
+  if (!selectedService || !selectedDeadline) return null;
 
   return (
     <div className="bg-zinc-900 text-white rounded-3xl p-6 sm:p-8 border border-zinc-800 shadow-2xl shadow-black/50 space-y-6">
@@ -94,7 +79,7 @@ export default function PriceCalculatorWidget() {
           </div>
         </div>
         <span className="text-[11px] font-mono font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-2.5 py-1 rounded-full">
-          ● BISA NEGO
+          ● {calculator.negotiableLabel.toUpperCase()}
         </span>
       </div>
 
@@ -109,7 +94,7 @@ export default function PriceCalculatorWidget() {
               onChange={(e) => setSelectedServiceId(e.target.value)}
               className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-xs font-semibold text-zinc-100 appearance-none focus:outline-none focus:border-amber-400 transition-colors cursor-pointer pr-10"
             >
-              {SERVICES.map((s) => (
+              {services.map((s) => (
                 <option key={s.id} value={s.id} className="bg-zinc-900 text-zinc-100">
                   {s.name} — Rp {s.basePrice.toLocaleString('id-ID')}
                 </option>
@@ -123,7 +108,7 @@ export default function PriceCalculatorWidget() {
         <div className="space-y-2">
           <label className="block text-zinc-300 font-bold font-mono">2. Target Deadline Pengerjaan:</label>
           <div className="grid grid-cols-3 gap-2 bg-zinc-950 p-1.5 rounded-xl border border-zinc-800">
-            {DEADLINES.map((d) => {
+            {calculator.deadlines.map((d) => {
               const isActive = selectedDeadlineId === d.id;
               return (
                 <button
@@ -151,7 +136,15 @@ export default function PriceCalculatorWidget() {
               onChange={(e) => setIncludeLiveSession(e.target.checked)}
               className="accent-amber-400 w-4 h-4 rounded cursor-pointer"
             />
-            <span>Tambah Sesi Live Screen-Share 1-on-1 GMeet (+ Rp 25.000)</span>
+            <span>
+              {calculator.addonLabel} (+{' '}
+              {new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                maximumFractionDigits: 0,
+              }).format(calculator.addonPrice)}
+              )
+            </span>
           </label>
         </div>
       </div>
@@ -162,11 +155,11 @@ export default function PriceCalculatorWidget() {
           <span className="text-[11px] text-zinc-400 font-mono block">Estimasi Biaya Transparan:</span>
           <div className="flex items-baseline gap-2 mt-0.5">
             <span className="text-2xl font-black text-amber-400 font-mono">{formattedPrice}</span>
-            <span className="text-xs text-emerald-400 font-mono font-bold">(Masih Bisa Nego)</span>
+            <span className="text-xs text-emerald-400 font-mono font-bold">
+              ({calculator.negotiableLabel})
+            </span>
           </div>
-          <span className="text-[10px] text-zinc-500 font-mono block mt-1">
-            *Termasuk garansi revisi dosen &amp; full source code
-          </span>
+          <span className="text-[10px] text-zinc-500 font-mono block mt-1">*{calculator.disclaimer}</span>
         </div>
 
         <a

@@ -54,11 +54,11 @@ Rollback tersedia di [001_initial_content.rollback.sql](../supabase/rollback/001
 
 Buka **Storage** dan buat tiga bucket public:
 
-| Bucket | Public | Maksimal file | MIME types |
-|---|---:|---:|---|
-| `product-images` | Ya | 2 MB | `image/jpeg`, `image/png`, `image/webp` |
-| `testimonial-avatars` | Ya | 2 MB | `image/jpeg`, `image/png`, `image/webp` |
-| `brand-assets` | Ya | 2 MB | `image/jpeg`, `image/png`, `image/webp` |
+| Bucket                | Public | Maksimal file | MIME types                              |
+| --------------------- | -----: | ------------: | --------------------------------------- |
+| `product-images`      |     Ya |          2 MB | `image/jpeg`, `image/png`, `image/webp` |
+| `testimonial-avatars` |     Ya |          2 MB | `image/jpeg`, `image/png`, `image/webp` |
+| `brand-assets`        |     Ya |          2 MB | `image/jpeg`, `image/png`, `image/webp` |
 
 Nama bucket harus sama persis. Jangan mengunggah file dahulu.
 
@@ -106,7 +106,6 @@ Salin `.env.example` menjadi `.env.local`, lalu isi sendiri:
 CONTENT_SOURCE=static
 NEXT_PUBLIC_SUPABASE_URL=<Project URL Development>
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<Publishable key Development>
-NEXT_PUBLIC_DEMO_ALLOWED_HOSTS=<host demo HTTPS dipisahkan koma, opsional>
 ```
 
 Jangan tambahkan database password atau service-role key. `.env.local` telah diabaikan Git.

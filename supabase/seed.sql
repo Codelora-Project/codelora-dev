@@ -158,6 +158,11 @@ on conflict (id) do update set
   sort_order = excluded.sort_order,
   published_at = excluded.published_at;
 
+update public.products
+set highlight_badges = array['Garansi Revisi Dosen']
+where category = 'akademik'
+  and cardinality(highlight_badges) = 0;
+
 insert into public.faqs (id, question, answer, category, status, sort_order, published_at)
 values
 ('10000000-0000-4000-8000-000000000001','Bagaimana alur pengerjaan bantuan tugas / skripsi web?','Alur sangat mudah: 1) Chat admin via WhatsApp & kirimkan brief/soal tugas/proposal skripsi. 2) Sepakati estimasi waktu dan biaya (bisa nego). 3) Tim kami mulai pengerjaan setelah DP. 4) Demo program via video/live screen-share. 5) Pelunasan & penyerahan full source code + sesi penjelasan alur kode.','akademik','published',1,now()),

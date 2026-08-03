@@ -3,15 +3,14 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { Lightbulb, Sparkles, Video, FileCode2, CheckCircle2 } from 'lucide-react';
-import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
+import { usePublicSettings, useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 export default function CustomRequestSection() {
+  const settings = usePublicSettings();
+  const content = settings.contentConfig.sections.customRequest;
   const cardRef = useRef<HTMLDivElement>(null);
-  const waLink = useWhatsAppLink(
-    undefined,
-    'Halo Codelora Dev! Saya punya ide custom website / aplikasi sendiri dan mau konsultasi pengerjaannya dari nol.',
-  );
+  const waLink = useWhatsAppLink(undefined, settings.contentConfig.whatsappTemplates.customRequest);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -60,39 +59,31 @@ export default function CustomRequestSection() {
             <div className="lg:col-span-8 space-y-5" style={{ transform: 'translateZ(35px)' }}>
               <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-amber-400 bg-amber-400/10 px-3.5 py-1.5 rounded-full border border-amber-400/30">
                 <Lightbulb className="w-4 h-4 text-amber-400 animate-pulse" />
-                <span>CUSTOM APPLICATION &amp; CREATIVE ORDER</span>
+                <span>{content.eyebrow}</span>
               </div>
 
               <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-                Punya Ide Website Bucin / Aplikasi Unik Sendiri?
+                {content.title}
               </h2>
 
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-sans max-w-2xl">
-                Nemu inspirasi video kado unik di TikTok / Instagram? Atau punya brief spesifikasi praktikum
-                &amp; proposal skripsi khusus yang tidak ada di template umum?{' '}
-                <strong className="text-amber-400">
-                  Kirim ide &amp; videomu, kami wujudkan khusus dari nol!
-                </strong>
+                {content.description}
               </p>
 
               {/* Badges Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-zinc-300 font-mono">
-                <div className="flex items-center gap-2 bg-zinc-950/80 p-2.5 rounded-xl border border-zinc-800">
-                  <Video className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Bebas Kirim Link/Video TikTok &amp; IG</span>
-                </div>
-                <div className="flex items-center gap-2 bg-zinc-950/80 p-2.5 rounded-xl border border-zinc-800">
-                  <FileCode2 className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Custom Fitur, Desain, &amp; Animasi</span>
-                </div>
-                <div className="flex items-center gap-2 bg-zinc-950/80 p-2.5 rounded-xl border border-zinc-800">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Harga Nego Sesuai Budget &amp; Scope</span>
-                </div>
-                <div className="flex items-center gap-2 bg-zinc-950/80 p-2.5 rounded-xl border border-zinc-800">
-                  <Sparkles className="w-4 h-4 text-rose-400 shrink-0" />
-                  <span>Free Diskusi Wireframe &amp; Desain</span>
-                </div>
+                {content.highlights.map((highlight, index) => {
+                  const Icon = [Video, FileCode2, CheckCircle2, Sparkles][index % 4];
+                  return (
+                    <div
+                      key={highlight}
+                      className="flex items-center gap-2 bg-zinc-950/80 p-2.5 rounded-xl border border-zinc-800"
+                    >
+                      <Icon className="w-4 h-4 text-amber-400 shrink-0" />
+                      <span>{highlight}</span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -106,8 +97,8 @@ export default function CustomRequestSection() {
                   <Lightbulb className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white font-mono">Konsultasikan Idemu</h3>
-                  <p className="text-xs text-zinc-400 mt-1">Tim Dev kami siap merancang sesuai impianmu</p>
+                  <h3 className="text-base font-bold text-white font-mono">{content.ctaTitle}</h3>
+                  <p className="text-xs text-zinc-400 mt-1">{content.ctaDescription}</p>
                 </div>
                 <a
                   href={waLink}
@@ -116,7 +107,7 @@ export default function CustomRequestSection() {
                   className="flex items-center justify-center gap-2 w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-xs py-3.5 px-4 rounded-xl shadow-lg transition-all border border-amber-300"
                 >
                   <WhatsAppIcon className="w-4 h-4" fill="currentColor" />
-                  <span>Diskusi Ide Custom via WA</span>
+                  <span>{content.ctaLabel}</span>
                 </a>
               </div>
             </div>

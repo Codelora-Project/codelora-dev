@@ -136,8 +136,10 @@ export function AdminDataProvider({
   if (!snapshot) {
     if (loading)
       return (
-        <div className="grid min-h-screen place-items-center bg-stone-100">
-          <AdminLoading />
+        <div className="grid min-h-screen place-items-center bg-stone-100 px-4 py-8 sm:px-6">
+          <div className="w-full max-w-sm">
+            <AdminLoading />
+          </div>
         </div>
       );
     return (

@@ -2,11 +2,13 @@
 
 import { useState, useCallback } from 'react';
 import { Product } from '@/types';
+import { getProductDemoUrl } from '@/lib/utils';
 
 export function useLiveDemoModal() {
   const [demoProduct, setDemoProduct] = useState<Product | null>(null);
 
   const openDemo = useCallback((product: Product) => {
+    if (!getProductDemoUrl(product)) return;
     setDemoProduct(product);
   }, []);
 

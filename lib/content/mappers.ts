@@ -10,6 +10,37 @@ import type {
   SiteSettings,
   Testimonial,
 } from '@/types';
+import { DEFAULT_SITE_CONTENT_CONFIG } from './defaults';
+
+export function normalizeContentConfig(value: unknown): SiteSettings['contentConfig'] {
+  if (!value || typeof value !== 'object' || Array.isArray(value))
+    return structuredClone(DEFAULT_SITE_CONTENT_CONFIG);
+  const raw = value as Partial<SiteSettings['contentConfig']>;
+  return {
+    ...structuredClone(DEFAULT_SITE_CONTENT_CONFIG),
+    ...raw,
+    hero: { ...DEFAULT_SITE_CONTENT_CONFIG.hero, ...raw.hero },
+    sections: {
+      ...DEFAULT_SITE_CONTENT_CONFIG.sections,
+      ...raw.sections,
+      featured: { ...DEFAULT_SITE_CONTENT_CONFIG.sections.featured, ...raw.sections?.featured },
+      calculator: { ...DEFAULT_SITE_CONTENT_CONFIG.sections.calculator, ...raw.sections?.calculator },
+      testimonials: { ...DEFAULT_SITE_CONTENT_CONFIG.sections.testimonials, ...raw.sections?.testimonials },
+      faq: { ...DEFAULT_SITE_CONTENT_CONFIG.sections.faq, ...raw.sections?.faq },
+      about: { ...DEFAULT_SITE_CONTENT_CONFIG.sections.about, ...raw.sections?.about },
+      customRequest: {
+        ...DEFAULT_SITE_CONTENT_CONFIG.sections.customRequest,
+        ...raw.sections?.customRequest,
+      },
+      b2b: { ...DEFAULT_SITE_CONTENT_CONFIG.sections.b2b, ...raw.sections?.b2b },
+      catalog: { ...DEFAULT_SITE_CONTENT_CONFIG.sections.catalog, ...raw.sections?.catalog },
+    },
+    productProcesses: { ...DEFAULT_SITE_CONTENT_CONFIG.productProcesses, ...raw.productProcesses },
+    calculator: { ...DEFAULT_SITE_CONTENT_CONFIG.calculator, ...raw.calculator },
+    whatsappTemplates: { ...DEFAULT_SITE_CONTENT_CONFIG.whatsappTemplates, ...raw.whatsappTemplates },
+    footer: { ...DEFAULT_SITE_CONTENT_CONFIG.footer, ...raw.footer },
+  };
+}
 
 export type MediaBucket = 'product-images' | 'testimonial-avatars' | 'brand-assets';
 
@@ -49,6 +80,7 @@ export function productRowToManaged(row: ProductRow, projectUrl: string): Manage
     fitur: row.features,
     estimasi: row.estimate,
     tags: row.tags,
+    highlightBadges: row.highlight_badges ?? [],
     demoUrl: row.demo_url ?? '',
     status: row.status,
     urutan: row.sort_order,
@@ -75,6 +107,7 @@ export function productRowToPublic(row: ProductRow, projectUrl: string): Product
     fitur: product.fitur,
     estimasi: product.estimasi,
     tags: product.tags,
+    highlightBadges: product.highlightBadges,
     demoUrl: product.demoUrl,
   };
 }
@@ -152,6 +185,7 @@ export function settingsRowToDomain(row: SiteSettingsRow, projectUrl: string): S
     tiktokUrl: normalizeHttpUrl(row.tiktok_url) ?? '',
     seoTitle: row.seo_title,
     seoDescription: row.seo_description,
+    contentConfig: normalizeContentConfig(row.content_config),
     updatedAt: row.updated_at,
   };
 }

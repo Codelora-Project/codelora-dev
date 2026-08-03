@@ -3,8 +3,10 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { TrendingUp } from 'lucide-react';
+import { usePublicSettings } from '@/components/providers/PublicSettingsProvider';
 
 export default function StatsCard3D() {
+  const { contentConfig } = usePublicSettings();
   const cardRef = useRef<HTMLDivElement>(null);
 
   const x = useMotionValue(0);
@@ -99,53 +101,19 @@ export default function StatsCard3D() {
           className="grid grid-cols-2 gap-4 font-mono mb-6"
           style={{ transform: 'translateZ(50px)', transformStyle: 'preserve-3d' }}
         >
-          {/* Stat 1 */}
-          <motion.div
-            whileHover={{ scale: 1.05, zIndex: 50 }}
-            className="bg-zinc-950/90 p-4.5 rounded-2xl border border-zinc-800 hover:border-amber-400/60 shadow-lg transition-all group/stat"
-            style={{ transform: 'translateZ(55px)' }}
-          >
-            <p className="text-2xl sm:text-3xl font-black text-amber-400 group-hover/stat:scale-105 transition-transform origin-left">
-              150+
-            </p>
-            <p className="text-[11px] text-zinc-400 font-sans font-semibold mt-1">Project Skripsi Web</p>
-          </motion.div>
-
-          {/* Stat 2 */}
-          <motion.div
-            whileHover={{ scale: 1.05, zIndex: 50 }}
-            className="bg-zinc-950/90 p-4.5 rounded-2xl border border-zinc-800 hover:border-amber-400/60 shadow-lg transition-all group/stat"
-            style={{ transform: 'translateZ(55px)' }}
-          >
-            <p className="text-2xl sm:text-3xl font-black text-amber-400 group-hover/stat:scale-105 transition-transform origin-left">
-              99%
-            </p>
-            <p className="text-[11px] text-zinc-400 font-sans font-semibold mt-1">Garansi Lulus Sidang</p>
-          </motion.div>
-
-          {/* Stat 3 */}
-          <motion.div
-            whileHover={{ scale: 1.05, zIndex: 50 }}
-            className="bg-zinc-950/90 p-4.5 rounded-2xl border border-zinc-800 hover:border-amber-400/60 shadow-lg transition-all group/stat"
-            style={{ transform: 'translateZ(55px)' }}
-          >
-            <p className="text-2xl sm:text-3xl font-black text-amber-400 group-hover/stat:scale-105 transition-transform origin-left">
-              24/7
-            </p>
-            <p className="text-[11px] text-zinc-400 font-sans font-semibold mt-1">Fast Response WA</p>
-          </motion.div>
-
-          {/* Stat 4 */}
-          <motion.div
-            whileHover={{ scale: 1.05, zIndex: 50 }}
-            className="bg-zinc-950/90 p-4.5 rounded-2xl border border-zinc-800 hover:border-amber-400/60 shadow-lg transition-all group/stat"
-            style={{ transform: 'translateZ(55px)' }}
-          >
-            <p className="text-2xl sm:text-3xl font-black text-amber-400 group-hover/stat:scale-105 transition-transform origin-left">
-              4.9/5
-            </p>
-            <p className="text-[11px] text-zinc-400 font-sans font-semibold mt-1">Rating Mahasiswa</p>
-          </motion.div>
+          {contentConfig.stats.map((stat, index) => (
+            <motion.div
+              key={`${stat.label}-${index}`}
+              whileHover={{ scale: 1.05, zIndex: 50 }}
+              className="bg-zinc-950/90 p-4.5 rounded-2xl border border-zinc-800 hover:border-amber-400/60 shadow-lg transition-all group/stat"
+              style={{ transform: 'translateZ(55px)' }}
+            >
+              <p className="text-2xl sm:text-3xl font-black text-amber-400 group-hover/stat:scale-105 transition-transform origin-left">
+                {stat.value}
+              </p>
+              <p className="text-[11px] text-zinc-400 font-sans font-semibold mt-1">{stat.label}</p>
+            </motion.div>
+          ))}
         </div>
 
         {/* Footer Quote Bar (translateZ 40px) */}
@@ -153,9 +121,7 @@ export default function StatsCard3D() {
           className="pt-4 border-t border-zinc-800/90 text-xs text-zinc-400 font-mono leading-relaxed bg-zinc-950/60 p-3 rounded-xl border border-zinc-800/50"
           style={{ transform: 'translateZ(40px)' }}
         >
-          <p className="text-amber-300 font-mono">
-            &gt; &quot;Fokus utama kami adalah keberhasilan akademik &amp; edukasi mahasiswa.&quot;
-          </p>
+          <p className="text-amber-300 font-mono">&gt; &quot;{contentConfig.sections.about.quote}&quot;</p>
         </div>
       </motion.div>
     </div>

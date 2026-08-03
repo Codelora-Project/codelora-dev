@@ -7,6 +7,7 @@ import {
   productRowToManaged,
   resolveMediaUrl,
   settingsRowToDomain,
+  normalizeContentConfig,
 } from './mappers';
 
 const productRow: ProductRow = {
@@ -23,6 +24,7 @@ const productRow: ProductRow = {
   estimate: '2 hari',
   tags: ['Next.js'],
   features: ['Source code'],
+  highlight_badges: ['Badge uji'],
   demo_url: null,
   status: 'published',
   sort_order: 2,
@@ -56,6 +58,12 @@ describe('media mapping', () => {
 });
 
 describe('database mappers', () => {
+  it('fills missing structured content with safe defaults', () => {
+    const content = normalizeContentConfig({ hero: { titlePrefix: 'Custom' } });
+    expect(content.hero.titlePrefix).toBe('Custom');
+    expect(content.hero.benefits.length).toBeGreaterThan(0);
+    expect(content.productProcesses.kreatif_lainnya.length).toBeGreaterThan(0);
+  });
   it('maps product columns and derives formatted price', () => {
     const product = productRowToManaged(productRow, 'https://demo.supabase.co');
     expect(product.judul).toBe(productRow.title);
@@ -85,6 +93,7 @@ describe('database mappers', () => {
       business_hours: null,
       announcement_enabled: false,
       announcement_text: null,
+      content_config: {},
       updated_at: '2026-01-01T00:00:00.000Z',
     };
     expect(settingsRowToDomain(row, 'https://demo.supabase.co')).toMatchObject({

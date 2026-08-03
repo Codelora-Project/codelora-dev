@@ -31,6 +31,16 @@ function isValidHttpUrl(value: string): boolean {
   }
 }
 
+function isValidHttpsUrl(value: string): boolean {
+  if (!value) return true;
+
+  try {
+    return new URL(value).protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 export function validateProduct(product: Product, existingSlugs: string[] = []): ValidationErrors {
   const errors: ValidationErrors = {};
 
@@ -63,11 +73,16 @@ export function validateProduct(product: Product, existingSlugs: string[] = []):
   ) {
     errors.thumbnail = 'Gunakan URL gambar valid atau pilih file gambar.';
   }
-  if (!isValidHttpUrl(product.demoUrl ?? '')) {
-    errors.demoUrl = 'URL demo tidak valid.';
+  if (!isValidHttpsUrl(product.demoUrl ?? '')) {
+    errors.demoUrl = 'Gunakan URL demo HTTPS yang valid.';
   }
   if (product.fitur.filter(Boolean).length === 0) {
     errors.fitur = 'Tambahkan minimal satu fitur.';
+  }
+  if (product.highlightBadges.length > 5) {
+    errors.highlightBadges = 'Maksimal 5 badge tambahan.';
+  } else if (product.highlightBadges.some((badge) => badge.length > 40)) {
+    errors.highlightBadges = 'Setiap badge maksimal 40 karakter.';
   }
 
   return errors;

@@ -2,10 +2,11 @@
 
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
-import { useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
+import { usePublicSettings, useWhatsAppLink } from '@/components/providers/PublicSettingsProvider';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 export default function FloatingWhatsApp() {
+  const content = usePublicSettings().contentConfig;
   const [showTooltip, setShowTooltip] = useState(true);
   const waLink = useWhatsAppLink();
 
@@ -16,7 +17,7 @@ export default function FloatingWhatsApp() {
         <div className="hidden sm:flex relative bg-zinc-900 text-white text-xs px-3.5 py-2 rounded-xl shadow-xl border border-zinc-700 max-w-xs items-center justify-between gap-2 animate-bounce">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-            <span>Butuh bantuan tugas web / skripsi? Chat yuk!</span>
+            <span>{content.footer.contactText}</span>
           </div>
           <button
             onClick={() => setShowTooltip(false)}

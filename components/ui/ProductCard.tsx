@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { Product } from '@/types';
 import { Code, Heart, ArrowRight, Clock, Play } from 'lucide-react';
-import { getOptimizedImageUrl } from '@/lib/utils';
+import { getOptimizedImageUrl, getProductDemoUrl } from '@/lib/utils';
 import { playClickSound } from '@/lib/audio';
 import PublicImage from './PublicImage';
 
@@ -16,6 +16,7 @@ interface ProductCardProps {
 
 function ProductCardComponent({ product, onOpenDemo }: ProductCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const hasLiveDemo = Boolean(getProductDemoUrl(product));
 
   // Motion values for mouse movement
   const x = useMotionValue(0);
@@ -120,7 +121,7 @@ function ProductCardComponent({ product, onOpenDemo }: ProductCardProps) {
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
             {/* Live Demo Trigger Button Top-Right Badge */}
-            {onOpenDemo && (
+            {onOpenDemo && hasLiveDemo && (
               <button
                 onClick={(e) => {
                   e.stopPropagation();
@@ -194,7 +195,7 @@ function ProductCardComponent({ product, onOpenDemo }: ProductCardProps) {
 
         {/* Action Buttons */}
         <div className="p-5 pt-0 flex items-center gap-2.5 mt-auto" style={{ transform: 'translateZ(35px)' }}>
-          {onOpenDemo && (
+          {onOpenDemo && hasLiveDemo && (
             <button
               onClick={() => {
                 playClickSound();
