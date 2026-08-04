@@ -1,7 +1,7 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type ContentStatus = 'draft' | 'published' | 'archived';
-export type ProductCategory = 'akademik' | 'kreatif_lainnya';
+export type ProductCategory = 'akademik' | 'kreatif_lainnya' | 'layanan_umum';
 export type FAQCategory = 'akademik' | 'umum';
 export type AppRole = 'admin';
 

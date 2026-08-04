@@ -4,7 +4,7 @@ import React, { useRef, memo } from 'react';
 import Link from 'next/link';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { Product } from '@/types';
-import { Code, Heart, ArrowRight, Clock, Play } from 'lucide-react';
+import { Briefcase, Code, Heart, ArrowRight, Clock, Play } from 'lucide-react';
 import { getOptimizedImageUrl, getProductDemoUrl } from '@/lib/utils';
 import { playClickSound } from '@/lib/audio';
 import PublicImage from './PublicImage';
@@ -52,6 +52,7 @@ function ProductCardComponent({ product, onOpenDemo }: ProductCardProps) {
   };
 
   const isAcademic = product.kategori === 'akademik';
+  const isCreative = product.kategori === 'kreatif_lainnya';
   const optimizedThumbnail = getOptimizedImageUrl(product.thumbnail, 600, 400, 80);
 
   return (
@@ -69,7 +70,11 @@ function ProductCardComponent({ product, onOpenDemo }: ProductCardProps) {
         whileTap={{ scale: 0.98 }}
         transition={{ duration: 0.2 }}
         className={`group relative flex flex-col justify-between h-full rounded-2xl overflow-hidden border bg-white shadow-md hover:shadow-xl transition-shadow ${
-          isAcademic ? 'border-zinc-200 hover:border-amber-400' : 'border-zinc-200 hover:border-rose-300'
+          isAcademic
+            ? 'border-zinc-200 hover:border-amber-400'
+            : isCreative
+              ? 'border-zinc-200 hover:border-rose-300'
+              : 'border-zinc-200 hover:border-sky-400'
         }`}
       >
         <div>
@@ -92,7 +97,7 @@ function ProductCardComponent({ product, onOpenDemo }: ProductCardProps) {
                 AKADEMIK &amp; EDU
               </span>
             </div>
-          ) : (
+          ) : isCreative ? (
             <div
               className="bg-gradient-to-r from-rose-50 to-pink-50 text-rose-700 px-4 py-2.5 flex items-center justify-between text-xs font-mono border-b border-rose-100 select-none"
               style={{ transform: 'translateZ(20px)' }}
@@ -103,6 +108,19 @@ function ProductCardComponent({ product, onOpenDemo }: ProductCardProps) {
               </div>
               <span className="bg-rose-100 text-rose-700 px-2 py-0.5 rounded text-[10px] font-bold border border-rose-200 shrink-0">
                 PRODUK KREATIF
+              </span>
+            </div>
+          ) : (
+            <div
+              className="flex select-none items-center justify-between border-b border-sky-100 bg-sky-50 px-4 py-2.5 font-mono text-xs text-sky-800"
+              style={{ transform: 'translateZ(20px)' }}
+            >
+              <div className="flex max-w-[160px] items-center space-x-1.5 truncate font-semibold">
+                <Briefcase className="h-3.5 w-3.5 shrink-0 text-sky-600" />
+                <span className="truncate">{product.slug}</span>
+              </div>
+              <span className="shrink-0 rounded border border-sky-200 bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-800">
+                LAYANAN UMUM
               </span>
             </div>
           )}
@@ -172,7 +190,7 @@ function ProductCardComponent({ product, onOpenDemo }: ProductCardProps) {
               {product.fitur.slice(0, 3).map((fiturItem, idx) => (
                 <li key={idx} className="text-xs text-zinc-700 flex items-start gap-2">
                   <span
-                    className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${isAcademic ? 'bg-amber-500' : 'bg-rose-400'}`}
+                    className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${isAcademic ? 'bg-amber-500' : isCreative ? 'bg-rose-400' : 'bg-sky-500'}`}
                   />
                   <span>{fiturItem}</span>
                 </li>

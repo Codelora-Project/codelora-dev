@@ -1,4 +1,4 @@
-export type ProductCategory = 'akademik' | 'kreatif_lainnya';
+export type ProductCategory = 'akademik' | 'kreatif_lainnya' | 'layanan_umum';
 
 export type ContentStatus = 'draft' | 'published' | 'archived';
 
@@ -94,10 +94,7 @@ export interface SiteContentConfig {
     b2b: SectionCopy & { ctaLabel: string };
     catalog: SectionCopy;
   };
-  productProcesses: {
-    akademik: ProcessStep[];
-    kreatif_lainnya: ProcessStep[];
-  };
+  productProcesses: Record<ProductCategory, ProcessStep[]>;
   calculator: {
     services: CalculatorService[];
     deadlines: CalculatorDeadline[];

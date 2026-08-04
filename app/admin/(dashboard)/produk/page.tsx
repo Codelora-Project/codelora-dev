@@ -11,6 +11,7 @@ import AdminLoading from '@/components/admin/AdminLoading';
 import StatusBadge from '@/components/admin/StatusBadge';
 import { useAdminData } from '@/components/admin/AdminDataProvider';
 import type { ContentStatus } from '@/types';
+import { getProductCategoryLabel, PRODUCT_CATEGORY_OPTIONS } from '@/lib/product-categories';
 
 const PAGE_SIZE = 8;
 
@@ -95,8 +96,11 @@ export default function AdminProductsPage() {
             className="rounded-xl border border-zinc-200 px-3 py-2.5 text-sm outline-none focus:border-amber-400"
           >
             <option value="all">Semua kategori</option>
-            <option value="akademik">Akademik</option>
-            <option value="kreatif_lainnya">Kreatif</option>
+            {PRODUCT_CATEGORY_OPTIONS.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.shortLabel}
+              </option>
+            ))}
           </select>
         </div>
 
@@ -133,7 +137,7 @@ export default function AdminProductsPage() {
                       </div>
                     </td>
                     <td className="px-5 py-4 text-xs font-semibold text-zinc-600">
-                      {product.kategori === 'akademik' ? 'Akademik' : 'Kreatif'}
+                      {getProductCategoryLabel(product.kategori, true)}
                     </td>
                     <td className="px-5 py-4 text-sm font-black text-zinc-800">{product.harga_mulai_dari}</td>
                     <td className="px-5 py-4">

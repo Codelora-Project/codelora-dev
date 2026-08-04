@@ -7,7 +7,7 @@ import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { getProductFullDescription } from '@/lib/utils';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import PublicImage from '@/components/ui/PublicImage';
-import { Code, Heart, Clock, CheckCircle2, ArrowLeft, Zap, Terminal } from 'lucide-react';
+import { Briefcase, Code, Heart, Clock, CheckCircle2, ArrowLeft, Zap, Terminal } from 'lucide-react';
 import { getPublishedProduct, getPublishedProducts, getPublicSiteSettings } from '@/lib/content/public-data';
 import { serializeJsonLd } from '@/lib/security';
 
@@ -51,6 +51,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
   }
 
   const isAcademic = product.kategori === 'akademik';
+  const isCreative = product.kategori === 'kreatif_lainnya';
   const waLink = buildWhatsAppLink(product.judul, undefined, settings);
   const processSteps = settings.contentConfig.productProcesses[product.kategori];
   const productUrl = new URL(`/produk/${product.slug}`, settings.siteUrl).toString();
@@ -114,10 +115,15 @@ export default async function ProductDetailPage({ params }: PageProps) {
                       <Code className="w-3.5 h-3.5 text-amber-400" />
                       AKADEMIK &amp; EDU
                     </span>
-                  ) : (
+                  ) : isCreative ? (
                     <span className="bg-rose-500/20 text-rose-300 border border-rose-400/30 text-xs font-mono font-bold px-3 py-1 rounded-md flex items-center gap-1.5">
                       <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-400" />
                       PRODUK KREATIF
+                    </span>
+                  ) : (
+                    <span className="flex items-center gap-1.5 rounded-md border border-sky-400/30 bg-sky-500/20 px-3 py-1 font-mono text-xs font-bold text-sky-300">
+                      <Briefcase className="h-3.5 w-3.5 text-sky-400" />
+                      LAYANAN UMUM
                     </span>
                   )}
 
@@ -219,7 +225,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   className={`flex items-center justify-center gap-2.5 w-full py-4 px-6 rounded-xl font-extrabold text-sm text-zinc-950 shadow-lg transition-all ${
                     isAcademic
                       ? 'bg-amber-500 hover:bg-amber-600 shadow-amber-500/25 border border-amber-400'
-                      : 'bg-rose-500 hover:bg-rose-600 text-white shadow-rose-500/25 border border-rose-400'
+                      : isCreative
+                        ? 'bg-rose-500 hover:bg-rose-600 text-white shadow-rose-500/25 border border-rose-400'
+                        : 'border border-sky-500 bg-sky-600 text-white shadow-sky-500/25 hover:bg-sky-700'
                   }`}
                 >
                   <WhatsAppIcon className="w-5 h-5" fill="currentColor" />

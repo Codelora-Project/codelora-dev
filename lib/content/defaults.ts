@@ -119,6 +119,24 @@ export const DEFAULT_SITE_CONTENT_CONFIG: SiteContentConfig = {
         description: 'Revisi yang disepakati diterapkan sebelum hasil akhir diserahkan.',
       },
     ],
+    layanan_umum: [
+      {
+        title: 'Konsultasi Kebutuhan',
+        description: 'Ceritakan kebutuhan layanan agar kami dapat memahami ruang lingkup pengerjaan.',
+      },
+      {
+        title: 'Konfirmasi Penawaran',
+        description: 'Kami menyepakati hasil akhir, biaya, dan estimasi waktu pengerjaan.',
+      },
+      {
+        title: 'Pengerjaan',
+        description: 'Layanan dikerjakan sesuai detail dan jadwal yang telah disepakati.',
+      },
+      {
+        title: 'Pemeriksaan & Selesai',
+        description: 'Hasil diperiksa bersama sebelum pekerjaan dinyatakan selesai.',
+      },
+    ],
   },
   calculator: {
     services: [

@@ -345,6 +345,7 @@ export default function AdminTestimonialsPage() {
                     >
                       <option value="akademik">Akademik</option>
                       <option value="kreatif_lainnya">Kreatif</option>
+                      <option value="layanan_umum">Layanan Umum</option>
                     </select>
                   </label>
                 </div>

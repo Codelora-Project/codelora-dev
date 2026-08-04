@@ -4,12 +4,13 @@ import { useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
-import { BookOpen, Heart, Search, SlidersHorizontal, Terminal } from 'lucide-react';
+import { BookOpen, Briefcase, Heart, Search, SlidersHorizontal, Terminal } from 'lucide-react';
 import ProductCard from '@/components/ui/ProductCard';
 import CustomRequestSection from '@/components/sections/CustomRequestSection';
 import { useLiveDemoModal } from '@/hooks/useLiveDemoModal';
 import type { Product, ProductCategory } from '@/types';
 import { usePublicSettings } from '@/components/providers/PublicSettingsProvider';
+import { isProductCategory } from '@/lib/product-categories';
 
 const LiveDemoModal = dynamic(() => import('@/components/ui/LiveDemoModal'), { ssr: false });
 
@@ -17,8 +18,9 @@ export default function ProductCatalogClient({ products }: { products: Product[]
   const content = usePublicSettings().contentConfig.sections.catalog;
   const searchParams = useSearchParams();
   const requestedCategory = searchParams.get('kategori');
-  const initialCategory: ProductCategory | 'semua' =
-    requestedCategory === 'akademik' || requestedCategory === 'kreatif_lainnya' ? requestedCategory : 'semua';
+  const initialCategory: ProductCategory | 'semua' = isProductCategory(requestedCategory)
+    ? requestedCategory
+    : 'semua';
   const [activeCategory, setActiveCategory] = useState<ProductCategory | 'semua'>(initialCategory);
   const [searchQuery, setSearchQuery] = useState('');
   const { demoProduct, isOpen, openDemo, closeDemo } = useLiveDemoModal();
@@ -71,6 +73,12 @@ export default function ProductCatalogClient({ products }: { products: Product[]
               className={`flex items-center gap-1.5 whitespace-nowrap rounded-xl border px-4 py-2 text-xs font-bold ${activeCategory === 'kreatif_lainnya' ? 'border-rose-500 bg-rose-500 text-white' : 'border-rose-200 bg-rose-50 text-rose-800'}`}
             >
               <Heart className="h-3.5 w-3.5" /> Produk Kreatif
+            </button>
+            <button
+              onClick={() => setActiveCategory('layanan_umum')}
+              className={`flex items-center gap-1.5 whitespace-nowrap rounded-xl border px-4 py-2 text-xs font-bold ${activeCategory === 'layanan_umum' ? 'border-sky-600 bg-sky-600 text-white' : 'border-sky-200 bg-sky-50 text-sky-800'}`}
+            >
+              <Briefcase className="h-3.5 w-3.5" /> Layanan Umum
             </button>
           </div>
           <label className="relative w-full md:w-72">
