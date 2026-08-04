@@ -63,6 +63,7 @@ describe('database mappers', () => {
     expect(content.hero.titlePrefix).toBe('Custom');
     expect(content.hero.benefits.length).toBeGreaterThan(0);
     expect(content.productProcesses.kreatif_lainnya.length).toBeGreaterThan(0);
+    expect(content.productProcesses.layanan_umum.length).toBeGreaterThan(0);
   });
   it('maps product columns and derives formatted price', () => {
     const product = productRowToManaged(productRow, 'https://demo.supabase.co');

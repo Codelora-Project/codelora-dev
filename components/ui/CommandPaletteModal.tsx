@@ -7,7 +7,7 @@ import { Product } from '@/types';
 import { playClickSound } from '@/lib/audio';
 import { getProductDemoUrl } from '@/lib/utils';
 import PublicImage from './PublicImage';
-import { Search, X, Code, Heart, Play, ArrowRight, Sparkles } from 'lucide-react';
+import { Search, X, Briefcase, Code, Heart, Play, ArrowRight, Sparkles } from 'lucide-react';
 
 interface CommandPaletteModalProps {
   products: Product[];
@@ -207,10 +207,15 @@ export default function CommandPaletteModal({
                             <Code className="w-2.5 h-2.5 text-amber-400" />
                             AKADEMIK
                           </span>
-                        ) : (
+                        ) : product.kategori === 'kreatif_lainnya' ? (
                           <span className="bg-rose-500/20 text-rose-300 border border-rose-400/30 text-[9px] font-bold px-1.5 py-0.2 rounded shrink-0 flex items-center gap-1">
                             <Heart className="w-2.5 h-2.5 text-rose-400" />
                             KREATIF
+                          </span>
+                        ) : (
+                          <span className="flex shrink-0 items-center gap-1 rounded border border-sky-400/30 bg-sky-500/20 px-1.5 py-0.5 text-[9px] font-bold text-sky-300">
+                            <Briefcase className="h-2.5 w-2.5 text-sky-400" />
+                            LAYANAN UMUM
                           </span>
                         )}
                         <span className="text-zinc-400 text-[10px] truncate">{product.harga_mulai_dari}</span>

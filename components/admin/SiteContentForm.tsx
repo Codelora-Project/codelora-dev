@@ -24,7 +24,7 @@ import AdminPageHeader from './AdminPageHeader';
 import { useAdminData } from './AdminDataProvider';
 import { DEFAULT_SITE_CONTENT_CONFIG } from '@/lib/content/defaults';
 import { renderMessageTemplate } from '@/lib/whatsapp';
-import type { ContentLink, SectionCopy, SiteContentConfig } from '@/types';
+import type { ContentLink, ProductCategory, SectionCopy, SiteContentConfig } from '@/types';
 
 type TabKey = 'homepage' | 'process' | 'calculator' | 'stats' | 'whatsapp' | 'footer';
 type HomepagePreviewKey =
@@ -640,11 +640,18 @@ export default function SiteContentForm() {
 
   const validationError = useMemo(() => {
     if (!config.hero.titleHighlight.trim()) return 'Teks sorotan pada Hero wajib diisi.';
-    if (!config.productProcesses.akademik.length || !config.productProcesses.kreatif_lainnya.length)
+    if (
+      !config.productProcesses.akademik.length ||
+      !config.productProcesses.kreatif_lainnya.length ||
+      !config.productProcesses.layanan_umum.length
+    )
       return 'Setiap kategori produk harus memiliki minimal satu langkah pengerjaan.';
     if (
       config.productProcesses.akademik.some((step) => !step.title.trim() || !step.description.trim()) ||
-      config.productProcesses.kreatif_lainnya.some((step) => !step.title.trim() || !step.description.trim())
+      config.productProcesses.kreatif_lainnya.some(
+        (step) => !step.title.trim() || !step.description.trim(),
+      ) ||
+      config.productProcesses.layanan_umum.some((step) => !step.title.trim() || !step.description.trim())
     )
       return 'Judul dan deskripsi setiap langkah pengerjaan wajib diisi.';
     if (!config.calculator.services.length || !config.calculator.deadlines.length)
@@ -1052,13 +1059,7 @@ export default function SiteContentForm() {
     </div>
   );
 
-  const renderProcessEditor = ({
-    category,
-    title,
-  }: {
-    category: 'akademik' | 'kreatif_lainnya';
-    title: string;
-  }) => {
+  const renderProcessEditor = ({ category, title }: { category: ProductCategory; title: string }) => {
     const steps = config.productProcesses[category];
     return (
       <Panel title={title} description="Langkah ditampilkan sesuai urutan pada halaman detail produk.">
@@ -1137,6 +1138,7 @@ export default function SiteContentForm() {
     <div className="grid gap-6 xl:grid-cols-2">
       {renderProcessEditor({ category: 'akademik', title: 'Produk Akademik' })}
       {renderProcessEditor({ category: 'kreatif_lainnya', title: 'Produk Kreatif' })}
+      {renderProcessEditor({ category: 'layanan_umum', title: 'Layanan Umum' })}
     </div>
   );
 

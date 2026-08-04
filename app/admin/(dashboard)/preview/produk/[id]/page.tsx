@@ -5,7 +5,7 @@
 
 import { use } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, CheckCircle2, Clock, Code, ExternalLink, Heart, Pencil } from 'lucide-react';
+import { ArrowLeft, Briefcase, CheckCircle2, Clock, Code, ExternalLink, Heart, Pencil } from 'lucide-react';
 import AdminLoading from '@/components/admin/AdminLoading';
 import StatusBadge from '@/components/admin/StatusBadge';
 import { useAdminData } from '@/components/admin/AdminDataProvider';
@@ -25,6 +25,7 @@ export default function ProductPreviewPage({ params }: { params: Promise<{ id: s
       </div>
     );
   const academic = product.kategori === 'akademik';
+  const creative = product.kategori === 'kreatif_lainnya';
 
   return (
     <>
@@ -53,10 +54,16 @@ export default function ProductPreviewPage({ params }: { params: Promise<{ id: s
           <div className="bg-zinc-950 p-6 text-white sm:p-8">
             <div className="mb-5 flex items-center justify-between gap-3">
               <span
-                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-bold ${academic ? 'border-amber-400/30 bg-amber-400/10 text-amber-300' : 'border-rose-400/30 bg-rose-400/10 text-rose-300'}`}
+                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-bold ${academic ? 'border-amber-400/30 bg-amber-400/10 text-amber-300' : creative ? 'border-rose-400/30 bg-rose-400/10 text-rose-300' : 'border-sky-400/30 bg-sky-400/10 text-sky-300'}`}
               >
-                {academic ? <Code className="h-4 w-4" /> : <Heart className="h-4 w-4" />}
-                {academic ? 'AKADEMIK & EDU' : 'PRODUK KREATIF'}
+                {academic ? (
+                  <Code className="h-4 w-4" />
+                ) : creative ? (
+                  <Heart className="h-4 w-4" />
+                ) : (
+                  <Briefcase className="h-4 w-4" />
+                )}
+                {academic ? 'AKADEMIK & EDU' : creative ? 'PRODUK KREATIF' : 'LAYANAN UMUM'}
               </span>
               <span className="flex items-center gap-1.5 text-xs text-zinc-400">
                 <Clock className="h-4 w-4 text-amber-400" />

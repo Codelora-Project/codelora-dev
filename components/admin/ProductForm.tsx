@@ -17,6 +17,7 @@ import {
   type ValidationErrors,
 } from '@/lib/admin/validation';
 import type { ContentStatus, ManagedProduct, ProductCategory } from '@/types';
+import { PRODUCT_CATEGORY_OPTIONS } from '@/lib/product-categories';
 
 const inputClass =
   'mt-2 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-3 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-amber-400 focus:ring-4 focus:ring-amber-100';
@@ -265,8 +266,11 @@ export default function ProductForm({
                   onChange={(event) => update('kategori', event.target.value as ProductCategory)}
                   className={inputClass}
                 >
-                  <option value="akademik">Akademik & Edu</option>
-                  <option value="kreatif_lainnya">Produk Kreatif</option>
+                  {PRODUCT_CATEGORY_OPTIONS.map((category) => (
+                    <option key={category.value} value={category.value}>
+                      {category.label}
+                    </option>
+                  ))}
                 </select>
               </label>
               <label className="block text-sm font-bold text-zinc-800 sm:col-span-2">
